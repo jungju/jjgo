@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteDebuggerRun: {
+    path: "/notes/when-the-debugger-changes-the-run",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteLargestFolder: {
     path: "/notes/the-largest-folder-is-not-the-first-to-delete",
     parent: "notes",

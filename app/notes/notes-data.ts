@@ -1,3 +1,4 @@
+import { debuggerRunNote } from "./when-the-debugger-changes-the-run-content";
 import { largestFolderNote } from "./the-largest-folder-is-not-the-first-to-delete-content";
 import { emojiLengthNote } from "./one-emoji-two-code-units-content";
 import { firstExportNote } from "./the-first-export-after-the-window-opens-content";
@@ -77,6 +78,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  debuggerRunNote,
   largestFolderNote,
   emojiLengthNote,
   firstExportNote,
