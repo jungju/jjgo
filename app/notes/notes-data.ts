@@ -1,3 +1,4 @@
+import { largestFolderNote } from "./the-largest-folder-is-not-the-first-to-delete-content";
 import { emojiLengthNote } from "./one-emoji-two-code-units-content";
 import { firstExportNote } from "./the-first-export-after-the-window-opens-content";
 import { replyAccountNote } from "./one-inbox-separate-senders-content";
@@ -76,6 +77,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  largestFolderNote,
   emojiLengthNote,
   firstExportNote,
   replyAccountNote,

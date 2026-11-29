@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteLargestFolder: {
+    path: "/notes/the-largest-folder-is-not-the-first-to-delete",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteEmojiLength: {
     path: "/notes/one-emoji-two-code-units",
     parent: "notes",
