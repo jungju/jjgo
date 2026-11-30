@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  notePlainEmailLink: {
+    path: "/notes/the-button-in-the-plain-text-email",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteDebuggerRun: {
     path: "/notes/when-the-debugger-changes-the-run",
     parent: "notes",

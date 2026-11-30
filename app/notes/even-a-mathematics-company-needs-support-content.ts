@@ -13,7 +13,7 @@ export const mathSupportNote: Note = {
   ko: {
     title: "수학 회사에도 고객지원팀이 있다",
     summary:
-      "다익스트라의 가상 회사에서 수학자들이 고객지원으로 옮겨간다는 대목을 읽고, 결과물을 만든 다음의 일을 생각했다.",
+      "다익스트라의 풍자 속 Mathematics Inc.에서 수학자들이 현장 지원으로 옮겨가는 장면을 읽고, AI 결과물을 전달한 뒤의 질문을 생각했다.",
     sources: [
       {
         label: "E. W. Dijkstra — EWD 427 (1974)",
@@ -69,7 +69,7 @@ export const mathSupportNote: Note = {
   en: {
     title: "Even a mathematics company needs support",
     summary:
-      "A passage about mathematicians moving into field support made me think about the work that follows producing an artifact.",
+      "Dijkstra’s fictional Mathematics Inc. moves mathematicians from production into field support. The satire raises a question about who answers after an AI-generated artifact is handed over.",
     sources: [
       {
         label: "E. W. Dijkstra — EWD 427 (1974)",

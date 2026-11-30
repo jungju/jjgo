@@ -1,3 +1,4 @@
+import { plainEmailLinkNote } from "./the-button-in-the-plain-text-email-content";
 import { debuggerRunNote } from "./when-the-debugger-changes-the-run-content";
 import { largestFolderNote } from "./the-largest-folder-is-not-the-first-to-delete-content";
 import { emojiLengthNote } from "./one-emoji-two-code-units-content";
@@ -78,6 +79,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  plainEmailLinkNote,
   debuggerRunNote,
   largestFolderNote,
   emojiLengthNote,
