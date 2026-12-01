@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteLongLabel: {
+    path: "/notes/the-label-longer-than-the-demo",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   notePlainEmailLink: {
     path: "/notes/the-button-in-the-plain-text-email",
     parent: "notes",
