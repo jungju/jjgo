@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteSpeakerAttribution: {
+    path: "/notes/the-right-words-the-wrong-speaker",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteLongLabel: {
     path: "/notes/the-label-longer-than-the-demo",
     parent: "notes",

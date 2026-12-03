@@ -1,3 +1,4 @@
+import { speakerAttributionNote } from "./the-right-words-the-wrong-speaker-content";
 import { longLabelNote } from "./the-label-longer-than-the-demo-content";
 import { plainEmailLinkNote } from "./the-button-in-the-plain-text-email-content";
 import { debuggerRunNote } from "./when-the-debugger-changes-the-run-content";
@@ -80,6 +81,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  speakerAttributionNote,
   longLabelNote,
   plainEmailLinkNote,
   debuggerRunNote,
