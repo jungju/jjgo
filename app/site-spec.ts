@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteSortMultiplicity: {
+    path: "/notes/sorted-but-one-item-is-missing",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteSpeakerAttribution: {
     path: "/notes/the-right-words-the-wrong-speaker",
     parent: "notes",

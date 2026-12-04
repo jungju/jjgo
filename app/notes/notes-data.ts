@@ -1,3 +1,4 @@
+import { sortMultiplicityNote } from "./sorted-but-one-item-is-missing-content";
 import { speakerAttributionNote } from "./the-right-words-the-wrong-speaker-content";
 import { longLabelNote } from "./the-label-longer-than-the-demo-content";
 import { plainEmailLinkNote } from "./the-button-in-the-plain-text-email-content";
@@ -81,6 +82,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  sortMultiplicityNote,
   speakerAttributionNote,
   longLabelNote,
   plainEmailLinkNote,
