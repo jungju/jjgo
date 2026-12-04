@@ -1,3 +1,4 @@
+import { counterSaveNote } from "./the-counter-changed-before-the-save-content";
 import { sortMultiplicityNote } from "./sorted-but-one-item-is-missing-content";
 import { speakerAttributionNote } from "./the-right-words-the-wrong-speaker-content";
 import { longLabelNote } from "./the-label-longer-than-the-demo-content";
@@ -82,6 +83,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  counterSaveNote,
   sortMultiplicityNote,
   speakerAttributionNote,
   longLabelNote,

@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteCounterSave: {
+    path: "/notes/the-counter-changed-before-the-save",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteSortMultiplicity: {
     path: "/notes/sorted-but-one-item-is-missing",
     parent: "notes",
