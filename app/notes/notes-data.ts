@@ -1,3 +1,4 @@
+import { stagedMergeNote } from "./splitting-first-merging-after-review-content";
 import { oneTimeReceiptNote } from "./opened-once-is-not-a-receipt-content";
 import { counterSaveNote } from "./the-counter-changed-before-the-save-content";
 import { sortMultiplicityNote } from "./sorted-but-one-item-is-missing-content";
@@ -84,6 +85,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  stagedMergeNote,
   oneTimeReceiptNote,
   counterSaveNote,
   sortMultiplicityNote,

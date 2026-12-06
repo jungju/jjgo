@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteStagedMerge: {
+    path: "/notes/splitting-first-merging-after-review",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteOneTimeReceipt: {
     path: "/notes/opened-once-is-not-a-receipt",
     parent: "notes",
