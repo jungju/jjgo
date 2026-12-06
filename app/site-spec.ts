@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteOneTimeReceipt: {
+    path: "/notes/opened-once-is-not-a-receipt",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteCounterSave: {
     path: "/notes/the-counter-changed-before-the-save",
     parent: "notes",
