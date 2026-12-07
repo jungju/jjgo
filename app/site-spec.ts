@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteCredentialScope: {
+    path: "/notes/short-lived-is-not-narrowly-scoped",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteStagedMerge: {
     path: "/notes/splitting-first-merging-after-review",
     parent: "notes",

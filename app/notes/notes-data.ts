@@ -1,3 +1,4 @@
+import { credentialScopeNote } from "./short-lived-is-not-narrowly-scoped-content";
 import { stagedMergeNote } from "./splitting-first-merging-after-review-content";
 import { oneTimeReceiptNote } from "./opened-once-is-not-a-receipt-content";
 import { counterSaveNote } from "./the-counter-changed-before-the-save-content";
@@ -85,6 +86,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  credentialScopeNote,
   stagedMergeNote,
   oneTimeReceiptNote,
   counterSaveNote,
