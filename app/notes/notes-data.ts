@@ -1,3 +1,4 @@
+import { backendSessionNote } from "./same-client-different-backend-content";
 import { credentialScopeNote } from "./short-lived-is-not-narrowly-scoped-content";
 import { stagedMergeNote } from "./splitting-first-merging-after-review-content";
 import { oneTimeReceiptNote } from "./opened-once-is-not-a-receipt-content";
@@ -86,6 +87,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  backendSessionNote,
   credentialScopeNote,
   stagedMergeNote,
   oneTimeReceiptNote,

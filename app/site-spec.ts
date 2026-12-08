@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteBackendSession: {
+    path: "/notes/same-client-different-backend",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteCredentialScope: {
     path: "/notes/short-lived-is-not-narrowly-scoped",
     parent: "notes",
