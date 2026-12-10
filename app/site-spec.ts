@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteIgnoredReadable: {
+    path: "/notes/git-ignored-it-the-file-was-still-readable",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteExtractionScope: {
     path: "/notes/the-edge-disappeared-from-the-view",
     parent: "notes",
