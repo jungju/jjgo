@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteExtractionScope: {
+    path: "/notes/the-edge-disappeared-from-the-view",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteBackendSession: {
     path: "/notes/same-client-different-backend",
     parent: "notes",

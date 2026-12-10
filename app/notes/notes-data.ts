@@ -1,3 +1,4 @@
+import { extractionScopeNote } from "./the-edge-disappeared-from-the-view-content";
 import { backendSessionNote } from "./same-client-different-backend-content";
 import { credentialScopeNote } from "./short-lived-is-not-narrowly-scoped-content";
 import { stagedMergeNote } from "./splitting-first-merging-after-review-content";
@@ -87,6 +88,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  extractionScopeNote,
   backendSessionNote,
   credentialScopeNote,
   stagedMergeNote,
