@@ -1,3 +1,4 @@
+import { copyBeforeMaskNote } from "./the-copy-made-before-the-mask-content";
 import { soulAfterGigNote } from "./the-day-after-the-gig-in-soul-content";
 import { ignoredReadableNote } from "./git-ignored-it-the-file-was-still-readable-content";
 import { extractionScopeNote } from "./the-edge-disappeared-from-the-view-content";
@@ -90,6 +91,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  copyBeforeMaskNote,
   soulAfterGigNote,
   ignoredReadableNote,
   extractionScopeNote,

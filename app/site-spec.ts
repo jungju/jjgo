@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteCopyBeforeMask: {
+    path: "/notes/the-copy-made-before-the-mask",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteSoulAfterGig: {
     path: "/notes/the-day-after-the-gig-in-soul",
     parent: "notes",
