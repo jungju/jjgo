@@ -1,3 +1,4 @@
+import { soulAfterGigNote } from "./the-day-after-the-gig-in-soul-content";
 import { ignoredReadableNote } from "./git-ignored-it-the-file-was-still-readable-content";
 import { extractionScopeNote } from "./the-edge-disappeared-from-the-view-content";
 import { backendSessionNote } from "./same-client-different-backend-content";
@@ -89,6 +90,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  soulAfterGigNote,
   ignoredReadableNote,
   extractionScopeNote,
   backendSessionNote,

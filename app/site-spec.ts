@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteSoulAfterGig: {
+    path: "/notes/the-day-after-the-gig-in-soul",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteIgnoredReadable: {
     path: "/notes/git-ignored-it-the-file-was-still-readable",
     parent: "notes",
