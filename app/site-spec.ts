@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteMixedSnapshot: {
+    path: "/notes/todays-numerator-yesterdays-denominator",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteCopyBeforeMask: {
     path: "/notes/the-copy-made-before-the-mask",
     parent: "notes",

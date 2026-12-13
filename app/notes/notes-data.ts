@@ -1,3 +1,4 @@
+import { mixedSnapshotNote } from "./todays-numerator-yesterdays-denominator-content";
 import { copyBeforeMaskNote } from "./the-copy-made-before-the-mask-content";
 import { soulAfterGigNote } from "./the-day-after-the-gig-in-soul-content";
 import { ignoredReadableNote } from "./git-ignored-it-the-file-was-still-readable-content";
@@ -91,6 +92,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  mixedSnapshotNote,
   copyBeforeMaskNote,
   soulAfterGigNote,
   ignoredReadableNote,
