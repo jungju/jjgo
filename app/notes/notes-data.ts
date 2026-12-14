@@ -1,3 +1,4 @@
+import { liveMusicContextNote } from "./the-opening-outside-the-live-context-content";
 import { mixedSnapshotNote } from "./todays-numerator-yesterdays-denominator-content";
 import { copyBeforeMaskNote } from "./the-copy-made-before-the-mask-content";
 import { soulAfterGigNote } from "./the-day-after-the-gig-in-soul-content";
@@ -92,6 +93,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  liveMusicContextNote,
   mixedSnapshotNote,
   copyBeforeMaskNote,
   soulAfterGigNote,

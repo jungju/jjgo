@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteLiveMusicContext: {
+    path: "/notes/the-opening-outside-the-live-context",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteMixedSnapshot: {
     path: "/notes/todays-numerator-yesterdays-denominator",
     parent: "notes",
