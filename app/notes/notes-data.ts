@@ -1,3 +1,4 @@
+import { incrementScheduleNote } from "./two-increments-two-schedules-content";
 import { liveMusicContextNote } from "./the-opening-outside-the-live-context-content";
 import { mixedSnapshotNote } from "./todays-numerator-yesterdays-denominator-content";
 import { copyBeforeMaskNote } from "./the-copy-made-before-the-mask-content";
@@ -93,6 +94,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  incrementScheduleNote,
   liveMusicContextNote,
   mixedSnapshotNote,
   copyBeforeMaskNote,

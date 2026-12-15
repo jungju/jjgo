@@ -5,7 +5,7 @@ export const pueEnergyNote: Note = {
   category: "SYSTEMS & ENERGY",
   date: "2026-10-14",
   sample: false,
-  relatedPages: ["noteJoinRevenue", "noteAverageSpike", "noteMovingChart"],
+  relatedPages: ["noteJoinRevenue", "noteAverageSpike", "noteMixedSnapshot"],
   image: "/a/generated/notes/pue-and-the-energy-bill.webp",
   imageAlt: {
     ko: "작은 서버와 냉각 팬, 케이블로 연결된 황동 계기 옆에 놓인 종이",
