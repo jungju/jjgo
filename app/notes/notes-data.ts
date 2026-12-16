@@ -1,3 +1,4 @@
+import { selectedFramesNote } from "./the-error-between-the-chosen-frames-content";
 import { incrementScheduleNote } from "./two-increments-two-schedules-content";
 import { liveMusicContextNote } from "./the-opening-outside-the-live-context-content";
 import { mixedSnapshotNote } from "./todays-numerator-yesterdays-denominator-content";
@@ -94,6 +95,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  selectedFramesNote,
   incrementScheduleNote,
   liveMusicContextNote,
   mixedSnapshotNote,

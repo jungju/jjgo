@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteSelectedFrames: {
+    path: "/notes/the-error-between-the-chosen-frames",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteIncrementSchedule: {
     path: "/notes/two-increments-two-schedules",
     parent: "notes",
