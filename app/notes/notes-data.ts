@@ -1,3 +1,4 @@
+import { tableRowNote } from "./the-total-matched-the-rows-did-not-content";
 import { selectedFramesNote } from "./the-error-between-the-chosen-frames-content";
 import { incrementScheduleNote } from "./two-increments-two-schedules-content";
 import { liveMusicContextNote } from "./the-opening-outside-the-live-context-content";
@@ -95,6 +96,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  tableRowNote,
   selectedFramesNote,
   incrementScheduleNote,
   liveMusicContextNote,

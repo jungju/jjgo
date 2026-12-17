@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteTableRowAmounts: {
+    path: "/notes/the-total-matched-the-rows-did-not",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteSelectedFrames: {
     path: "/notes/the-error-between-the-chosen-frames",
     parent: "notes",
