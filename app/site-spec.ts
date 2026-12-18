@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteForecastAvailability: {
+    path: "/notes/tomorrows-input-known-today",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteTableRowAmounts: {
     path: "/notes/the-total-matched-the-rows-did-not",
     parent: "notes",
