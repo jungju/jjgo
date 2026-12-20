@@ -1,3 +1,4 @@
+import { layerOrderNote } from "./the-layers-stayed-the-order-changed-content";
 import { assetBoundaryNote } from "./the-note-moved-where-is-the-picture-content";
 import { forecastAvailabilityNote } from "./tomorrows-input-known-today-content";
 import { tableRowNote } from "./the-total-matched-the-rows-did-not-content";
@@ -98,6 +99,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  layerOrderNote,
   assetBoundaryNote,
   forecastAvailabilityNote,
   tableRowNote,
