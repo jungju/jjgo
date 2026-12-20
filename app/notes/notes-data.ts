@@ -1,3 +1,4 @@
+import { assetBoundaryNote } from "./the-note-moved-where-is-the-picture-content";
 import { forecastAvailabilityNote } from "./tomorrows-input-known-today-content";
 import { tableRowNote } from "./the-total-matched-the-rows-did-not-content";
 import { selectedFramesNote } from "./the-error-between-the-chosen-frames-content";
@@ -97,6 +98,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  assetBoundaryNote,
   forecastAvailabilityNote,
   tableRowNote,
   selectedFramesNote,

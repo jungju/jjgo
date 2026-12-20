@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteAssetBoundary: {
+    path: "/notes/the-note-moved-where-is-the-picture",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteForecastAvailability: {
     path: "/notes/tomorrows-input-known-today",
     parent: "notes",
