@@ -1,3 +1,4 @@
+import { inceptionTopNote } from "./leaving-the-top-in-inception-content";
 import { layerOrderNote } from "./the-layers-stayed-the-order-changed-content";
 import { assetBoundaryNote } from "./the-note-moved-where-is-the-picture-content";
 import { forecastAvailabilityNote } from "./tomorrows-input-known-today-content";
@@ -99,6 +100,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  inceptionTopNote,
   layerOrderNote,
   assetBoundaryNote,
   forecastAvailabilityNote,
