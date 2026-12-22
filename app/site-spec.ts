@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteDecodeWait: {
+    path: "/notes/faster-tokens-the-same-wait-before-them",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteInceptionTop: {
     path: "/notes/leaving-the-top-in-inception",
     parent: "notes",

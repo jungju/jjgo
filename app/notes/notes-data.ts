@@ -1,3 +1,4 @@
+import { decodeWaitNote } from "./faster-tokens-the-same-wait-before-them-content";
 import { inceptionTopNote } from "./leaving-the-top-in-inception-content";
 import { layerOrderNote } from "./the-layers-stayed-the-order-changed-content";
 import { assetBoundaryNote } from "./the-note-moved-where-is-the-picture-content";
@@ -100,6 +101,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  decodeWaitNote,
   inceptionTopNote,
   layerOrderNote,
   assetBoundaryNote,
