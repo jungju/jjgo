@@ -1,3 +1,4 @@
+import { queryMembershipNote } from "./the-row-left-the-list-without-being-deleted-content";
 import { decodeWaitNote } from "./faster-tokens-the-same-wait-before-them-content";
 import { inceptionTopNote } from "./leaving-the-top-in-inception-content";
 import { layerOrderNote } from "./the-layers-stayed-the-order-changed-content";
@@ -101,6 +102,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  queryMembershipNote,
   decodeWaitNote,
   inceptionTopNote,
   layerOrderNote,
