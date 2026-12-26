@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  notePidLifetime: {
+    path: "/notes/the-same-pid-a-different-run",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteQueryMembership: {
     path: "/notes/the-row-left-the-list-without-being-deleted",
     parent: "notes",

@@ -1,3 +1,4 @@
+import { pidLifetimeNote } from "./the-same-pid-a-different-run-content";
 import { queryMembershipNote } from "./the-row-left-the-list-without-being-deleted-content";
 import { decodeWaitNote } from "./faster-tokens-the-same-wait-before-them-content";
 import { inceptionTopNote } from "./leaving-the-top-in-inception-content";
@@ -102,6 +103,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  pidLifetimeNote,
   queryMembershipNote,
   decodeWaitNote,
   inceptionTopNote,
