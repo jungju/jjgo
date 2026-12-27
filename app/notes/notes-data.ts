@@ -1,3 +1,4 @@
+import { screenPointNote } from "./the-point-on-the-smaller-screen-content";
 import { pidLifetimeNote } from "./the-same-pid-a-different-run-content";
 import { queryMembershipNote } from "./the-row-left-the-list-without-being-deleted-content";
 import { decodeWaitNote } from "./faster-tokens-the-same-wait-before-them-content";
@@ -103,6 +104,7 @@ export type Note = {
   en: NoteContent;
 };
 export const notes: Note[] = [
+  screenPointNote,
   pidLifetimeNote,
   queryMembershipNote,
   decodeWaitNote,

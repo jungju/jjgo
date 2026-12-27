@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteScreenPoint: {
+    path: "/notes/the-point-on-the-smaller-screen",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   notePidLifetime: {
     path: "/notes/the-same-pid-a-different-run",
     parent: "notes",
