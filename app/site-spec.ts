@@ -57,6 +57,15 @@ export const sitePages = {
     nav: "notes",
     identity: { ko: "Notes", en: "Notes" },
   },
+  noteRecordingFlow: {
+    path: "/notes/the-recording-here-the-summary-where",
+    parent: "notes",
+    nav: "notes",
+    identity: {
+      ko: "Notes",
+      en: "Notes",
+    },
+  },
   noteScreenPoint: {
     path: "/notes/the-point-on-the-smaller-screen",
     parent: "notes",
