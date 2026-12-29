@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: enterprise
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,21 +28,19 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: enterprise/package-lock.json
       - name: Install dependencies
         run: npm ci
       - name: Lint
         run: npm run lint
-      - name: Build static site
-        run: npm run build
+      - name: Build and verify enterprise site
+        run: npm test
         env:
-          NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
-          NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
-      - name: Verify static output
-        run: npm run test:unit
+          JJGO_PAGES: production
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: enterprise/out
 
   deploy:
     environment:

@@ -1,0 +1,8 @@
+/.next/
+/out/
+/output/
+/node_modules/
+/next-env.d.ts
+/.playwright-cli/
+*.tsbuildinfo
+/.env*

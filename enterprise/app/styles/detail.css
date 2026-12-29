@@ -1,0 +1,207 @@
+.plate {
+  --draft: 0;
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+}
+.plate :is(img, canvas, .datum, .draft-grid) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.plate img {
+  object-fit: contain;
+}
+.plate[data-live] img {
+  visibility: hidden;
+}
+.plate:not([data-live]) canvas {
+  opacity: 0;
+}
+.plate:before {
+  content: "";
+  inset: -8%;
+  position: absolute;
+  z-index: -1;
+  background: radial-gradient(ellipse at 57% 43%, #31524e70, transparent 65%);
+}
+.draft-grid {
+  z-index: -1;
+  opacity: var(--draft);
+  background-image:
+    linear-gradient(#92c0b923 1px, transparent 1px),
+    linear-gradient(90deg, #92c0b923 1px, transparent 1px);
+  background-size: 5% 5%;
+  mask-image: radial-gradient(ellipse, black 40%, transparent 72%);
+}
+.datum {
+  color: var(--teal-text);
+  opacity: calc(0.87 * var(--draft));
+}
+.passage-stage .plate {
+  position: absolute;
+  top: 48%;
+  left: 70%;
+  display: none;
+  transform: translate(-50%, -50%);
+  width: min(39vw, 66svh);
+  pointer-events: none;
+  z-index: -2;
+}
+.passage-stage:before {
+  z-index: -1;
+}
+.home-section[data-section="contact"] .wordmark {
+  width: min(23vw, 320px);
+  margin-bottom: 4svh;
+}
+.site .nav {
+  gap: clamp(19px, 2.8vw, 60px);
+}
+.detail {
+  overflow: clip;
+  background: var(--night);
+}
+.detail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 var(--gutter);
+  border-top: 1px solid #ffffff38;
+  padding-block: 30px 40px;
+}
+.detail-footer a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 14px;
+  font-weight: 620;
+  font-size: clamp(1.05rem, 1.52vw, 1.7rem);
+}
+.detail-footer .wordmark {
+  width: clamp(82px, 7vw, 116px);
+}
+.detail-footer a:hover {
+  color: var(--teal-text);
+}
+.inquiry {
+  display: grid;
+  gap: 18px;
+  margin-top: 32px;
+  width: 100%;
+}
+.inquiry label {
+  display: grid;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 610;
+}
+.inquiry :is(input, textarea, select) {
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: var(--brand-charcoal);
+  border: 1px solid #b7cdc85c;
+  min-width: 0;
+  width: 100%;
+  font-size: 1.06rem;
+  font-weight: 420;
+}
+.inquiry .detail-actions {
+  margin-top: 3px;
+  gap: 24px;
+}
+.inquiry small {
+  color: var(--muted-text);
+  font-size: 0.92rem;
+}
+.inquiry textarea {
+  resize: vertical;
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .site .nav a {
+    font-size: 0.93rem;
+  }
+  .site .nav {
+    gap: 18px;
+  }
+  .home-contact-link {
+    padding-inline: 17px;
+    gap: 14px;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  .passage-stage .plate {
+    width: min(64vw, 35svh);
+    top: 18%;
+  }
+  .home-section[data-section="contact"] .wordmark {
+    width: min(70vw, 346px);
+    margin-bottom: 3svh;
+  }
+}
+@media (max-width: 720px) {
+  .site .nav {
+    gap: 0;
+  }
+  .site .nav a {
+    min-height: 44px;
+  }
+  .site .nav {
+    max-height: calc(100svh - 66px);
+    overflow: auto;
+  }
+  .passage-stage .plate {
+    width: min(79vw, 32svh);
+    top: 18%;
+  }
+}
+@media (orientation: landscape) and (max-height: 620px) {
+  .passage-stage .plate {
+    top: 46%;
+    width: min(39vw, 70svh);
+  }
+}
+
+.business-mail {
+  color: var(--teal-text);
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  font-weight: 540;
+  overflow-wrap: anywhere;
+}
+.detail .business-mail:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.business-recipient {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  border-block: 1px solid #98bab340;
+  padding-block: 15px;
+  margin-bottom: 6px;
+}
+.business-recipient span {
+  color: var(--muted-text);
+}
+.business-recipient strong {
+  font-weight: 590;
+}
+@media (max-width: 540px) {
+  .business-recipient {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .business-recipient a {
+    grid-column: 2;
+  }
+  .detail-actions:has(.business-mail) {
+    gap: 6px 18px;
+  }
+  .business-mail {
+    font-size: 1rem;
+  }
+}

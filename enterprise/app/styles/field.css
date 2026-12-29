@@ -1,0 +1,197 @@
+.outcomes {
+  position: relative;
+  z-index: 4;
+  isolation: isolate;
+  color: var(--brand-ivory);
+  min-height: var(--screen);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: max(8svh, 72px) var(--gutter) max(12svh, 108px);
+}
+.outcomes::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      var(--night) 4%,
+      #101617e8 32%,
+      #10161785 56%,
+      #1016172e 86%
+    ),
+    linear-gradient(transparent 62%, var(--night) 98%);
+  mask-image: linear-gradient(transparent, black 9%, black 92%, transparent);
+}
+.passage:not([data-model]) .outcomes {
+  background:
+    linear-gradient(90deg, #101617f9, #10161754),
+    url(/editorial/contact.webp) right center/cover;
+}
+.benefit-content {
+  width: min(53vw, 850px);
+}
+.benefit-content h2 {
+  font-size: clamp(3rem, min(5.98vw, 10svh), 8rem);
+  line-height: 1.15;
+  font-weight: 690;
+  letter-spacing: -0.05em;
+}
+.benefit-content > p {
+  font-size: clamp(1.2rem, 1.7vw, 2.1rem);
+  color: var(--body-text);
+  line-height: 1.6;
+  margin-top: 1.25rem;
+  text-wrap: pretty;
+}
+.guide-links {
+  margin-top: clamp(32px, 6svh, 68px);
+  border-top: 1px solid #b7e0da73;
+}
+.guide-links a {
+  display: grid;
+  grid-template-columns: 5em 1fr auto;
+  gap: 0.85em;
+  align-items: center;
+  min-height: 72px;
+  padding: clamp(18px, 2.65svh, 40px) 0;
+  border-bottom: 1px solid #b7e0da40;
+  font-size: clamp(1.14rem, 1.66vw, 2rem);
+  line-height: 1.4;
+}
+.guide-links span,
+.guide-links svg {
+  color: var(--teal-text);
+  font-weight: 550;
+  font-size: 0.87em;
+}
+.guide-links strong {
+  font-weight: 575;
+  letter-spacing: -0.025em;
+}
+.guide-links a:hover strong,
+.guide-links a:focus-visible strong {
+  color: var(--teal-text);
+}
+@media (max-aspect-ratio: 11/10), (max-width: 900px) {
+  .outcomes {
+    justify-content: center;
+    padding-block: max(13svh, 74px) 75px;
+  }
+  .outcomes::before {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      #101617de 22%,
+      #101617f2 46%,
+      #101617 88%
+    );
+  }
+  .benefit-content {
+    width: min(100%, 720px);
+  }
+  .benefit-content h2 {
+    font-size: clamp(2.3rem, 9vw, 4.5rem);
+  }
+  .benefit-content > p {
+    font-size: 1.16rem;
+    margin-top: 12px;
+  }
+  .guide-links {
+    margin-top: 30px;
+  }
+  .guide-links a {
+    grid-template-columns: 1fr auto;
+    gap: 5px 9px;
+    font-size: clamp(1.05rem, 4.3vw, 1.42rem);
+    padding: 17px 0;
+  }
+  .guide-links svg {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .guide-links strong {
+    grid-column: 1;
+  }
+}
+@media (orientation: landscape) and (max-height: 620px) {
+  .benefit-content {
+    width: 83%;
+  }
+  .outcomes {
+    padding-block: 60px;
+  }
+  .guide-links a {
+    grid-template-columns: 5em 1fr auto;
+    min-height: 48px;
+  }
+  .guide-links svg,
+  .guide-links strong {
+    grid-area: auto;
+  }
+}
+.chapter-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: clamp(1.09rem, 1.36vw, 1.62rem);
+  padding-block: 0.67em;
+  border-bottom: 1px solid;
+  font-weight: 620;
+  line-height: 1.2;
+}
+.chapter-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.2vw;
+  margin-top: 2.8svh;
+}
+.chapter-links a {
+  margin: 0;
+  color: var(--teal-text);
+}
+.chapter-links a + a {
+  color: var(--body-text);
+  border-color: transparent;
+}
+.chapter-links a:hover {
+  color: var(--brand-ivory);
+  border-color: var(--brand-ivory);
+}
+.passage-stage .plate:before {
+  opacity: calc(0.64 - var(--formed, 0) * 0.48);
+}
+.chapter-copy p:not(.home-kicker) {
+  line-height: 1.55;
+}
+@media (max-width: 720px) {
+  .chapter-links {
+    gap: 15px;
+  }
+  .chapter-links a {
+    font-size: 1.04rem;
+    gap: 0.45em;
+  }
+
+  .chapter-copy .home-kicker {
+    font-size: 1rem;
+    margin-bottom: 11px;
+  }
+  .home-section[data-section="contact"] .wordmark {
+    width: 160px;
+  }
+}
+@media (max-width: 370px) {
+  .chapter-links {
+    gap: 9px;
+  }
+  .chapter-links a {
+    font-size: 0.93rem;
+  }
+}
+.passage:not([data-motion]) .passage-dock {
+  position: relative;
+}

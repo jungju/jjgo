@@ -1,0 +1,156 @@
+/* Approved card palette. The brighter ink preserves contrast for small labels. */
+:root {
+  --brand-charcoal: #191e20;
+  --brand-teal: #4d9088;
+  --brand-ivory: #f3f2ec;
+  --teal-text: #9cd5cc;
+  --body-text: #e2e8e5;
+  --muted-text: #b9c9c5;
+  --night: #101617;
+  accent-color: var(--brand-teal);
+  color-scheme: dark;
+}
+::selection {
+  color: var(--brand-charcoal);
+  background: var(--teal-text);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--night);
+  color: var(--brand-ivory);
+  scroll-behavior: smooth;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+figure {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+svg {
+  flex-shrink: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--teal-text);
+  outline-offset: 5px;
+}
+:where(h1, h2, h3, p, a, span) {
+  overflow-wrap: anywhere;
+}
+:where(h1, h2, h3) {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.sr-only,
+.skip-link:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip-link:focus {
+  position: absolute;
+  z-index: 10;
+  top: 18px;
+  left: 22px;
+  padding: 14px 24px;
+  background: var(--brand-ivory);
+  color: #111;
+}
+.site {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+}
+.topbar {
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid;
+  z-index: 5;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: max-content;
+}
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.brand .wordmark {
+  width: clamp(100px, 8.95vw, 162px);
+}
+.nav {
+  display: flex;
+  align-items: center;
+}
+.nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.language-toggle {
+  display: inline-flex;
+  justify-self: end;
+}
+.language-toggle a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.missing {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  font-family: system-ui, sans-serif;
+}
+@media (max-width: 720px) {
+  .brand .wordmark {
+    width: clamp(84px, 24vw, 104px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,52 @@
+/* The home page keeps its moving camera and expands the word behind the copy. */
+.plate[data-type] canvas {
+  width: 100vw;
+  height: 94svh;
+  inset: auto;
+  left: calc(50% + var(--word-offset, 0px));
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.plate[data-type]::before {
+  opacity: 0.12;
+}
+.chapter-copy {
+  text-shadow: 0 2px 12px #070c0dbd;
+}
+.scene-photo {
+  transition: opacity 0.33s ease;
+}
+.passage:has(.plate[data-type]) .home-section .scene-photo {
+  opacity: 0.3;
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .passage {
+    --copy-start: 32svh;
+  }
+  .plate[data-type] canvas {
+    height: min(82svh, 158vw);
+  }
+  .passage-stage .plate[data-type] canvas {
+    top: calc(50% + var(--copy-start) - 14svh);
+  }
+  .passage[data-motion]:has(.plate[data-type]) .home-section .scene-photo {
+    inset: 0;
+    mask-image: linear-gradient(
+      transparent,
+      black 11%,
+      #0007 26%,
+      #0006 65%,
+      transparent
+    );
+    opacity: 0.52;
+  }
+  .passage[data-motion] .home-section {
+    padding-top: var(--copy-start);
+    align-items: flex-start;
+  }
+  .passage[data-motion] .home-section .scene-photo img {
+    mask-image: linear-gradient(transparent, black 11%, black 68%, transparent);
+  }
+}
