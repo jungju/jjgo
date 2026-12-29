@@ -291,7 +291,7 @@ void main(){
  float paper=smoothstep(-.09,.11,cut);
  if(hidden>.5){
   if(ink<.19||cut<.0)discard;
-  color=vec4(.58,.857,.81,ink*(theme==4.?.012:.057)*paper);return;
+  color=vec4(.58,.857,.81,ink*(theme==4.?.012:.057)*paper*(1.-smoothstep(.0,.16,formation)));return;
  }
  vec3 pen=metal==2.?ivory:mix(teal,ivory,.54);
  vec3 cad=vec3(.039,.074,.072)+pen*(.018+.087*ao+.135*fres);
@@ -585,7 +585,7 @@ export async function assemblyView(
       }
       gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0);
     }
-    if (state.cad > 0.05 && formed === 0) {
+    if (state.cad > 0.05 && formed < 0.16) {
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
       gl.depthFunc(gl.GREATER);
       gl.depthMask(false);
@@ -594,6 +594,8 @@ export async function assemblyView(
       gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0);
     }
     if (formed > 0 && state.word) {
+      // The occluded CAD pass can now overlap the first particles.
+      gl.depthFunc(gl.LESS);
       const type = words.get(state.section)!;
       gl.bindBuffer(gl.ARRAY_BUFFER, type.dest);
       gl.enableVertexAttribArray(5);

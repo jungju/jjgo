@@ -9,28 +9,28 @@ export const homeCopy = {
     services: {
       ax: [
         "왜 AI에 맞춰 일하는\n방식을 바꿔야 할까요?",
-        "엑셀에 한 번, AI에 또 한 번. 같은 내용을 두 번 입력하지 않도록 저희가 지금 쓰시는 시스템과 결재 절차에 맞춰 AI를 설계해 드립니다.",
+        "지금 쓰는 업무 프로그램에 AI를 연결해 드립니다. AI가 필요한 자료를 찾아 사내 양식에 맞춰 결재 문서 초안을 씁니다.",
       ],
       security: [
         "AI에게도\n출입 권한이 필요합니다.",
-        "같은 질문이라도 계정에 따라 볼 수 있는 문서는 다릅니다. 에이전트가 검색하고 답하는 순간에도 그 경계가 지켜지는지 확인합니다.",
+        "열람 권한이 없는 문서의 내용이 AI 답변에 섞이지 않도록, 직원별로 어떤 자료를 찾고 볼 수 있는지 점검합니다.",
       ],
       education: [
-        "AI는 기존 교육으로\n다 담을 수 없습니다.",
-        "매일 하는 일에서 문제를 찾는 법부터 배웁니다. 문제를 단계별로 나누고, 어디에 AI를 쓸지 정한 뒤 해결책을 만들어 시험합니다.",
+        "매일 하는 일로\nAI를 배웁니다.",
+        "팀에서 시간이 많이 드는 일을 고르고, AI로 처리하는 방법을 실습합니다. 결과가 틀렸을 때 원인을 찾고 고치는 법도 배웁니다.",
       ],
       infra: [
-        "GPU를 사기 전에,\n지금 가진 장비부터.",
-        "동료들이 한꺼번에 접속할 때만 느려지나요? 실제 요청을 재현해 서버 설정으로 해결할 일과 장비 투자가 필요한 일을 구분합니다.",
+        "GPU를 사기 전에,\n기존 서버부터 봅니다.",
+        "지금 쓰는 서버로 몇 명이 동시에 일할 수 있는지 확인합니다. 장비를 더 사야 한다면 비용이 얼마나 들지도 비교해 드립니다.",
       ],
       advisory: [
         "이 견적대로\n계약해도 될까요?",
-        "제안서에 적힌 성능을 실제 업무로 확인합니다. 비용이 더 들 수 있는 조건을 찾고, 계약 전에 합의할 검수 기준을 정리해 드립니다.",
+        "제안서에 적힌 성능이 실제 업무에서도 나오는지 확인합니다. 견적에서 빠진 비용과 계약 전에 꼭 물어볼 사항을 짚어 드립니다.",
       ],
     },
     company: "AI를 설계할 때,\n서버부터 봅니다.",
     background:
-      "소프트웨어 개발과 인프라 운영 경력 15년 이상. 대기업 사내 클라우드와 GPU 인프라부터 금융·의료 AI, 제조·방산 AX까지 현장에서 쌓은 경험으로 설계합니다.",
+      "15년 이상 소프트웨어를 개발하고 서버를 운영해 왔습니다. 대기업 사내 클라우드와 GPU 인프라, 금융·의료 AI, 제조·방산 현장에서 쌓은 경험을 바탕으로 설계합니다.",
     about: "회사 소개",
     consultingTitle: "지금 가장 해결하고 싶은\n문제는 무엇인가요?",
     consultingBody:
@@ -47,28 +47,28 @@ export const homeCopy = {
     services: {
       ax: [
         "Why change how you\nwork to fit AI?",
-        "Once in Excel, again in AI. We build AI around your existing systems and approvals so you only enter the information once.",
+        "We connect AI to the tools you already use. It finds the records you need and drafts a document in your usual format for approval.",
       ],
       security: [
         "AI needs access\nlimits, too.",
-        "We test the same request with and without permission to read the source. We document exposures and retest the affected features after a fix.",
+        "We check what each employee can find and whether AI answers reveal information from documents they can’t open.",
       ],
       education: [
-        "AI takes more\nthan a lecture.",
-        "Start with a problem your team faces every day. Break the work into steps, decide where AI would help, then build and test a solution.",
+        "Learn AI through\nyour daily work.",
+        "Your team picks a time-consuming task and learns to use AI to do it. Participants check the results and practise fixing mistakes.",
       ],
       infra: [
         "Before you buy\nanother GPU.",
-        "Does AI slow down when everyone logs in? We replay peak demand to see what tuning can fix and when new hardware makes sense.",
+        "We test how many people your servers can support at once and compare the cost of tuning what you have with buying more hardware.",
       ],
       advisory: [
         "Is the proposal\nworth the cost?",
-        "We test the vendor’s claims on your tasks, identify costs that could rise and help you agree on acceptance criteria before signing.",
+        "We test the vendor’s claims on your actual tasks and flag missing costs and questions to ask before you sign.",
       ],
     },
     company: "AI design starts\nwith your servers.",
     background:
-      "Over 15 years in software and infrastructure inform our designs, from enterprise GPU infrastructure and private clouds to financial and medical AI, manufacturing and defense.",
+      "We draw on over 15 years in software and infrastructure, from private clouds and GPU systems to AI in finance, healthcare, manufacturing and defense.",
     about: "ABOUT JJGO",
     consultingTitle: "What problem would\nyou like to solve first?",
     consultingBody:

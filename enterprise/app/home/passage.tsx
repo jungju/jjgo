@@ -21,12 +21,12 @@ const labels = {
       "금속 아치의 단면을 지나 로비로 들어가고, 티타늄 조형물의 구조를 따라 이동하는 가상의 3D 공간.",
     steps: [
       [
-        "RAG, 기술만으로는\n승부할 수 없습니다.",
-        "AI 에이전트가 사내 문서의 맥락을 읽고, 일이 지연되는 원인과 개선 방법을 짚어 줍니다.",
+        "AI가 찾은 답,\n근거까지 한눈에.",
+        "답변 옆에 문서 이름과 원문을 함께 보여 드립니다. 어떤 내용을 근거로 답했는지 바로 확인하세요.",
       ],
       [
         "회사 문서는 밖으로\n나가지 않습니다.",
-        "외부망과 분리된 에어갭 환경에서 에이전트가 허용된 사내 자료만 찾아 답합니다.",
+        "인터넷과 분리된 사내망에서도 문서 검색부터 답변 작성까지 회사 안에서 처리하도록 구축합니다.",
       ],
     ],
   },
@@ -41,17 +41,21 @@ const labels = {
       "A virtual flight through the structure of an archway and the individual blades of a titanium sculpture.",
     steps: [
       [
-        "RAG takes more\nthan technology.",
-        "An AI agent reads your documents in context, identifies what slows work down and suggests how to fix it.",
+        "See the answer\nand its source.",
+        "Each answer shows the document name and the original passage so you can check the source on the spot.",
       ],
       [
         "Your documents\nstay inside.",
-        "On an air-gapped network, the agent finds answers using only the internal documents each person can access.",
+        "We set up search and answer generation on your own network, even when it has no internet connection.",
       ],
     ],
   },
 };
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
+function smooth(start: number, end: number, value: number) {
+  const t = clamp((value - start) / (end - start));
+  return t * t * (3 - 2 * t);
+}
 const last = 159;
 const seconds = last / 24;
 const small = "(max-width: 720px) and (orientation: portrait)";
@@ -144,6 +148,12 @@ export function Passage({
               return;
             }
             model = view;
+            // A cold load may finish partway through the camera sweep.
+            if (limit && position > 0)
+              canvas.animate([{ opacity: 0 }, { opacity: 1 }], {
+                duration: 240,
+                easing: "ease-out",
+              });
             root.setAttribute("data-model", "");
             schedule();
           })
@@ -267,17 +277,26 @@ export function Passage({
         (index > (model ? 35 : 0) && video.readyState >= 2) ||
           (index > (model ? 35 : 0) && root.hasAttribute("data-film")),
       );
-      const fade = clamp(1 - t / 0.12);
+      // Keep the shade continuous while the two captions trade places.
+      const fade = 1 - smooth(0, 0.14, t);
+      root.style.setProperty(
+        "--shade",
+        String(smooth(0.035, 0.2, t) * (1 - smooth(0.87, 1, t))),
+      );
+      root.style.setProperty(
+        "--film-mix",
+        String(model ? smooth(0.22, 0.36, t) : smooth(0, 0.09, t)),
+      );
       root.toggleAttribute("data-underway", t > 0.01 || auto);
       hero.inert = fade < 0.08;
       root.style.setProperty("--intro", String(fade));
       root.style.setProperty(
         "--search",
-        String(clamp((t - 0.125) / 0.09) * clamp((0.547 - t) / 0.08)),
+        String(smooth(0.115, 0.215, t) * (1 - smooth(0.435, 0.55, t))),
       );
       root.style.setProperty(
         "--answer",
-        String(clamp((t - 0.572) / 0.09) * clamp((0.966 - t) / 0.092)),
+        String(smooth(0.55, 0.665, t) * (1 - smooth(0.85, 0.97, t))),
       );
       root.style.setProperty("--progress", (position / limit) * 100 + "%");
       root.style.setProperty("--pan-x", -mx * 15 + "px");
@@ -289,8 +308,8 @@ export function Passage({
       }
       // A moving cut exposes the measured ribs and wall panels. Use the decoded
       // film frame for registration while scrubbing in either direction.
-      const cut = clamp((t - 0.007) / 0.138) * clamp((0.609 - t) / 0.152);
-      const metal = clamp((t - 0.895) / 0.105);
+      const cut = smooth(0.005, 0.17, t) * (1 - smooth(0.4, 0.655, t));
+      const metal = smooth(0.84, 1, t);
       const amount = Math.max(cut, metal);
       if (!requested && u > 0.01) {
         requested = true;
@@ -324,10 +343,11 @@ export function Passage({
       const visible = !!model && amount > 0 && u < 0.68;
       canvas.style.display = visible ? "block" : "none";
       if (visible) {
-        const edge = (1 - amount) * 132 - 16;
+        // A wide, soft sweep prevents a bright edge between the render and CAD.
+        const edge = (1 - amount) * 166 - 64;
         canvas.style.maskImage =
           amount < 1
-            ? `linear-gradient(102deg, transparent ${edge}%,black ${edge + 13}%)`
+            ? `linear-gradient(102deg, transparent ${edge}%,black ${edge + 62}%)`
             : "none";
         const sample = Math.max(
           0,
@@ -348,19 +368,19 @@ export function Passage({
       // The lobby installation recedes as the first sculpture unfolds.
       // At the midpoint between chapters, its individual parts expand into
       // a technical drawing and the next section's drawing closes in.
-      entrance.style.opacity = String(clamp((0.68 - u) / 0.42));
+      entrance.style.opacity = String(1 - smooth(0.18, 0.68, u));
       plate.style.display = u > 0.285 ? "block" : "none";
       if (u > 0.285) {
         const chapter = Math.max(1, Math.min(sections.length, Math.round(u)));
         const d = u - chapter;
         const between = Math.abs(d);
         const phase = clamp((between - 0.06) / 0.35);
-        const reveal = clamp((u - 0.285) / 0.355);
+        const reveal = smooth(0.285, 0.64, u);
         const cad = clamp((phase - 0.08) * 1.55);
         const compact = stacked.matches;
         const from = Math.max(1, Math.floor(u));
         const to = Math.min(from + 1, sections.length);
-        const sweep = clamp((u - from - 0.345) / 0.31);
+        const sweep = smooth(0.32, 0.68, u - from);
         const axis = (index: number) => (index % 2 === 0 ? -1 : 1);
         const shift = (1 - sweep) * axis(from) + sweep * axis(to);
         const objectKey = sections[chapter - 1];
@@ -374,7 +394,7 @@ export function Passage({
           ? stops[chapter] - target + stage.offsetHeight * 0.18 + "px"
           : "";
         plate.style.opacity = String(
-          reveal * (compact ? clamp((0.5 - between) / 0.16) : 1),
+          reveal * (compact ? 1 - smooth(0.3, 0.5, between) : 1),
         );
         const formation = clamp((0.305 - between) / 0.207);
         plate.style.setProperty("--draft", String(cad * (1 - formation)));

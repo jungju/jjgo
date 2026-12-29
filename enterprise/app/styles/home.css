@@ -137,6 +137,7 @@ html:has(.site) {
   --progress: 0%;
   --pan-x: 0px;
   --pan-y: 0px;
+  --shade: 0;
   --search: 0;
   --answer: 0;
   --screen: max(620px, 100svh);
@@ -195,11 +196,17 @@ html:has(.site) {
 .passage-visual canvas {
   display: none;
 }
+.passage[data-motion] .passage-visual video {
+  transition: opacity 180ms ease-out;
+}
+.passage[data-motion] .passage-dock {
+  transition: opacity 180ms ease;
+}
 .passage-visual video {
   opacity: 0;
 }
 .passage[data-film] video {
-  opacity: 1;
+  opacity: var(--film-mix, 0);
 }
 .passage-stage:before {
   z-index: -2;
@@ -224,7 +231,7 @@ html:has(.site) {
     ),
     radial-gradient(
       ellipse at bottom left,
-      rgba(8, 13, 14, calc(0.99 * (var(--search) + var(--answer)))) 26%,
+      rgba(8, 13, 14, calc(0.99 * var(--shade))) 26%,
       transparent 82%
     );
 }
@@ -572,6 +579,7 @@ html:has(.site) {
   justify-content: flex-end;
 }
 .chapters {
+  overflow: clip;
   position: relative;
   pointer-events: none;
 }
@@ -941,7 +949,7 @@ html:has(.site) {
       #101617ba,
       transparent 15%,
       transparent 39%,
-      rgba(11, 16, 17, calc(0.94 * (var(--search) + var(--answer)))) 70%,
+      rgba(11, 16, 17, calc(0.94 * var(--shade))) 70%,
       var(--night) 99%
     );
   }

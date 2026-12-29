@@ -16,7 +16,7 @@ export function Outcomes({ locale }: { locale: SiteLocale }) {
         <p>
           {locale === "ko"
             ? "구축부터 기술 자문까지, 필요한 서비스를 선택하세요."
-            : "Choose the service that fits your next decision."}
+            : "Choose the service you need, from AI development to technical advice."}
         </p>
         <nav className="guide-links" aria-labelledby="benefits-title">
           {productIds.map((id) => {

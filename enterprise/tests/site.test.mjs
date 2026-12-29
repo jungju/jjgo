@@ -321,17 +321,20 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         start,
         lang === "ko"
-          ? /RAG, 기술만으로는\s*승부할 수 없습니다\./
-          : /RAG takes more\s*than technology\./,
+          ? /AI가 찾은 답,\s*근거까지 한눈에\./
+          : /See the answer\s*and its source\./,
       );
-      assert.match(start, lang === "ko" ? /에어갭 환경/ : /air-gapped network/);
+      assert.match(
+        start,
+        lang === "ko" ? /인터넷과 분리된 사내망/ : /no internet connection/,
+      );
       assert.match(
         html,
         lang === "ko" ? /딱 필요한 만큼/ : /Just what you need/,
       );
       assert.match(
         html,
-        lang === "ko" ? /AI는 기존 교육으로/ : /AI takes more/,
+        lang === "ko" ? /매일 하는 일로\s*AI를 배웁니다/ : /Learn AI through/,
       );
 
       assert.match(
@@ -343,6 +346,11 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         start,
         lang === "ko" ? /비싼 GPU 없이도/ : /without buying expensive GPUs/,
+      );
+      assert.doesNotMatch(html, /엑셀에 한 번|Once in Excel/);
+      assert.match(
+        html,
+        lang === "ko" ? /결재 문서 초안/ : /drafts a document/,
       );
       assert.doesNotMatch(html, /\bPCB\b|\bASMR\b|\/films\//i);
     },

@@ -4,23 +4,19 @@
   height: 94svh;
   inset: auto;
   left: calc(50% + var(--word-offset, 0px));
-  top: 50%;
+  top: calc(50% - 9svh);
   transform: translate(-50%, -50%);
   pointer-events: none;
-}
-.plate[data-type]::before {
-  opacity: 0.12;
 }
 .chapter-copy {
   text-shadow: 0 2px 12px #070c0dbd;
 }
-.scene-photo {
-  transition: opacity 0.33s ease;
-}
-.passage:has(.plate[data-type]) .home-section .scene-photo {
+/* The photograph belongs to the scrolling section. Mesh swaps must
+   never change its exposure, crop, or edge feathering. */
+.passage[data-motion] .home-section .scene-photo {
   opacity: 0.3;
+  inset-block: -8%;
 }
-
 @media (max-aspect-ratio: 11/10) {
   .passage {
     --copy-start: 32svh;
@@ -29,14 +25,15 @@
     height: min(82svh, 158vw);
   }
   .passage-stage .plate[data-type] canvas {
-    top: calc(50% + var(--copy-start) - 14svh);
+    /* Keep the tall AX above the heading without clipping it on short screens. */
+    top: calc(50% + max(2svh, var(--copy-start) - 21svh));
   }
-  .passage[data-motion]:has(.plate[data-type]) .home-section .scene-photo {
-    inset: 0;
+  .passage[data-motion] .home-section .scene-photo {
+    inset: -8% 0;
     mask-image: linear-gradient(
       transparent,
-      black 11%,
-      #0007 26%,
+      #000c 16%,
+      #0008 32%,
       #0006 65%,
       transparent
     );
@@ -47,6 +44,6 @@
     align-items: flex-start;
   }
   .passage[data-motion] .home-section .scene-photo img {
-    mask-image: linear-gradient(transparent, black 11%, black 68%, transparent);
+    mask-image: linear-gradient(transparent, black 17%, black 68%, transparent);
   }
 }

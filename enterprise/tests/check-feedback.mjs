@@ -324,6 +324,11 @@ const check = async (lang, width, height) => {
       { timeout: 7000 },
     );
     const canvas = await page.locator(".plate canvas").boundingBox();
+    const wordCenter = (canvas.y + canvas.height / 2) / height;
+    assert.ok(
+      Math.abs(wordCenter - (small ? 0.29 : 0.39)) < 0.01,
+      name + " raised home lettering " + id + " " + wordCenter,
+    );
     assert.ok(
       canvas.width >= width * 0.96,
       name + " lettering must span viewport " + id,
@@ -369,6 +374,35 @@ const check = async (lang, width, height) => {
     7,
     name + " separate English lettering in each chapter",
   );
+  // Scroll through a complete mesh swap. The photo should retain its
+  // exposure and crop even when the word canvas changes dimensions.
+  const photoState = () =>
+    page.locator("#ax .scene-photo").evaluate((el) => {
+      const css = getComputedStyle(el);
+      return [
+        css.opacity,
+        css.maskImage,
+        css.height,
+        getComputedStyle(el.querySelector("img")).maskImage,
+      ];
+    });
+  const resting = await photoState();
+  await page.evaluate(() => {
+    const ax = document.getElementById("ax").getBoundingClientRect().top;
+    const infra = document.getElementById("infra").getBoundingClientRect().top;
+    scrollBy({ top: (ax + infra) / 2, behavior: "instant" });
+  });
+  await page.waitForSelector(".plate[data-live]:not([data-type])", {
+    state: "attached",
+    timeout: 4000,
+  });
+  await page.waitForTimeout(380);
+  assert.deepEqual(
+    await photoState(),
+    resting,
+    name + " photo changed during CAD transition",
+  );
+  await showChapter("ax");
   const diagram = await page.locator(".plate").boundingBox();
 
   const description = await sizeOf(page.locator("#ax .chapter-copy p").nth(1));
