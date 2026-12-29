@@ -16,8 +16,8 @@ export const homeCopy = {
         "열람 권한이 없는 문서의 내용이 AI 답변에 섞이지 않도록, 직원별로 어떤 자료를 찾고 볼 수 있는지 점검합니다.",
       ],
       education: [
-        "매일 하는 일로\nAI를 배웁니다.",
-        "팀에서 시간이 많이 드는 일을 고르고, AI로 처리하는 방법을 실습합니다. 결과가 틀렸을 때 원인을 찾고 고치는 법도 배웁니다.",
+        "AI를 배웠는데,\n왜 일은 안 줄까요?",
+        "AI가 초안을 빨리 써도 고치는 데 더 오래 걸릴 수 있습니다. 매일 하는 업무로 실습하고, 검토와 수정까지 포함해 시간이 줄었는지 확인합니다.",
       ],
       infra: [
         "GPU를 사기 전에,\n기존 서버부터 봅니다.",
@@ -54,8 +54,8 @@ export const homeCopy = {
         "We check what each employee can find and whether AI answers reveal information from documents they can’t open.",
       ],
       education: [
-        "Learn AI through\nyour daily work.",
-        "Your team picks a time-consuming task and learns to use AI to do it. Participants check the results and practise fixing mistakes.",
+        "You’ve learned AI.\nWhy is work piling up?",
+        "A quick draft can take hours to fix. Your team tests AI on a recurring task and checks whether it saves time once review and corrections are included.",
       ],
       infra: [
         "Before you buy\nanother GPU.",

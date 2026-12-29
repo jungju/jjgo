@@ -202,46 +202,47 @@ export const products = {
     },
     education: {
       title: "AI 실무 교육",
-      headline: "스스로 고칠 수 있어야\n교육이 끝납니다.",
+      headline: "교육 다음 날에도\n스스로 할 수 있게.",
       intro:
-        "현업은 AI에 맡길 일을 고르고, 개발자는 업무에 연결하고, 운영자는 결과를 검증합니다. 교육 후 팀이 맡을 역할에 맞춰 과정을 설계합니다.",
+        "매주 반복하는 업무 하나가 교재가 됩니다. 불필요한 단계를 먼저 덜어내고, AI에 맡기면 효과가 있는 일만 골라 팀에 맞는 방법을 만듭니다.",
       action: "교육 문의",
       benefits: [
         [
-          "과제 선정부터 배웁니다",
-          "처리 빈도와 대기 시간, 실수했을 때의 영향을 따져 AI를 먼저 적용할 업무를 정합니다.",
+          "도구를 고르기 전에 일을 살핍니다",
+          "어디서 자주 기다리고 무엇을 다시 입력하는지 찾습니다. 절차만 바꿔도 해결되는 일과 AI가 필요한 일을 구분합니다.",
         ],
         [
-          "결과를 판단하는 법을 익힙니다",
-          "출처를 대조하고 오류 원인을 분류합니다. 설정을 바꾼 뒤 같은 질문으로 개선 여부를 확인합니다.",
+          "고치는 시간까지 잽니다",
+          "같은 업무를 기존 방식과 AI로 각각 끝내 봅니다. 걸린 시간과 놓친 내용을 비교해 더 빠르고 정확한 방법을 찾습니다.",
         ],
         [
-          "동료에게 넘겨 봅니다",
-          "다른 팀원이 안내서로 작업을 다시 수행합니다. 설명이 빠진 단계는 교육 중에 보완합니다.",
+          "도구가 바뀌어도 응용합니다",
+          "필요한 자료와 좋은 결과의 기준을 스스로 정합니다. 새 도구가 나와도 같은 기준으로 시험해 바꿀 가치가 있는지 판단할 수 있습니다.",
         ],
       ],
-      scope: "교육 후에도 팀에 남는 자료",
+      scope: "팀이 함께 쓰는 업무 가이드",
       proof:
-        "개발자 교육과 멘토링 경험을 바탕으로, 참가자의 숙련도와 사내 장비에 맞춰 실습 범위를 정합니다.",
+        "교육 마지막에는 동료가 안내서만 보고 같은 일을 해 봅니다. 막히는 부분은 함께 고쳐 다음 담당자도 따라 할 수 있게 정리합니다.",
       deliverables: [
         [
+          "업무별 실행 절차",
+          "어떤 자료를 넣고, AI에 무엇을 요청하고, 어디서 사람이 판단할지 작업 순서대로 남깁니다.",
+        ],
+        [
+          "교육 전후 비교 기록",
+          "단계별 소요 시간과 오류, 수정한 내용을 기록합니다. 계속 쓸 방법과 보완할 부분을 구분합니다.",
+        ],
+        [
           "직무별 실습 자료",
-          "과제 정의서와 작업 절차를 정리합니다. 개발 과정에는 실행 코드와 환경 설정도 포함합니다.",
-        ],
-        [
-          "오답 분석용 평가 질문",
-          "기대 답변과 출처를 대조할 수 있도록 질문별 확인 기준을 정리합니다.",
-        ],
-        [
-          "운영 인계서",
-          "문서 등록, 변경 전후 비교, 오류 발생 시 복구 방법을 실습 결과와 함께 남깁니다.",
+          "현업에는 반복해서 쓸 요청 문안과 검토 기준을, 개발·운영 과정에는 실행 코드와 환경 설정, 복구 절차를 제공합니다.",
         ],
       ],
-      closing: "현업에서 겪는 문제로 수업을 시작하세요.",
-      prompt: "참가자의 업무와 교육 후 스스로 해내고 싶은 일을 알려주세요.",
+      closing: "어떤 일을 더 빨리 끝내고 싶으신가요?",
+      prompt:
+        "참가자가 자주 하는 업무와 가장 오래 걸리는 단계를 알려주세요. 그 일에 맞춰 실습을 설계해 드립니다.",
       work: {
         label: "직무별 교육 과정",
-        title: "교육의 목표를\n맡은 일에 맞춥니다.",
+        title: "맡은 일에 따라\n배울 내용도 달라집니다.",
         areas: [
           [
             "의사결정자와 현업 담당자",
@@ -497,47 +498,47 @@ export const products = {
     },
     education: {
       title: "Hands-on AI training",
-      headline: "Build skills your\nteam can keep.",
+      headline: "Put AI to work the\nday after training.",
       intro:
-        "Business teams choose a task, developers connect it to existing tools and operators verify results. We tailor each course to the responsibilities participants will take on.",
+        "Bring a task your team repeats every week. We help you cut unnecessary steps, find where AI helps and build a process your team can run on its own.",
       action: "Discuss training",
       benefits: [
         [
-          "Learn on your own tasks",
-          "Use your team’s questions and available documents to design a practical exercise.",
+          "Start with the work",
+          "Find delays and duplicate entry. Decide what a simpler process can fix and where an AI tool would help.",
         ],
         [
-          "Trace a wrong answer",
-          "Tell a missed search result from a model that misread the right passage.",
+          "Count the time spent fixing errors",
+          "Complete the same task with and without AI. Compare total time, missed details and corrections before choosing a method.",
         ],
         [
-          "Hand over with confidence",
-          "A colleague follows the guide to update a document, check the result and roll back a change.",
+          "Know when to switch tools",
+          "Define the inputs and what a good result looks like. Use those criteria to judge whether a new tool is worth adopting.",
         ],
       ],
-      scope: "What stays with your team",
+      scope: "A guide your team can use together",
       proof:
-        "Drawing on developer training and mentoring experience, we adapt the exercises to your team’s skill level and available hardware.",
+        "At the end of the course, a colleague repeats the task using only the written instructions. We work through any gaps together so the next person can follow the process.",
       deliverables: [
         [
-          "Role-specific materials",
-          "Receive the task definition and instructions. Developer courses also include runnable code and environment settings.",
+          "Step-by-step instructions",
+          "Capture what to provide, what to ask AI to do and where a person needs to make a decision.",
         ],
         [
-          "Evaluation questions",
-          "Compare responses and citations against the criteria for each question.",
+          "Before-and-after results",
+          "Record time, errors and corrections at each step. Identify what to keep and what needs another pass.",
         ],
         [
-          "Handover guide",
-          "Repeat document updates, compare results and practice recovery with a written guide.",
+          "Materials for each role",
+          "Business teams get reusable prompts and review criteria. Technical courses include code, configuration and recovery instructions.",
         ],
       ],
-      closing: "Bring a problem from your own team.",
+      closing: "Which task would you like to finish sooner?",
       prompt:
-        "Tell us who will attend and what they want to handle independently.",
+        "Tell us what your team does often and which step takes the longest. We’ll build the practical session around it.",
       work: {
         label: "Training by role",
-        title: "Teach the work each team will own",
+        title: "Each role has a different job to master",
         areas: [
           [
             "Business teams and leaders",

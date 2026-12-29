@@ -334,7 +334,9 @@ for (const [lang, base] of Object.entries(bases)) {
       );
       assert.match(
         html,
-        lang === "ko" ? /매일 하는 일로\s*AI를 배웁니다/ : /Learn AI through/,
+        lang === "ko"
+          ? /AI를 배웠는데,\s*왜 일은 안 줄까요/
+          : /Why is work piling up/,
       );
 
       assert.match(
@@ -447,6 +449,12 @@ test("the home guide links to complete services without intermediate decisions",
     );
     assert.match(page(base + "ax/"), /API/);
     assert.match(page(base + "advisory/"), /CTO/);
+    const education = page(base + "education/");
+    assert.match(education, lang === "ko" ? /검토 기준/ : /review criteria/);
+    assert.match(
+      education,
+      lang === "ko" ? /교육 전후 비교 기록/ : /Before-and-after results/,
+    );
     assert.match(page(base + "infra/"), /GPU/);
   }
 });

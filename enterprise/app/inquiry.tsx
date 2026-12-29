@@ -51,7 +51,7 @@ export function Inquiry({
     }
   }
   return (
-    <div className="inquiry">
+    <div className="inquiry ph-no-capture">
       <div className="business-recipient">
         <span>{ko ? "받는 곳" : "To"}</span>
         <strong>제이제이고(JJGo)</strong>
