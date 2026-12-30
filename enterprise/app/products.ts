@@ -8,6 +8,10 @@ export function isProduct(section: Section): section is Product {
 }
 
 type Pair = readonly [string, string];
+type OfferEmphasis = Record<
+  "headline" | "intro" | "work" | "scope" | "proof" | "closing" | "prompt",
+  string
+>;
 type Offer = {
   title: string;
   headline: string;
@@ -20,6 +24,7 @@ type Offer = {
   deliverables: readonly [Pair, Pair, Pair];
   closing: string;
   prompt: string;
+  emphasis: OfferEmphasis;
 };
 
 export const products = {
@@ -30,6 +35,15 @@ export const products = {
       intro:
         "클라우드, 플랫폼 서비스, SI 경험을 바탕으로 기존 시스템에 AI 직원을 구축합니다. 사내 지식을 찾아 판단에 필요한 정보를 정리하고, 기존 결재 절차 안에서 업무를 처리하도록 설계합니다.",
       action: "AX 도입 문의",
+      emphasis: {
+        headline: "AI라는 동료를 더합니다.",
+        intro: "AI 직원",
+        work: "실제 업무 실행까지",
+        scope: "기업에 맞춘 구축",
+        proof: "운영팀이 이어받을 수 있는 환경",
+        closing: "첫 AI 직원",
+        prompt: "원하는 결과",
+      },
       benefits: [
         [
           "기존 시스템을 그대로 활용",
@@ -88,6 +102,15 @@ export const products = {
       intro:
         "대기업 사내 클라우드와 GPU 운영 경험을 바탕으로 실제 업무량, 응답 품질, 동시 사용자를 측정합니다. 보유 서버의 활용부터 증설과 클라우드까지 성능과 운영비를 함께 고려해 구성합니다.",
       action: "인프라 문의",
+      emphasis: {
+        headline: "AI 인프라를 설계합니다.",
+        intro: "성능과 운영비",
+        work: "인프라 설계",
+        scope: "사내 클라우드까지",
+        proof: "데이터가 저장되는 곳부터 답변이 나오는 경로",
+        closing: "필요한 인프라",
+        prompt: "요청이 몰리는 시간대",
+      },
       benefits: [
         [
           "실제 업무로 성능 측정",
@@ -147,6 +170,15 @@ export const products = {
       intro:
         "개발 조직과 시스템 구조를 이해하는 기술 자문으로 투자 판단을 돕습니다. 실제 업무를 기준으로 성능과 비용을 검증하고 기업의 목표에 맞는 개발 범위와 투자 시점을 제안합니다.",
       action: "기술 자문 문의",
+      emphasis: {
+        headline: "최적점을 찾습니다.",
+        intro: "성능과 비용",
+        work: "외부 CTO 자문까지",
+        scope: "납품 검수까지",
+        proof: "의사결정에 필요한 근거",
+        closing: "중요한 기술 결정",
+        prompt: "어떤 판단이 필요한지",
+      },
       benefits: [
         [
           "투자 비용의 전체 범위 파악",
@@ -206,6 +238,15 @@ export const products = {
       intro:
         "기업의 실제 업무를 교재로 삼습니다. 직무별로 AI를 적용하고 처리 시간과 결과의 품질을 비교해, 배운 내용을 다음 날부터 팀이 스스로 활용할 수 있도록 교육합니다.",
       action: "교육 문의",
+      emphasis: {
+        headline: "진짜 AI 교육",
+        intro: "다음 날부터 팀이 스스로 활용",
+        work: "AI 실무 역량",
+        scope: "실무 자산",
+        proof: "다음 담당자도 따라 할 수 있게",
+        closing: "AI 교육",
+        prompt: "가장 오래 걸리는 단계",
+      },
       benefits: [
         [
           "기업의 실제 업무로 실습",
@@ -265,6 +306,15 @@ export const products = {
       intro:
         "클라우드 보안과 의료 AI의 접근 권한 설계 경험을 바탕으로 사내망과 에어갭 환경에 맞는 보안 체계를 설계합니다. 원문, 검색, AI 답변, 로그까지 데이터가 이동하는 경로를 확인하고 검증합니다.",
       action: "보안 진단 문의",
+      emphasis: {
+        headline: "함께 보호합니다.",
+        intro: "사내망과 에어갭 환경",
+        work: "보안 설계",
+        scope: "재검증까지 이어지는 보안",
+        proof: "원문에서 답변까지",
+        closing: "보안 요구",
+        prompt: "누가 어디까지 볼 수 있어야 하는지",
+      },
       benefits: [
         [
           "AI 전체 경로의 접근 통제",
@@ -325,6 +375,15 @@ export const products = {
       intro:
         "Drawing on cloud, platform and systems integration experience, we build AI teammates that turn company knowledge into informed decisions and approved workflows.",
       action: "Discuss AX",
+      emphasis: {
+        headline: "the way you work",
+        intro: "AI teammates",
+        work: "everyday execution",
+        scope: "from design to operations",
+        proof: "handover to your operations team",
+        closing: "first AI teammate",
+        prompt: "what outcome you need",
+      },
       benefits: [
         [
           "Keep your existing systems",
@@ -384,6 +443,15 @@ export const products = {
       intro:
         "Drawing on enterprise cloud and GPU operations experience, we size infrastructure for real workloads, concurrent users, answer quality and operating cost.",
       action: "Discuss servers",
+      emphasis: {
+        headline: "built for your business",
+        intro: "answer quality and operating cost",
+        work: "your workload",
+        scope: "a private cloud",
+        proof: "path from stored data to a finished answer",
+        closing: "infrastructure your business needs",
+        prompt: "the work that slows down",
+      },
       benefits: [
         [
           "Measure real workloads",
@@ -443,6 +511,15 @@ export const products = {
       intro:
         "Engineering leadership experience informs our review of real-world performance, development scope and cost, so you can decide where and when to invest.",
       action: "Discuss a proposal",
+      emphasis: {
+        headline: "cost and performance",
+        intro: "real-world performance, development scope and cost",
+        work: "fractional CTO support",
+        scope: "sign-off",
+        proof: "fractional CTO support",
+        closing: "technical decisions",
+        prompt: "evaluating an existing system",
+      },
       benefits: [
         [
           "Understand the full investment",
@@ -502,6 +579,15 @@ export const products = {
       intro:
         "Your team’s actual work becomes the training material. Participants apply AI, measure time and quality, and learn to run the process on their own.",
       action: "Discuss training",
+      emphasis: {
+        headline: "that changes work",
+        intro: "measure time and quality",
+        work: "Practical AI skills",
+        scope: "Practical resources",
+        proof: "the next person can follow the process",
+        closing: "your team’s work",
+        prompt: "which step takes the longest",
+      },
       benefits: [
         [
           "Practise on your actual tasks",
@@ -561,6 +647,15 @@ export const products = {
       intro:
         "Drawing on cloud security and medical AI access controls, we design safeguards for private and air-gapped networks, tracing data from source to answer and logs.",
       action: "Discuss a review",
+      emphasis: {
+        headline: "and AI together",
+        intro: "private and air-gapped networks",
+        work: "AI answers",
+        scope: "assessment through retesting",
+        proof: "follow information from source to answer",
+        closing: "security requirements",
+        prompt: "who should be able to see them",
+      },
       benefits: [
         [
           "Control access throughout AI workflows",

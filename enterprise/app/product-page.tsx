@@ -20,6 +20,7 @@ import {
   Users,
 } from "lucide-react";
 import { ContactLink } from "./contact-link";
+import { AccentText } from "./accent-text";
 import { products, type Product } from "./products";
 import { labels, pathFor, type SiteLocale } from "./site-spec";
 
@@ -70,6 +71,7 @@ export function ProductPage({
 }) {
   const ko = locale === "ko";
   const product = products[locale][section];
+  const { emphasis } = product;
   const productName = labels[locale][section];
   const { icons, alt } = visuals[section];
   const action = pathFor(locale, "contact") + "?topic=" + section;
@@ -115,8 +117,12 @@ export function ProductPage({
               <span aria-current="page">JJGO {productName}</span>
             </nav>
             <p className="product-kind">{product.title}</p>
-            <h1 id="product-title">{product.headline}</h1>
-            <p className="product-intro">{product.intro}</p>
+            <h1 id="product-title">
+              <AccentText text={product.headline} accent={emphasis.headline} />
+            </h1>
+            <p className="product-intro">
+              <AccentText text={product.intro} accent={emphasis.intro} body />
+            </p>
             <div className="detail-actions">
               <ContactLink href={action} label={product.action} />
               <a className="scope-link" href="#inquiry">
@@ -136,7 +142,9 @@ export function ProductPage({
           return (
             <div key={title}>
               <Icon size={30} strokeWidth={1.5} aria-hidden />
-              <h2>{title}</h2>
+              <h2>
+                <span className="title-accent">{title}</span>
+              </h2>
               <p>{body}</p>
             </div>
           );
@@ -146,7 +154,9 @@ export function ProductPage({
         <div className="product-inner use-grid">
           <div className="use-copy">
             <p className="home-kicker">{product.work.label}</p>
-            <h2>{product.work.title}</h2>
+            <h2>
+              <AccentText text={product.work.title} accent={emphasis.work} />
+            </h2>
             <img
               className="work-photo"
               src={"/examples/" + section + ".webp"}
@@ -160,7 +170,9 @@ export function ProductPage({
           <div className="work-areas">
             {product.work.areas.map(([heading, description]) => (
               <section key={heading}>
-                <h3>{heading}</h3>
+                <h3>
+                  <span className="title-accent">{heading}</span>
+                </h3>
                 <p>{description}</p>
               </section>
             ))}
@@ -170,15 +182,21 @@ export function ProductPage({
       <section id="inquiry" className="product-scope product-inner">
         <div>
           <p className="home-kicker">{ko ? "제공 범위" : "What’s included"}</p>
-          <h2>{product.scope}</h2>
-          <p>{product.proof}</p>
+          <h2>
+            <AccentText text={product.scope} accent={emphasis.scope} />
+          </h2>
+          <p>
+            <AccentText text={product.proof} accent={emphasis.proof} body />
+          </p>
         </div>
         <ul>
           {product.deliverables.map(([title, body]) => (
             <li key={title}>
               <ClipboardCheck aria-hidden size={23} strokeWidth={1.5} />
               <div>
-                <h3>{title}</h3>
+                <h3>
+                  <span className="title-accent">{title}</span>
+                </h3>
                 <p>{body}</p>
               </div>
             </li>
@@ -188,8 +206,12 @@ export function ProductPage({
       <section className="product-cta">
         <div className="product-inner">
           <div>
-            <h2>{product.closing}</h2>
-            <p>{product.prompt}</p>
+            <h2>
+              <AccentText text={product.closing} accent={emphasis.closing} />
+            </h2>
+            <p>
+              <AccentText text={product.prompt} accent={emphasis.prompt} body />
+            </p>
           </div>
           <a href={action}>
             {product.action}

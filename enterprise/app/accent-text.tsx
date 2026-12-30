@@ -1,4 +1,4 @@
-export function HomeText({
+export function AccentText({
   text,
   accent,
   body = false,
@@ -13,7 +13,7 @@ export function HomeText({
   return (
     <>
       {text.slice(0, index)}
-      <span className={body ? "home-body-accent" : "home-title-accent"}>
+      <span className={body ? "body-accent" : "title-accent"}>
         {accent}
       </span>
       {text.slice(index + accent.length)}

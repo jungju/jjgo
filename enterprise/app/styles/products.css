@@ -86,6 +86,7 @@
   margin: 0.26em 0 0.39em;
   white-space: pre-line;
   text-wrap: initial;
+  text-shadow: 0 2px 14px #0a121359;
 }
 .product-page:lang(en) .detail-copy h1 {
   font-size: clamp(2.5rem, 4.54vw, 5rem);
@@ -96,7 +97,17 @@
   max-width: 26em;
   line-height: 1.57;
   font-weight: 450;
-  color: var(--body-text);
+  color: #dce7e3;
+}
+
+.product-page
+  :is(.product-values h2, .work-areas h3, .product-scope li h3)
+  .title-accent {
+  --title-accent-gradient: linear-gradient(
+    110deg,
+    var(--brand-ivory) 16%,
+    #b8e0d9 100%
+  );
 }
 .product-page .detail-actions {
   margin-top: clamp(24px, 2.5vw, 44px);
@@ -178,6 +189,16 @@
   margin: 0.48em 0 0.6em;
   white-space: pre-line;
   text-wrap: pretty;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .product-page :is(.product-use, .product-scope, .product-cta) h2 {
+      animation: heading-entrance linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
 }
 
 .product-use .use-grid {

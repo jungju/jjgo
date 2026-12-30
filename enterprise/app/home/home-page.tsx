@@ -9,7 +9,7 @@ import { productNames } from "../catalog";
 import { homeCopy } from "./home-data";
 import { Passage } from "./passage";
 import { Outcomes } from "./outcomes";
-import { HomeText } from "./home-text";
+import { AccentText } from "../accent-text";
 
 export function HomePage({ locale }: { locale: SiteLocale }) {
   const text = homeCopy[locale],
@@ -21,10 +21,10 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
         intro={
           <header className="home-hero">
             <h1>
-              <HomeText text={text.heroTitle} accent={text.heroTitleAccent} />
+              <AccentText text={text.heroTitle} accent={text.heroTitleAccent} />
             </h1>
             <p className="home-hero-summary">
-              <HomeText text={text.heroBody} accent={text.heroBodyAccent} body />
+              <AccentText text={text.heroBody} accent={text.heroBodyAccent} body />
             </p>
             <div className="home-hero-actions">
               <ContactLink
@@ -70,10 +70,10 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                 <div className="chapter-copy">
                   <p className="home-kicker">{label}</p>
                   <h2>
-                    <HomeText text={title} accent={titleAccent} />
+                    <AccentText text={title} accent={titleAccent} />
                   </h2>
                   <p>
-                    <HomeText text={body} accent={bodyAccent} body />
+                    <AccentText text={body} accent={bodyAccent} body />
                   </p>
                   {key === "contact" ? (
                     <>

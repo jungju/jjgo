@@ -8,7 +8,7 @@ import { Plate } from "../plate";
 import type { AssemblyView } from "../assembly";
 import type { SectionView } from "./section-view";
 import { homeCopy } from "./home-data";
-import { HomeText } from "./home-text";
+import { AccentText } from "../accent-text";
 
 const labels = {
   ko: {
@@ -639,10 +639,10 @@ export function Passage({
         {text.steps.map(([title, body, titleAccent, bodyAccent]) => (
           <div key={title} className="passage-caption">
             <p className="caption-title">
-              <HomeText text={title} accent={titleAccent} />
+              <AccentText text={title} accent={titleAccent} />
             </p>
             <p>
-              <HomeText text={body} accent={bodyAccent} body />
+              <AccentText text={body} accent={bodyAccent} body />
             </p>
           </div>
         ))}

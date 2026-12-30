@@ -14,6 +14,54 @@
   color: var(--brand-charcoal);
   background: var(--teal-text);
 }
+
+.site .title-accent {
+  color: #bee3dc;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .site .title-accent {
+    background-image: var(
+      --title-accent-gradient,
+      linear-gradient(
+        110deg,
+        var(--brand-ivory) 0%,
+        #dceae6 28%,
+        #a7d8d0 72%,
+        #9acac0 100%
+      )
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 9px #0c171875);
+  }
+}
+
+.site .body-accent {
+  color: #b8e0d9;
+}
+
+@keyframes heading-entrance {
+  from {
+    opacity: 0.68;
+    translate: 0 0.22em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .site .title-accent {
+    background-image: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    filter: none;
+  }
+}
 * {
   box-sizing: border-box;
 }

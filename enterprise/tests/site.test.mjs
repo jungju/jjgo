@@ -180,7 +180,12 @@ for (const [lang, base] of Object.entries(bases)) {
                 '"',
             ),
           );
-          assert.match(html, /<h1 id="product-title">[^<]+<\/h1>/);
+          assert.match(
+            html,
+            /<h1 id="product-title">[\s\S]*?<span class="title-accent">[^<]+<\/span>[\s\S]*?<\/h1>/,
+          );
+          assert.equal(html.match(/class="title-accent"/g)?.length, 13);
+          assert.equal(html.match(/class="body-accent"/g)?.length, 3);
         } else {
           assert.match(
             html,
@@ -277,12 +282,12 @@ for (const [lang, base] of Object.entries(bases)) {
     lang + " opens at the unbranded entrance and leads with customer value",
     () => {
       const styledHtml = page(base);
-      assert.equal(styledHtml.match(/class="home-title-accent"/g)?.length, 11);
-      assert.equal(styledHtml.match(/class="home-body-accent"/g)?.length, 11);
+      assert.equal(styledHtml.match(/class="title-accent"/g)?.length, 11);
+      assert.equal(styledHtml.match(/class="body-accent"/g)?.length, 11);
       // Accent spans are purely presentational. Verify the existing copy across
       // their inline boundaries without discarding the page's structure.
       const html = styledHtml.replace(
-        /<span class="home-(?:title|body)-accent">([^<]+)<\/span>/g,
+        /<span class="(?:title|body)-accent">([^<]+)<\/span>/g,
         "$1",
       );
       const start =

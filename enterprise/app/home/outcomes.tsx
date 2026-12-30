@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { pathFor, type SiteLocale } from "../site-spec";
 import { productIds, productNames } from "../catalog";
 import { products } from "../products";
-import { HomeText } from "./home-text";
+import { AccentText } from "../accent-text";
 export function Outcomes({ locale }: { locale: SiteLocale }) {
   return (
     <section
@@ -12,13 +12,13 @@ export function Outcomes({ locale }: { locale: SiteLocale }) {
     >
       <div className="benefit-content">
         <h2 id="benefits-title">
-          <HomeText
+          <AccentText
             text={locale === "ko" ? "정교한 맞춤" : "Precisely tailored"}
             accent={locale === "ko" ? "맞춤" : "tailored"}
           />
         </h2>
         <p>
-          <HomeText
+          <AccentText
             text={
               locale === "ko"
                 ? "AI 구축부터 기술 자문까지, 기업에 꼭 필요한 서비스를 선택하세요."

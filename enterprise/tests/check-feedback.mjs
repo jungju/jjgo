@@ -335,7 +335,9 @@ const check = async (lang, width, height) => {
   await page.evaluate(() => document.fonts.ready);
   assert.match(
     await page.locator("h1").innerText(),
-    lang === "ko" ? /기술부터/ : /claims/,
+    lang === "ko"
+      ? /비용과 성능의\s+최적점을 찾습니다/
+      : /The right balance of\s+cost and performance/,
   );
   assert.match(
     await page.locator(".work-areas").innerText(),
