@@ -9,6 +9,7 @@ import { productNames } from "../catalog";
 import { homeCopy } from "./home-data";
 import { Passage } from "./passage";
 import { Outcomes } from "./outcomes";
+import { HomeText } from "./home-text";
 
 export function HomePage({ locale }: { locale: SiteLocale }) {
   const text = homeCopy[locale],
@@ -19,8 +20,12 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
         locale={locale}
         intro={
           <header className="home-hero">
-            <h1>{text.heroTitle}</h1>
-            <p className="home-hero-summary">{text.heroBody}</p>
+            <h1>
+              <HomeText text={text.heroTitle} accent={text.heroTitleAccent} />
+            </h1>
+            <p className="home-hero-summary">
+              <HomeText text={text.heroBody} accent={text.heroBodyAccent} body />
+            </p>
             <div className="home-hero-actions">
               <ContactLink
                 label={text.contactAction}
@@ -37,11 +42,23 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
           aria-label={text.scope}
         >
           {sections.map((key) => {
-            const [label, title, body] = isProduct(key)
+            const [label, title, body, titleAccent, bodyAccent] = isProduct(key)
               ? [productNames[key], ...text.services[key]]
               : key === "about"
-                ? ["ABOUT", text.company, text.background]
-                : ["CONTACT", text.consultingTitle, text.consultingBody];
+                ? [
+                    "ABOUT",
+                    text.company,
+                    text.background,
+                    text.companyAccent,
+                    text.backgroundAccent,
+                  ]
+                : [
+                    "CONTACT",
+                    text.consultingTitle,
+                    text.consultingBody,
+                    text.consultingTitleAccent,
+                    text.consultingBodyAccent,
+                  ];
             return (
               <section
                 key={key}
@@ -52,8 +69,12 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                 <ScenePhoto section={key} />
                 <div className="chapter-copy">
                   <p className="home-kicker">{label}</p>
-                  <h2>{title}</h2>
-                  <p>{body}</p>
+                  <h2>
+                    <HomeText text={title} accent={titleAccent} />
+                  </h2>
+                  <p>
+                    <HomeText text={body} accent={bodyAccent} body />
+                  </p>
                   {key === "contact" ? (
                     <>
                       <ContactLink

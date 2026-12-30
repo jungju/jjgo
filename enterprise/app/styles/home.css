@@ -275,6 +275,62 @@ html:has(.site) {
   white-space: pre-line;
   letter-spacing: -0.055em;
   margin: 0 0 clamp(21px, 3.2svh, 42px);
+  text-shadow: 0 2px 14px #0a121359;
+}
+
+.landing .home-title-accent {
+  color: #bee3dc;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .landing .home-title-accent {
+    background-image: linear-gradient(
+      110deg,
+      var(--brand-ivory) 0%,
+      #dceae6 28%,
+      #a7d8d0 72%,
+      #9acac0 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 9px #0c171875);
+  }
+}
+
+.landing .home-body-accent {
+  color: #b8e0d9;
+}
+
+@media (forced-colors: active) {
+  .landing .home-title-accent {
+    background-image: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    filter: none;
+  }
+}
+
+@keyframes home-heading-entrance {
+  from {
+    opacity: 0.68;
+    translate: 0 0.22em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .passage[data-motion] :is(.benefit-content h2, .chapter-copy h2) {
+      animation: home-heading-entrance linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
 }
 .site:lang(ko) .home-hero h1 {
   font-family: "JJGO Korean", "Noto Sans KR", var(--font-body);
@@ -288,7 +344,7 @@ html:has(.site) {
   line-height: 1.09;
 }
 .home-hero-summary {
-  color: var(--brand-ivory);
+  color: #dce7e3;
   font-size: clamp(1.5rem, 1.91vw, 2.25rem);
   line-height: 1.59;
   font-weight: 460;
@@ -408,7 +464,7 @@ html:has(.site) {
   font-size: clamp(1.35rem, 1.91vw, 2.25rem);
   font-weight: 475;
   line-height: 1.52;
-  color: var(--brand-ivory);
+  color: #dce7e3;
   text-wrap: balance;
 }
 .passage-dock {
@@ -709,7 +765,7 @@ html:has(.site) {
 .chapter-copy p:not(.home-kicker) {
   font-size: clamp(1.38rem, 1.86vw, 2.2rem);
   line-height: 1.7;
-  color: var(--brand-ivory);
+  color: #dce7e3;
   max-width: 27em;
 }
 .home-link,

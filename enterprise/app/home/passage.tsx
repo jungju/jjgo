@@ -8,6 +8,7 @@ import { Plate } from "../plate";
 import type { AssemblyView } from "../assembly";
 import type { SectionView } from "./section-view";
 import { homeCopy } from "./home-data";
+import { HomeText } from "./home-text";
 
 const labels = {
   ko: {
@@ -23,10 +24,14 @@ const labels = {
       [
         "이질감 없는 혁신",
         "새로운 도구를 배우거나 업무 방식을 바꿀 필요 없이, 지금 쓰는 시스템에 AI를 더해 업무 효율을 높입니다.",
+        "혁신",
+        "업무 효율",
       ],
       [
         "쉬지 않는 철통 보안",
         "인터넷과 분리된 사내망에 AI를 구축하고, 정보 접근과 보안 상태를 지속적으로 모니터링합니다.",
+        "철통 보안",
+        "사내망",
       ],
     ],
   },
@@ -43,10 +48,14 @@ const labels = {
       [
         "Seamless innovation",
         "We bring AI into the systems you already use to improve efficiency, without requiring you to learn new tools or change how you work.",
+        "innovation",
+        "the systems you already use",
       ],
       [
         "Security around the clock",
         "We deploy AI on your internal network, isolated from the internet, and continuously monitor information access and security.",
+        "Security",
+        "internal network",
       ],
     ],
   },
@@ -627,10 +636,14 @@ export function Passage({
         </div>
         <Plate />
         {intro}
-        {text.steps.map(([title, body]) => (
+        {text.steps.map(([title, body, titleAccent, bodyAccent]) => (
           <div key={title} className="passage-caption">
-            <p className="caption-title">{title}</p>
-            <p>{body}</p>
+            <p className="caption-title">
+              <HomeText text={title} accent={titleAccent} />
+            </p>
+            <p>
+              <HomeText text={body} accent={bodyAccent} body />
+            </p>
           </div>
         ))}
       </section>

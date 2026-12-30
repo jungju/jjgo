@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { pathFor, type SiteLocale } from "../site-spec";
 import { productIds, productNames } from "../catalog";
 import { products } from "../products";
+import { HomeText } from "./home-text";
 export function Outcomes({ locale }: { locale: SiteLocale }) {
   return (
     <section
@@ -11,12 +12,25 @@ export function Outcomes({ locale }: { locale: SiteLocale }) {
     >
       <div className="benefit-content">
         <h2 id="benefits-title">
-          {locale === "ko" ? "정교한 맞춤" : "Precisely tailored"}
+          <HomeText
+            text={locale === "ko" ? "정교한 맞춤" : "Precisely tailored"}
+            accent={locale === "ko" ? "맞춤" : "tailored"}
+          />
         </h2>
         <p>
-          {locale === "ko"
-            ? "AI 구축부터 기술 자문까지, 기업에 꼭 필요한 서비스를 선택하세요."
-            : "From AI implementation to technical advice, choose the services your business needs."}
+          <HomeText
+            text={
+              locale === "ko"
+                ? "AI 구축부터 기술 자문까지, 기업에 꼭 필요한 서비스를 선택하세요."
+                : "From AI implementation to technical advice, choose the services your business needs."
+            }
+            accent={
+              locale === "ko"
+                ? "기업에 꼭 필요한 서비스"
+                : "services your business needs"
+            }
+            body
+          />
         </p>
         <nav className="guide-links" aria-labelledby="benefits-title">
           {productIds.map((id) => {

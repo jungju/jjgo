@@ -276,7 +276,15 @@ for (const [lang, base] of Object.entries(bases)) {
   test(
     lang + " opens at the unbranded entrance and leads with customer value",
     () => {
-      const html = page(base);
+      const styledHtml = page(base);
+      assert.equal(styledHtml.match(/class="home-title-accent"/g)?.length, 11);
+      assert.equal(styledHtml.match(/class="home-body-accent"/g)?.length, 11);
+      // Accent spans are purely presentational. Verify the existing copy across
+      // their inline boundaries without discarding the page's structure.
+      const html = styledHtml.replace(
+        /<span class="home-(?:title|body)-accent">([^<]+)<\/span>/g,
+        "$1",
+      );
       const start =
         html.match(/<section class="passage-stage"[\s\S]*?<\/section>/)?.[0] ??
         "";
