@@ -1,0 +1,135 @@
+/* The unread letter takes only its own corner. No backdrop or scroll lock. */
+.jj-nudge {
+  --edge:clamp(20px, 2.6vw, 42px);
+  --right:max(var(--edge), env(safe-area-inset-right));
+  --bottom:calc(var(--edge) + env(safe-area-inset-bottom));
+  position:fixed; right:var(--right); bottom:var(--bottom);
+  z-index:8; width:62px; height:48px; line-height:1;
+  --serif:"NanumMyeongjo","Nanum Myeongjo","나눔명조","Noto Serif KR",Batang,serif;
+}
+/* Keep the bottom row of tour controls and footer links tappable. */
+.landing .jj-nudge {--bottom:calc(clamp(28px,5svh,80px) + 63px + env(safe-area-inset-bottom));}
+.detail .jj-nudge {--bottom:calc(98px + env(safe-area-inset-bottom));}
+.jj-envelope {display:grid;place-items:center;width:100%;height:100%;border-radius:4px;}
+.jj-fold {
+  display:block;position:relative;width:100%;aspect-ratio:1.55;
+  background:#144f46;border-radius:3px;
+  box-shadow:0 5px 14px #00141066,0 1px 3px #06191499,0 0 0 1px #d4f2e799;
+  transform-origin:50% 84%; transform:rotate(-4deg);
+}
+.jj-nudge[data-quiet="false"] .jj-fold {animation:jj-wiggle .95s ease-in-out both;}
+@keyframes jj-wiggle {
+  0% {opacity:0;transform:translateY(9px) rotate(-4deg);}
+  24% {opacity:1;transform:translateY(-2px) rotate(-4deg);}
+  39% {transform:rotate(-14deg);}
+  55% {transform:rotate(6deg);}
+  70% {transform:rotate(-10deg);}
+  85% {transform:rotate(-1deg);}
+  100% {transform:rotate(-4deg);}
+}
+.jj-fold:before,.jj-fold:after,.jj-lid:before,.jj-lid:after,.jj-pocket,.jj-pocket:before {
+  content:"";position:absolute;inset:0;border-radius:inherit;
+}
+.jj-fold:before {
+  background:linear-gradient(128deg,#527f76,#255550 48%,#12403b 96%);
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+}
+.jj-pocket {filter:drop-shadow(0 -1px 1.5px #06201b82);}
+.jj-pocket:before {
+  clip-path:polygon(0 100%,48% 42%,50% 41%,52% 42%,100% 100%);
+  background:linear-gradient(140deg,#598a7f,#31685f 54%,#214e48);
+}
+.jj-lid {
+  position:absolute;inset:0;filter:drop-shadow(0 2px 2px #07191673) drop-shadow(0 1px 0 #0b2c25);
+  transform-origin:center top;transform-style:preserve-3d;border-radius:inherit;
+}
+.jj-lid:before {
+  clip-path:polygon(0 0,100% 0,53% 57%,51% 58.5%,49% 58.5%,47% 57%);
+  background:linear-gradient(160deg,#a2dace -40%,#66a99d 36%,#2e7167 75%);
+  border-top:1px solid #b3d5c6c2;
+}
+.jj-lid:after {
+  clip-path:polygon(0 0,100% 0,53% 57%,51% 58.5%,49% 58.5%,47% 57%);
+  background:url(/paper-grain.svg);opacity:.26;mix-blend-mode:overlay;
+}
+.jj-fold:after {background:url(/paper-grain.svg);opacity:.45;mix-blend-mode:overlay;pointer-events:none;}
+.jj-seal {position:absolute;top:54%;left:50%;width:29%;transform:translate(-50%,-50%) rotate(7deg);
+  filter:drop-shadow(1px 2px 1px #0d2624b3) drop-shadow(0 1px 1px #04171577);z-index:2;}
+.jj-dismiss {
+  position:absolute;right:-15px;top:-15px;width:30px;height:30px;
+  display:grid;place-items:center;color:#f8f3e8;
+}
+.jj-dismiss svg {background:#152623eb;box-shadow:0 0 0 1px #ffffff45;border-radius:50%;padding:3px;width:19px;height:19px;}
+@media (hover:hover) and (pointer:fine) {
+  .jj-nudge:not(:hover):not(:focus-within) .jj-dismiss {opacity:0;pointer-events:none;}
+}
+.jj-read {
+  position:fixed;inset:auto var(--right) calc(var(--bottom) + 62px) auto;
+  width:min(374px,100vw - 2 * var(--edge));
+  max-height:calc(100dvh - var(--bottom) - 80px - env(safe-area-inset-top));
+  margin:0;padding:0;border:0;border-radius:4px;
+  background:#f8f4e7;box-shadow:0 8px 35px #00171365,0 2px 5px #00171355;
+  overflow:auto;color-scheme:light;scrollbar-width:thin;
+}
+.jj-read:popover-open {animation:jj-unfold .23s ease-out both;transform-origin:right bottom;}
+@keyframes jj-unfold {from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.jj-paper {
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:26px clamp(23px, 6vw, 32px) 21px;
+  background:linear-gradient(140deg,#fdfaf0,#f8f4e7 56%,#f4eddc);color:#263b37;
+  font:500 16px/1.72 var(--serif);letter-spacing:-.03em;
+}
+.jj-paper:before,.jj-paper:after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;}
+.jj-paper:before {background:url(/paper-grain.svg);opacity:.22;mix-blend-mode:multiply;}
+.jj-paper:after {inset:10px;border:1px solid #91693430;}
+.jj-post,.jj-origin {display:flex;justify-content:space-between;}
+.jj-origin {flex-direction:column;justify-content:center;gap:12px;}
+.jj-ink {display:block;width:62px;aspect-ratio:522/142;background:#24524a;mask:url(/brand/JJGO.svg) center/contain no-repeat;}
+.jj-origin time {font:11px/1.4 var(--font-body,system-ui,sans-serif);letter-spacing:.1em;color:#58746b;}
+.jj-stamp {position:relative;width:31%;transform:rotate(5deg);margin:-1.5% 0 0;
+  color:#27655f; text-align:center;padding:5px 6px 4px; background:#e3e8d9;
+  border:1px solid #407e7166;outline:3px dotted #39796f55; outline-offset:2px;}
+.jj-stamp img {display:block;width:100%;height:auto;mix-blend-mode:multiply;}
+.jj-stamp span {font:600 7px/1.1 Georgia,serif;display:block;letter-spacing:.15em;white-space:nowrap;}
+.jj-stamp svg {position:absolute;width:84%;left:-52%;bottom:2%;transform:rotate(-17deg);
+  fill:none;stroke:#63492f;stroke-width:1.3;opacity:.72;}
+.jj-stamp text {font:700 9px Georgia,serif;stroke:none;fill:#5a402c;text-anchor:middle;}
+.jj-actions {
+  display:flex;justify-content:space-between;align-items:center;padding:0 12px;
+  color:#f4f1e6;background:#1d413c;position:sticky;bottom:0;
+}
+.jj-actions :is(a,button) {display:inline-flex;align-items:center;gap:7px;min-height:44px;padding-inline:7px;font-size:14px;}
+.jj-actions :focus-visible {outline-offset:-3px;}
+.jj-writing {display:flex;align-items:center;gap:10px;line-height:1.5;background:#f4eddc;color:#264b46;}
+.jj-writing {padding:30px;font:16px/1.6 var(--serif);}
+.jj-full-text {white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;margin:22px 0 8px;line-height:1.72;}
+.jj-full-text::first-line {font-weight:700;color:#214941;}
+.jj-letter-note {
+  display:flex;gap:6px;padding:9px clamp(9px, 12vw - 29px, 18px);background:#eef1e9;color:#3c5851;
+  border-top:1px solid #3c585122;font:400 13px/1.55 var(--font-body,system-ui,sans-serif);
+  word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em;text-wrap:pretty;
+}
+.jj-letter-note svg {flex:none;margin-top:2px;}
+@media (max-width:600px) {
+  .site .jj-nudge {--edge:18px;width:50px;height:44px;}
+  .landing .jj-nudge {--bottom:calc(78px + env(safe-area-inset-bottom));}
+  .jj-paper {font-size:15px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .jj-nudge *, .jj-nudge {animation:none!important;transition:none!important;}
+}
+
+
+.jj-info {
+  position:absolute;z-index:1;left:-16px;top:-15px;width:30px;height:30px;
+  display:grid;place-items:center;color:#f8f3e8;
+}
+.jj-info svg {background:#152623;border-radius:50%;padding:2px;width:20px;height:20px;}
+.jj-privacy {
+  position:fixed;inset:auto var(--right) calc(var(--bottom) + 68px) auto;
+  width:min(310px,100vw - 2 * var(--edge));
+  max-height:calc(100dvh - var(--bottom) - 86px - env(safe-area-inset-top));
+  margin:0;border:1px solid #728e88;border-radius:6px;padding:14px 16px;
+  background:#152623;color:#f8f3e8;box-shadow:0 5px 25px #00171355;
+  font:400 14px/1.6 var(--font-body,system-ui,sans-serif);word-break:keep-all;overflow-wrap:anywhere;
+}

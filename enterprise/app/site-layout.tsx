@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { LanguageToggle } from "./language-toggle";
 import { HomeMenu } from "./home/home-menu";
 import { Wordmark } from "./wordmark";
+import { VisitLetter } from "./visit-letter";
 import {
   type SiteLocale,
   type PageName,
@@ -89,6 +90,7 @@ export function SiteLayout({
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>
+      {page !== "contact" && <VisitLetter locale={locale} page={page} />}
     </div>
   );
 }
