@@ -168,7 +168,7 @@ const check = async (lang, width, height) => {
   assert.ok(body >= (small ? 16 : 25), name + " intro " + body);
   assert.ok(
     (
-      await page.locator(".passage-visual img").evaluate((e) => e.currentSrc)
+      await page.locator(".courtyard-still").evaluate((e) => e.currentSrc)
     ).includes("/atrium/courtyard"),
   );
   assert.equal(
@@ -198,6 +198,37 @@ const check = async (lang, width, height) => {
     const distance = await page.locator(".entry-length").evaluate(
       (entry) => entry.offsetHeight - document.querySelector(".passage-stage").offsetHeight,
     );
+    // Reach the caption on a cold visit before a single film frame is available.
+    let resumeFilm;
+    const gate = new Promise((resolve) => { resumeFilm = resolve; });
+    const movie = "**/atrium/passage.mp4";
+    const delayFilm = async (route) => {
+      await gate;
+      await route.continue();
+    };
+    await page.route(movie, delayFilm);
+    try {
+      await page.mouse.wheel(0, Math.round(distance * 0.77));
+      await page.waitForFunction(() => {
+        const root = document.querySelector(".passage");
+        return Number(root.style.getPropertyValue("--answer")) > 0.95;
+      });
+      const layers = await page.evaluate(async () => {
+        const lobby = document.querySelector(".lobby-still");
+        await lobby.decode();
+        const opacity = (selector) => getComputedStyle(document.querySelector(selector)).opacity;
+        return [opacity(".courtyard-still"), opacity(".lobby-still"), opacity(".passage video")];
+      });
+      assert.deepEqual(layers, ["0", "1", "0"], "show only the lobby while the film is pending");
+      await capture("lobby-before-video");
+    } finally {
+      resumeFilm();
+    }
+    await page.waitForFunction(() => getComputedStyle(document.querySelector(".passage video")).opacity === "1");
+    await page.unroute(movie, delayFilm);
+    await page.mouse.wheel(0, -Math.ceil(distance));
+    await page.waitForSelector(".passage:not([data-underway]):not([data-film])");
+
     // Start with a decoded entrance frame, then cross into the lobby in one wheel gesture.
     await page.mouse.wheel(0, Math.round(distance * 0.1));
     await page.waitForFunction(() => {

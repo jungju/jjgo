@@ -118,6 +118,15 @@ export function Passage({
     let raf = 0,
       previous = 0,
       lastFrame = -1;
+    // currentTime is the requested seek position. Only the presented frame
+    // tells us whether the film has actually reached the interior.
+    let presentedTime = 0;
+    let videoCallback = 0;
+    function presented(_: number, metadata: VideoFrameCallbackMetadata) {
+      presentedTime = metadata.mediaTime;
+      schedule();
+      videoCallback = video.requestVideoFrameCallback(presented);
+    }
     let atEnd = false;
     let position = 0,
       target = 0;
@@ -286,10 +295,13 @@ export function Passage({
         "--shade",
         String(smooth(0.035, 0.2, t) * (1 - smooth(0.87, 1, t))),
       );
-      root.style.setProperty(
-        "--film-mix",
-        String(model ? smooth(0.22, 0.36, t) : smooth(0, 0.09, t)),
-      );
+      const lobby = smooth(0.44, 0.55, t);
+      // The still is frame 108 (4.5 s). Dissolve back into the moving
+      // interior only after the decoder has presented that part of the shot.
+      const interiorFilm = smooth(4.5, 4.85, presentedTime);
+      const film = model ? smooth(0.22, 0.36, t) : smooth(0, 0.09, t);
+      root.style.setProperty("--lobby", String(lobby));
+      root.style.setProperty("--film-mix", String(film * (1 - lobby * (1 - interiorFilm))));
       root.toggleAttribute("data-underway", t > 0.01 || auto);
       hero.inert = fade < 0.08;
       root.style.setProperty("--intro", String(fade));
@@ -507,6 +519,18 @@ export function Passage({
       options,
     );
     root.addEventListener("pointermove", pointer, options);
+    if ("requestVideoFrameCallback" in HTMLVideoElement.prototype) {
+      videoCallback = video.requestVideoFrameCallback(presented);
+    } else {
+      const decoded = () => {
+        if (!video.seeking && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+          presentedTime = video.currentTime;
+          schedule();
+        }
+      };
+      video.addEventListener("seeked", decoded, options);
+      video.addEventListener("timeupdate", decoded, options);
+    }
     for (const event of ["loadedmetadata", "loadeddata", "seeked"])
       video.addEventListener(event, schedule, options);
     video.addEventListener(
@@ -568,6 +592,7 @@ export function Passage({
         });
     }
     return () => {
+      if (videoCallback) video.cancelVideoFrameCallback(videoCallback);
       sizing.disconnect();
       events.abort();
       video.pause();
@@ -585,12 +610,17 @@ export function Passage({
           <picture>
             <source media={small} srcSet="/atrium/courtyard-small.webp" />
             <img
+              className="courtyard-still"
               src="/atrium/courtyard.webp"
               fetchPriority="high"
               alt=""
               width="1586"
               height="992"
             />
+          </picture>
+          <picture>
+            <source media={small} srcSet="/atrium/lobby-small.webp" />
+            <img className="lobby-still" src="/atrium/lobby.webp" alt="" />
           </picture>
           <video aria-hidden="true" muted playsInline preload="none" />
           <canvas aria-hidden="true" />

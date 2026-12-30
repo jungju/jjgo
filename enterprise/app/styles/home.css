@@ -196,8 +196,11 @@ html:has(.site) {
 .passage-visual canvas {
   display: none;
 }
-.passage[data-motion] .passage-visual video {
-  transition: opacity 180ms ease-out;
+.passage-visual .courtyard-still {
+  opacity: calc(1 - var(--lobby, 0));
+}
+.passage-visual .lobby-still {
+  opacity: var(--lobby, 0);
 }
 .passage[data-motion] .passage-dock {
   transition: opacity 180ms ease;
