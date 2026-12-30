@@ -546,8 +546,8 @@ const check = async (lang, width, height) => {
         u.searchParams.get("topic") === slug,
     );
     await page.waitForFunction(
-      (i) => document.querySelector("select")?.value === String(i),
-      index,
+      (topic) => document.querySelector('form.inquiry select[name="topic"]')?.value === topic,
+      slug,
     );
   }
   // The project method, company and contact routes keep the reading layout.

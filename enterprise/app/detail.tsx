@@ -96,7 +96,7 @@ function Article({
                 contact
                   ? ko
                     ? "문의 작성"
-                    : "Draft inquiry"
+                    : "Start an inquiry"
                   : ko
                     ? "프로젝트 문의"
                     : "Discuss a project"

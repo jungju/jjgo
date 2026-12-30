@@ -499,6 +499,32 @@ test("about lists personal experience separately from customer relationships", (
   }
 });
 
+test("both contact forms require consent and prevent native GET submission before hydration", () => {
+  for (const [lang, base] of Object.entries(bases)) {
+    const html = page(base + "contact/");
+    const form = html.match(/<form\b[^>]*>[\s\S]*?<\/form>/i)?.[0] ?? "";
+    assert.equal(attr(form, "method"), "post");
+    assert.match(attr(form, "class") || "", /\bph-no-capture\b/);
+    assert.match(form, /<fieldset\b[^>]*\bdisabled\b/i);
+    const controls = form.match(/<(?:input|select|textarea)\b[^>]*>/gi) ?? [];
+    const field = name => controls.find(tag => attr(tag, "name") === name) ?? "";
+    for (const name of ["topic", "name", "email", "message", "consent"]) {
+      assert.match(field(name), /\srequired\b/i, name);
+    }
+    assert.doesNotMatch(field("company"), /\srequired\b/i);
+    for (const [name, max] of Object.entries({company:75, name:70, email:254, message:800})) {
+      assert.equal(attr(field(name), "maxlength"), String(max));
+    }
+    assert.equal(attr(field("email"), "type"), "email");
+    assert.equal(attr(field("consent"), "type"), "checkbox");
+    assert.doesNotMatch(field("consent"), /\schecked\b/i);
+    assert.match(field("website"), /\shidden\b/i);
+    assert.match(form, lang === "ko" ? /90일/ : /90 days/);
+    assert.match(form, /<button\b[^>]*type="submit"/i);
+    assert.match(form, lang === "ko" ? /문의 보내기/ : /Send inquiry/);
+  }
+});
+
 test("inquiries identify the business without personal registration data", () => {
   for (const base of Object.values(bases)) {
     const html = page(base + "contact/");

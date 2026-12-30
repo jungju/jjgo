@@ -89,14 +89,14 @@ export const copy = {
         {
           title: "일정과 회신 방법",
           body: [
-            "결정을 내려야 하는 시점과 희망 일정을 알려주세요. 아래에서 작성한 내용을 확인한 뒤 메일 앱에서 보내시면 됩니다.",
+            "결정을 내려야 하는 시점과 희망 일정을 알려주세요. 문의 내용을 검토한 뒤 적어 주신 이메일로 답변드립니다.",
           ],
         },
       ],
       reviewTitle: null,
       closingTitle: "문의 작성",
       outcome: [
-        "아래에서 메일 초안을 만들거나 작성한 내용을 복사할 수 있습니다.",
+        "아래 양식으로 문의하시면 접수 번호가 표시됩니다. 이메일로 보내셔도 됩니다.",
       ],
     },
   },
@@ -190,13 +190,13 @@ export const copy = {
         {
           title: "Timing and next steps",
           body: [
-            "Include any decision deadlines and your preferred timing. Review the draft below and send it from your email app.",
+            "Include any decision deadlines and your preferred timing. We’ll review your inquiry and reply by email.",
           ],
         },
       ],
       reviewTitle: null,
-      closingTitle: "Draft an inquiry",
-      outcome: ["Use the form to prepare an email or copy the text."],
+      closingTitle: "Send an inquiry",
+      outcome: ["Submit the form to receive a reference number, or email us instead."],
     },
   },
 } as const;
