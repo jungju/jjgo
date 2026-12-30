@@ -321,8 +321,14 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         start,
         lang === "ko"
-          ? /AI가 찾은 답,\s*근거까지 한눈에\./
-          : /See the answer\s*and its source\./,
+          ? /이질감 없는 혁신/
+          : /Seamless innovation/,
+      );
+      assert.match(
+        start,
+        lang === "ko"
+          ? /새로운 도구를 배우거나 업무 방식을 바꿀 필요 없이, 지금 쓰는 시스템에 AI를 더해 업무 효율을 높입니다\./
+          : /We bring AI into the systems you already use to improve efficiency, without requiring you to learn new tools or change how you work\./,
       );
       assert.match(
         start,

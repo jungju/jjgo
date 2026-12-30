@@ -21,8 +21,8 @@ const labels = {
       "금속 아치의 단면을 지나 로비로 들어가고, 티타늄 조형물의 구조를 따라 이동하는 가상의 3D 공간.",
     steps: [
       [
-        "AI가 찾은 답,\n근거까지 한눈에.",
-        "답변 옆에 문서 이름과 원문을 함께 보여 드립니다. 어떤 내용을 근거로 답했는지 바로 확인하세요.",
+        "이질감 없는 혁신",
+        "새로운 도구를 배우거나 업무 방식을 바꿀 필요 없이, 지금 쓰는 시스템에 AI를 더해 업무 효율을 높입니다.",
       ],
       [
         "회사 문서는 밖으로\n나가지 않습니다.",
@@ -41,8 +41,8 @@ const labels = {
       "A virtual flight through the structure of an archway and the individual blades of a titanium sculpture.",
     steps: [
       [
-        "See the answer\nand its source.",
-        "Each answer shows the document name and the original passage so you can check the source on the spot.",
+        "Seamless innovation",
+        "We bring AI into the systems you already use to improve efficiency, without requiring you to learn new tools or change how you work.",
       ],
       [
         "Your documents\nstay inside.",
