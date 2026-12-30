@@ -194,6 +194,41 @@ const check = async (lang, width, height) => {
     ),
   );
   await capture("entrance");
+  if (!small && lang === "ko") {
+    const distance = await page.locator(".entry-length").evaluate(
+      (entry) => entry.offsetHeight - document.querySelector(".passage-stage").offsetHeight,
+    );
+    // Start with a decoded entrance frame, then cross into the lobby in one wheel gesture.
+    await page.mouse.wheel(0, Math.round(distance * 0.1));
+    await page.waitForFunction(() => {
+      const video = document.querySelector(".passage-visual video");
+      return video.currentTime > 0.5 && !video.seeking && video.readyState >= 2;
+    });
+    const monitor = await page.evaluateHandle(() => {
+      const root = document.querySelector(".passage");
+      const video = root.querySelector("video");
+      const samples = [];
+      const sample = () => {
+        if (Number(root.style.getPropertyValue("--answer")) > 0.5)
+          samples.push(root.hasAttribute("data-film"));
+      };
+      video.addEventListener("seeking", sample);
+      return { samples, stop: () => video.removeEventListener("seeking", sample) };
+    });
+    await page.mouse.wheel(0, Math.round(distance * 0.69));
+    await page.waitForFunction(() => {
+      const video = document.querySelector(".passage-visual video");
+      return !video.seeking && video.currentTime >= video.duration * 0.75;
+    });
+    const samples = await monitor.evaluate((monitor) => {
+      monitor.stop();
+      return monitor.samples;
+    });
+    assert.ok(samples.length && samples.every(Boolean), "a lobby seek exposed the entrance");
+    await capture("lobby");
+    await page.mouse.wheel(0, -Math.ceil(distance));
+    await page.waitForSelector(".passage:not([data-underway]):not([data-film])");
+  }
   await page
     .getByRole("link", {
       name: lang === "ko" ? "서비스 보기" : "View services",

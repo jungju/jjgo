@@ -263,6 +263,14 @@ export function Passage({
           ? clamp(1 - (stops[1] - position) / stage.offsetHeight)
           : travel(position);
       const index = Math.round(t * last);
+      // Seeking can immediately drop readyState to HAVE_METADATA. Check the
+      // decoded frame first and keep it visible while the next seek completes.
+      root.toggleAttribute(
+        "data-film",
+        index > (model ? 35 : 0) &&
+          (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA ||
+            root.hasAttribute("data-film")),
+      );
       if (
         !auto &&
         video.readyState >= 1 &&
@@ -272,11 +280,6 @@ export function Passage({
         lastFrame = index;
         video.currentTime = index / 24;
       }
-      root.toggleAttribute(
-        "data-film",
-        (index > (model ? 35 : 0) && video.readyState >= 2) ||
-          (index > (model ? 35 : 0) && root.hasAttribute("data-film")),
-      );
       // Keep the shade continuous while the two captions trade places.
       const fade = 1 - smooth(0, 0.14, t);
       root.style.setProperty(
