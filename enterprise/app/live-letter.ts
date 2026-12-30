@@ -30,7 +30,7 @@ function post(path:string, body:object) {
   });
 }
 
-function visitFacts(locale:SiteLocale) {
+function visitFacts(locale:SiteLocale,opened:Date) {
   const ua = navigator.userAgent;
   const hints = (navigator as Navigator & {
     userAgentData?: {brands?: {brand:string}[]; platform?:string}
@@ -51,9 +51,10 @@ function visitFacts(locale:SiteLocale) {
   const visits = pages.map(page=>({
     page, seconds:Math.min(86400, Math.floor(Number(read("ms."+page))/1000))
   })).filter(row=>row.seconds>0).sort((a,b)=>b.seconds-a.seconds);
-  const hour = new Date().getHours();
+  const hour = opened.getHours();
   const time = hour<5 || hour>=22 ? "night" : hour<11 ? "morning" : hour<18 ? "day" : "evening";
-  return {locale, visits, time, compact:matchMedia("(max-width: 600px)").matches, os, browser};
+  return {locale, visits, time, offsetMinutes:-opened.getTimezoneOffset(),
+    compact:matchMedia("(max-width: 600px)").matches, os, browser};
 }
 
 function cached():Stored|undefined {
@@ -174,13 +175,15 @@ export function useLiveLetter(page:string,locale:SiteLocale) {
     if (read("attempted") || !write("attempted","1")) { dismiss(); return; }
     started.current=true;
     try {
-      const facts=visitFacts(locale);
+      const opened = new Date();
+      const facts=visitFacts(locale,opened);
       const res=await post("",facts);
       if (!res.ok) { dismiss(); return; }
       const data=await res.json();
       if (data.source!=="openai" || typeof data.letter!=="string" || !data.letter.trim() ||
           typeof data.openId!=="string" || !data.openId) { dismiss(); return; }
-      const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
+      const day=typeof data.day==="string" && /^\d{4}-\d{2}-\d{2}$/.test(data.day)
+        ? data.day : new Intl.DateTimeFormat("sv-SE").format(opened);
       const value:Stored={
         note:{letter:data.letter,day}, openId:data.openId, locale,
         topic:facts.visits.find(row=>productIds.some(id=>id===row.page))?.page

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Info, Mail, X } from "lucide-react";
+import { ArrowRight, Info, MailOpen, X } from "lucide-react";
 import type { PageName, SiteLocale } from "./site-spec";
 import { useLiveLetter, useLetterOpen, type Stored } from "./live-letter";
 
@@ -63,7 +63,14 @@ export function VisitLetter({locale, page}: {locale:SiteLocale; page:PageName}) 
       aria-label={ko ? "편지를 열기 전 정보 이용 안내" : "How your information is used when you open the letter"}>
       <Info size={16} aria-hidden="true"/>
     </button>
-    <div id="jj-privacy" className="jj-privacy" popover="auto" role="note">{disclosure}</div>
+    <div id="jj-privacy" className="jj-privacy" popover="auto" role="note">
+      {disclosure}
+      <span className="jj-forecast-credit">
+        {ko ? "날씨는 발신지의 시간별 예보를 요약해 참고합니다." : "We use a summary of the hourly forecast at the sender’s location."}
+        {" "}<a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a>
+        {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+      </span>
+    </div>
     <button type="button" className="jj-envelope" popoverTarget="jj-letter"
       aria-label={ko ? "편지 열기" : "Open letter"} title={label}
       aria-describedby="jj-privacy" onClick={() => void open()}>
@@ -83,7 +90,7 @@ export function VisitLetter({locale, page}: {locale:SiteLocale; page:PageName}) 
           {letter.locale === "ko" ? "방문 기록과 공개된 IP 등록 정보를 참고했어요." : "Based on your visit and public IP records."}
         </div>
       </> : <div className="jj-writing" role="status">
-        <Mail size={20} aria-hidden/>{ko ? "편지를 쓰고 있어요…" : "Writing your letter…"}
+        <MailOpen size={20} aria-hidden/>{ko ? "편지를 여는 중이에요…" : "Opening your letter…"}
       </div>}
       <div className="jj-actions">
         <button type="button" className="jj-close" popoverTarget="jj-letter" popoverTargetAction="hide">
