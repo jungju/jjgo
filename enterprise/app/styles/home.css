@@ -5,6 +5,13 @@
   font-weight: 100 900;
   font-display: swap;
 }
+/* Noto Sans KR Medium subset for the Korean hero, licensed at /atrium/jjgo-korean-OFL.txt. */
+@font-face {
+  font-family: "JJGO Korean";
+  src: url(/atrium/jjgo-korean-medium.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
 html:has(.site) {
   background: var(--night);
   scrollbar-gutter: auto;
@@ -262,12 +269,17 @@ html:has(.site) {
 }
 
 .site .home-hero h1 {
-  font-size: clamp(3.6rem, min(6.3vw, 10.5svh), 8.75rem);
+  font-size: clamp(3rem, min(5.15vw, 8.65svh), 7.65rem);
   font-weight: 690;
   line-height: 1.16;
   white-space: pre-line;
   letter-spacing: -0.055em;
   margin: 0 0 clamp(21px, 3.2svh, 42px);
+}
+.site:lang(ko) .home-hero h1 {
+  font-family: "JJGO Korean", "Noto Sans KR", var(--font-body);
+  font-weight: 500;
+  letter-spacing: -0.045em;
 }
 .site:lang(en) .home-hero h1 {
   font-size: clamp(2.87rem, min(5.05vw, 8.55svh), 7.65rem);
@@ -882,7 +894,7 @@ html:has(.site) {
     font-size: 0.84rem;
   }
   .site .home-hero h1 {
-    font-size: clamp(2.26rem, 10.95vw, 4rem);
+    font-size: clamp(2rem, 8.9vw, 3.35rem);
     line-height: 1.16;
     margin-bottom: 18px;
   }

@@ -11,12 +11,12 @@ export function Outcomes({ locale }: { locale: SiteLocale }) {
     >
       <div className="benefit-content">
         <h2 id="benefits-title">
-          {locale === "ko" ? "딱 필요한 만큼." : "Just what you need."}
+          {locale === "ko" ? "정교한 맞춤" : "Precisely tailored"}
         </h2>
         <p>
           {locale === "ko"
-            ? "구축부터 기술 자문까지, 필요한 서비스를 선택하세요."
-            : "Choose the service you need, from AI development to technical advice."}
+            ? "AI 구축부터 기술 자문까지, 기업에 꼭 필요한 서비스를 선택하세요."
+            : "From AI implementation to technical advice, choose the services your business needs."}
         </p>
         <nav className="guide-links" aria-labelledby="benefits-title">
           {productIds.map((id) => {

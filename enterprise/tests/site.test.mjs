@@ -55,6 +55,8 @@ test("the 3D scene, deferred videos and typeface ship with the export", () => {
     "passage.mp4",
     "passage-small.mp4",
     "atrium.woff2",
+    "jjgo-korean-medium.woff2",
+    "jjgo-korean-OFL.txt",
   ]) {
     checkAsset("/atrium/" + file);
   }
@@ -285,8 +287,8 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         title,
         lang === "ko"
-          ? /수십억 개의\s+쉬지 않는 판단으로\s+기업의 미래를 만듭니다\./
-          : /Billions of decisions,\s+around the clock,\s+shaping your future\./,
+          ? /수십억 개 쉬지 않는\s+판단으로 미래를 만듭니다\./
+          : /Billions of nonstop decisions\s+shape the future\./,
       );
       assert.ok(html.includes('href="#outcomes"'));
       assert.match(
@@ -332,24 +334,38 @@ for (const [lang, base] of Object.entries(bases)) {
       );
       assert.match(
         start,
-        lang === "ko" ? /인터넷과 분리된 사내망/ : /no internet connection/,
+        lang === "ko"
+          ? /쉬지 않는 철통 보안/
+          : /Security around the clock/,
+      );
+      assert.match(
+        start,
+        lang === "ko"
+          ? /인터넷과 분리된 사내망에 AI를 구축하고, 정보 접근과 보안 상태를 지속적으로 모니터링합니다\./
+          : /We deploy AI on your internal network, isolated from the internet, and continuously monitor information access and security\./,
       );
       assert.match(
         html,
-        lang === "ko" ? /딱 필요한 만큼/ : /Just what you need/,
+        lang === "ko" ? /정교한 맞춤/ : /Precisely tailored/,
       );
       assert.match(
         html,
         lang === "ko"
-          ? /AI를 배웠는데,\s*왜 일은 안 줄까요/
-          : /Why is work piling up/,
+          ? /AI 구축부터 기술 자문까지, 기업에 꼭 필요한 서비스를 선택하세요\./
+          : /From AI implementation to technical advice, choose the services your business needs\./,
+      );
+      assert.match(
+        html,
+        lang === "ko"
+          ? /진짜 AI 교육/
+          : /Real AI training/,
       );
 
       assert.match(
         html.match(/<section[^>]*id="ax"[\s\S]*?<\/section>/)?.[0] ?? "",
         lang === "ko"
-          ? /왜 AI에 맞춰 일하는\s*방식을 바꿔야 할까요\?/
-          : /Why change how you\s*work to fit AI\?/,
+          ? /20년의 기술 노하우로,\s*자연스러운 AX/
+          : /20 years of expertise,\s*seamless AI transformation/,
       );
       assert.match(
         start,
@@ -360,7 +376,9 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.doesNotMatch(html, /엑셀에 한 번|Once in Excel/);
       assert.match(
         html,
-        lang === "ko" ? /결재 문서 초안/ : /drafts a document/,
+        lang === "ko"
+          ? /대규모 클라우드, 플랫폼 서비스, SI, 보안·컴플라이언스 경험을 바탕으로 기업의 AI 전환을 지원합니다\./
+          : /We help enterprises adopt AI, drawing on experience in large-scale cloud, platform services, systems integration, security, and compliance\./,
       );
       assert.doesNotMatch(html, /\bPCB\b|\bASMR\b|\/films\//i);
     },
@@ -471,9 +489,9 @@ test("engineering experience is distinct from company age or certification", () 
   for (const [lang, base] of Object.entries(bases)) {
     const about = page(base + "about/");
     for (const word of lang === "ko"
-      ? ["15년 이상", "대기업", "GPU Infra", "의료 AI", "HIPAA", "방산 AX"]
+      ? ["20년간", "대기업", "GPU Infra", "의료 AI", "HIPAA", "방산 AX"]
       : [
-          "15 years",
+          "20 years",
           "large enterprises",
           "GPU infrastructure",
           "medical AI",

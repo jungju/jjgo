@@ -1,9 +1,9 @@
 export const copy = {
   ko: {
     method: {
-      title: "도입 효과를 확인하는 방법",
+      title: "실제 업무의 변화로 확인하는 AI",
       intro:
-        "시작 전에 고객사 담당자와 업무의 완료 조건부터 정합니다. 같은 자료와 같은 품질 기준으로 기존 방식과 AI를 적용한 방식을 비교합니다.",
+        "AI 도입의 효과를 실제 업무에서 확인할 수 있도록, 고객사 담당자와 완료 조건을 합의하고 같은 자료와 품질 기준으로 도입 전후를 비교합니다. 도입 비용과 운영 가능성도 함께 살핍니다.",
       steps: [
         {
           title: "개선할 업무를 고릅니다",
@@ -32,9 +32,9 @@ export const copy = {
       ],
     },
     about: {
-      title: "JJGO 소개",
+      title: "고객을 위해 쌓아온 20년",
       intro:
-        "저희는 15년 이상의 소프트웨어 개발·인프라 운영 경험을 바탕으로 기업 AI를 구축합니다. 대기업 사내 클라우드와 GPU 인프라, 의료 AI, 방산 AX를 거치며 익힌 판단 기준을 소개합니다.",
+        "20년간 다양한 산업에서 쌓은 엔지니어링 경험을 기업 AI 설계에 연결합니다. 대기업 사내 클라우드와 GPU 인프라, 의료 AI, 방산 AX에서 익힌 기술을 고객의 업무와 운영 환경에 맞춰 적용합니다.",
       steps: [
         {
           title: "대기업 사내 클라우드와 GPU Infra",
@@ -57,14 +57,14 @@ export const copy = {
           ],
         },
         {
-          title: "운영할 사람까지 설계에 포함합니다",
+          title: "고객이 이어서 운영할 수 있는 설계",
           body: [
             "문서가 개정되면 이전 판본을 누가 내릴지, 잘못된 답변이 접수되면 누가 원문을 확인할지 정합니다. 사내에서 맡으실 업무와 저희가 지원할 범위를 문서로 정리해 드립니다.",
           ],
         },
       ],
       reviewTitle: "함께 일하기 전에",
-      closingTitle: "지금 쓰는 환경부터 들려주세요",
+      closingTitle: "고객의 문제부터 함께 살펴봅니다",
       outcome: [
         "설계 검토와 시범 구축, 운영 인계 중 필요한 범위를 정할 수 있습니다. 현재 자료를 찾는 방법과 자주 막히는 지점을 알려주세요.",
       ],
@@ -72,7 +72,7 @@ export const copy = {
     contact: {
       title: "프로젝트 문의",
       intro:
-        "지금 해결하고 싶은 문제와 원하는 결과를 알려주세요. 필요한 업무 범위와 견적을 잡기 위해 확인할 내용을 정리해 드립니다.",
+        "기업이 마주한 문제부터 함께 살펴봅니다. 원하는 결과와 현재 업무 환경을 알려주시면, 필요한 서비스와 범위, 비용을 판단하기 위한 조건을 정리해 드립니다.",
       steps: [
         {
           title: "어떤 도움이 필요하신가요?",
@@ -102,9 +102,9 @@ export const copy = {
   },
   en: {
     method: {
-      title: "How we measure the impact of AI",
+      title: "Measure AI by its impact on real work",
       intro:
-        "We agree with the people doing the work on what counts as complete, then compare the existing process and the AI-assisted process on the same inputs and quality criteria.",
+        "We agree with your team on what counts as complete, then compare work before and after AI using the same inputs and quality criteria. We also consider implementation costs and operational readiness.",
       steps: [
         {
           title: "Choose the work to improve",
@@ -133,9 +133,9 @@ export const copy = {
       ],
     },
     about: {
-      title: "About JJGO",
+      title: "20 years of expertise for your business",
       intro:
-        "We draw on more than 15 years of experience in software engineering and infrastructure operations to build enterprise AI. Our background spans private clouds and GPU infrastructure at large enterprises, medical AI and AI adoption in defense.",
+        "We bring 20 years of engineering experience to enterprise AI, spanning private clouds and GPU infrastructure at large enterprises, medical AI and defense.",
       steps: [
         {
           title: "Private clouds and GPU infrastructure",
@@ -158,14 +158,14 @@ export const copy = {
           ],
         },
         {
-          title: "Plan for the people running it",
+          title: "Designed for your team to operate",
           body: [
             "We agree on who retires outdated documents and who reviews reported errors. We record what the internal team will handle and the support we will provide.",
           ],
         },
       ],
       reviewTitle: "Before we work together",
-      closingTitle: "Start with the systems you use today",
+      closingTitle: "Let’s start with the challenges you face",
       outcome: [
         "We can scope a design review, a pilot or an operational handover. Tell us how people find information today and where they get stuck.",
       ],
@@ -173,7 +173,7 @@ export const copy = {
     contact: {
       title: "Project inquiries",
       intro:
-        "Tell us what is getting in the way and what outcome you need. We will identify the questions that affect scope and pricing.",
+        "Tell us about the challenges your business faces, the outcome you need and your current workflows. We’ll identify the services, scope and pricing considerations that fit your project.",
       steps: [
         {
           title: "Choose the support you need",

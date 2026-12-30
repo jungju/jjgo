@@ -25,8 +25,8 @@ const labels = {
         "새로운 도구를 배우거나 업무 방식을 바꿀 필요 없이, 지금 쓰는 시스템에 AI를 더해 업무 효율을 높입니다.",
       ],
       [
-        "회사 문서는 밖으로\n나가지 않습니다.",
-        "인터넷과 분리된 사내망에서도 문서 검색부터 답변 작성까지 회사 안에서 처리하도록 구축합니다.",
+        "쉬지 않는 철통 보안",
+        "인터넷과 분리된 사내망에 AI를 구축하고, 정보 접근과 보안 상태를 지속적으로 모니터링합니다.",
       ],
     ],
   },
@@ -45,8 +45,8 @@ const labels = {
         "We bring AI into the systems you already use to improve efficiency, without requiring you to learn new tools or change how you work.",
       ],
       [
-        "Your documents\nstay inside.",
-        "We set up search and answer generation on your own network, even when it has no internet connection.",
+        "Security around the clock",
+        "We deploy AI on your internal network, isolated from the internet, and continuously monitor information access and security.",
       ],
     ],
   },

@@ -31,11 +31,11 @@ export function pageMeta(locale: SiteLocale, id: PageName): Metadata {
     locale === "ko"
       ? [
           "기업별 업무에 맞춘 AI 구축 | JJGO",
-          "기존 업무 시스템과 문서 양식, 결재 절차, 접근 권한에 맞춰 AI 에이전트를 설계하고 구축합니다. AI 인프라 설계, 보안 진단, 실무 교육과 기술 자문을 제공합니다.",
+          "기업의 기존 업무와 의사결정을 지원하는 AI 직원을 구축합니다. 기업에 맞춘 AI 인프라, 보안 설계, 실무 교육과 기술 자문을 제공합니다.",
         ]
       : [
           "Enterprise AI built around your workflow | JJGO",
-          "We build document agents around your existing systems, approval processes and access rules. We also offer infrastructure design, security reviews, hands-on training and technical advisory services.",
+          "We build AI teammates for your existing workflows and business decisions, with tailored infrastructure, security design, practical training and technical advisory services.",
         ];
   if (id !== "home" && isProduct(id)) {
     const offer = products[locale][id];

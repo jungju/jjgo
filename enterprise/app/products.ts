@@ -26,27 +26,27 @@ export const products = {
   ko: {
     ax: {
       title: "기업 AI 구축",
-      headline: "지금 쓰는 시스템에\nAI를 연결합니다.",
+      headline: "익숙한 업무에\nAI라는 동료를 더합니다.",
       intro:
-        "자료를 찾고 옮겨 적는 시간을 줄여 드립니다. 사내 문서와 업무 시스템을 연결하고 담당자가 검토한 뒤 실행하도록 만듭니다.",
+        "클라우드, 플랫폼 서비스, SI 경험을 바탕으로 기존 시스템에 AI 직원을 구축합니다. 사내 지식을 찾아 판단에 필요한 정보를 정리하고, 기존 결재 절차 안에서 업무를 처리하도록 설계합니다.",
       action: "AX 도입 문의",
       benefits: [
         [
-          "한 번만 입력하세요",
+          "기존 시스템을 그대로 활용",
           "이미 등록한 정보는 업무 시스템에서 불러옵니다. 담당자는 빠진 항목과 변경된 내용만 확인합니다.",
         ],
         [
-          "원문까지 바로 확인하세요",
+          "판단의 근거까지 제공",
           "AI가 작성한 내용 옆에 근거 문서와 해당 구절을 표시합니다. 출처가 없으면 확인이 필요한 항목으로 남깁니다.",
         ],
         [
-          "최종 결정은 담당자가 합니다",
+          "기업의 승인 체계에 맞춘 실행",
           "조회와 초안 작성은 에이전트가 맡고, 외부 발송과 데이터 변경에는 기존 승인 절차를 적용합니다.",
         ],
       ],
-      scope: "어디까지 맡기실지 정하세요",
+      scope: "설계부터 운영까지, 기업에 맞춘 구축",
       proof:
-        "문서 검색부터 시작하거나, 기존 제품에 AI 기능을 추가하는 개발까지 맡기실 수 있습니다. 착수 전에 연결할 시스템과 검수할 업무를 함께 정합니다.",
+        "기존 업무 시스템을 이해하는 엔지니어링 경험으로 문서 검색, 에이전트 자동화, 제품 연동 중 필요한 범위를 함께 정합니다. 착수 단계에서 연동 대상과 성과 기준을 합의하고 운영팀이 이어받을 수 있는 환경을 구축합니다.",
       deliverables: [
         [
           "업무 분석과 설계",
@@ -61,11 +61,11 @@ export const products = {
           "기존 방식과 도입 후의 처리 시간, 누락, 수정 횟수를 비교합니다. 문서 갱신과 장애 복구 절차를 운영자와 확인합니다.",
         ],
       ],
-      closing: "어디에서 같은 일을 두 번 하시나요?",
-      prompt: "지금 쓰는 시스템과 반복해서 처리하는 업무를 알려주세요.",
+      closing: "기업의 첫 AI 직원을 함께 설계합니다",
+      prompt: "지금 쓰는 시스템과 AI에 맡기고 싶은 업무, 원하는 결과를 알려주세요.",
       work: {
         label: "업무에 맞춘 개발",
-        title: "문서 검색부터\n결재 초안 작성까지.",
+        title: "사내 지식에서\n실제 업무 실행까지",
         areas: [
           [
             "사내 지식 검색",
@@ -84,21 +84,21 @@ export const products = {
     },
     infra: {
       title: "AI 인프라",
-      headline: "GPU를 더 사면\n빨라질까요?",
+      headline: "기업에 꼭 맞는\nAI 인프라를 설계합니다.",
       intro:
-        "지금 쓰는 서버에 실제 업무가 몰리는 상황을 재현합니다. 느려지는 원인을 찾고, 장비를 그대로 쓸 때와 교체할 때의 비용을 비교해 드립니다.",
+        "대기업 사내 클라우드와 GPU 운영 경험을 바탕으로 실제 업무량, 응답 품질, 동시 사용자를 측정합니다. 보유 서버의 활용부터 증설과 클라우드까지 성능과 운영비를 함께 고려해 구성합니다.",
       action: "인프라 문의",
       benefits: [
         [
-          "기다리는 구간을 찾습니다",
+          "실제 업무로 성능 측정",
           "문서를 읽는 시간, 검색 대기 시간, 모델이 첫 답을 내는 시간을 나눠 잽니다.",
         ],
         [
-          "구매 기준이 생깁니다",
+          "필요한 용량을 정확히 산정",
           "동시 사용자 수와 허용 대기 시간을 기준으로 현재 장비가 처리할 수 있는 업무량을 확인합니다.",
         ],
         [
-          "운영비까지 비교합니다",
+          "총운영비 기준으로 비교",
           "장비비에 전력·유지보수·운영 인력 비용을 더합니다. 클라우드는 사용 시간과 저장·전송 요금을 같은 기간으로 환산합니다.",
         ],
       ],
@@ -119,12 +119,12 @@ export const products = {
           "합의한 범위에 따라 데이터 저장소와 연산 서버를 연결하고 자원 할당, 모니터링과 복구 절차를 인계합니다.",
         ],
       ],
-      closing: "언제 가장 오래 기다리시나요?",
+      closing: "지금 환경에서 필요한 인프라를 찾습니다",
       prompt:
         "현재 장비와 요청이 몰리는 시간대, 그때 처리하는 일을 알려주세요.",
       work: {
         label: "인프라 설계와 구축",
-        title: "보유 장비로 감당할 수 있는\n업무량을 측정합니다.",
+        title: "업무량에서 출발하는\n인프라 설계",
         areas: [
           [
             "모델과 장비 선택",
@@ -143,21 +143,21 @@ export const products = {
     },
     advisory: {
       title: "기술 자문",
-      headline: "계약하기 전에,\n기술부터 검증하세요.",
+      headline: "비용과 성능의\n최적점을 찾습니다.",
       intro:
-        "개발 견적과 AI 성능 주장을 검토합니다. 지금 결정할 일과 근거가 더 필요한 일을 나눠, 예산을 집행하기 전에 판단할 수 있게 돕습니다.",
+        "개발 조직과 시스템 구조를 이해하는 기술 자문으로 투자 판단을 돕습니다. 실제 업무를 기준으로 성능과 비용을 검증하고 기업의 목표에 맞는 개발 범위와 투자 시점을 제안합니다.",
       action: "기술 자문 문의",
       benefits: [
         [
-          "빠진 비용이 보입니다",
+          "투자 비용의 전체 범위 파악",
           "초기 개발비에 포함된 작업과 운영을 시작한 뒤 따로 청구되는 작업을 구분합니다.",
         ],
         [
-          "성능을 다시 확인합니다",
+          "실제 업무 기준의 기술 검증",
           "실제 질문으로 검색과 답변을 따로 평가합니다. 근거를 못 찾은 경우와 근거를 잘못 읽은 경우를 나눕니다.",
         ],
         [
-          "인수 조건을 정합니다",
+          "명확한 납품과 인수 기준",
           "통과 기준과 재시험 방법을 미리 정해 납품 시점에 무엇을 확인할지 명확히 합니다.",
         ],
       ],
@@ -178,12 +178,12 @@ export const products = {
           "진행할 부분과 보류할 부분, 계약 전에 공급사에 확인할 질문을 우선순위에 따라 정리합니다.",
         ],
       ],
-      closing: "지금 앞두고 있는 결정은 무엇인가요?",
+      closing: "기업의 중요한 기술 결정을 함께 검토합니다",
       prompt:
         "업체 선정, 기존 AI 평가, 납품 검수 중 어떤 판단이 필요한지 알려주세요.",
       work: {
         label: "기술 의사결정 지원",
-        title: "계약 전에도, 구축 후에도\n판단할 근거를 드립니다.",
+        title: "투자 결정부터\n외부 CTO 자문까지",
         areas: [
           [
             "제안서와 견적 검토",
@@ -202,25 +202,25 @@ export const products = {
     },
     education: {
       title: "AI 실무 교육",
-      headline: "교육 다음 날에도\n스스로 할 수 있게.",
+      headline: "실제 업무가 바뀌는\n진짜 AI 교육",
       intro:
-        "매주 반복하는 업무 하나가 교재가 됩니다. 불필요한 단계를 먼저 덜어내고, AI에 맡기면 효과가 있는 일만 골라 팀에 맞는 방법을 만듭니다.",
+        "기업의 실제 업무를 교재로 삼습니다. 직무별로 AI를 적용하고 처리 시간과 결과의 품질을 비교해, 배운 내용을 다음 날부터 팀이 스스로 활용할 수 있도록 교육합니다.",
       action: "교육 문의",
       benefits: [
         [
-          "도구를 고르기 전에 일을 살핍니다",
+          "기업의 실제 업무로 실습",
           "어디서 자주 기다리고 무엇을 다시 입력하는지 찾습니다. 절차만 바꿔도 해결되는 일과 AI가 필요한 일을 구분합니다.",
         ],
         [
-          "고치는 시간까지 잽니다",
+          "교육 효과를 업무 성과로 확인",
           "같은 업무를 기존 방식과 AI로 각각 끝내 봅니다. 걸린 시간과 놓친 내용을 비교해 더 빠르고 정확한 방법을 찾습니다.",
         ],
         [
-          "도구가 바뀌어도 응용합니다",
+          "새로운 도구에도 응용하는 역량",
           "필요한 자료와 좋은 결과의 기준을 스스로 정합니다. 새 도구가 나와도 같은 기준으로 시험해 바꿀 가치가 있는지 판단할 수 있습니다.",
         ],
       ],
-      scope: "팀이 함께 쓰는 업무 가이드",
+      scope: "교육 이후에도 남는 실무 자산",
       proof:
         "교육 마지막에는 동료가 안내서만 보고 같은 일을 해 봅니다. 막히는 부분은 함께 고쳐 다음 담당자도 따라 할 수 있게 정리합니다.",
       deliverables: [
@@ -237,12 +237,12 @@ export const products = {
           "현업에는 반복해서 쓸 요청 문안과 검토 기준을, 개발·운영 과정에는 실행 코드와 환경 설정, 복구 절차를 제공합니다.",
         ],
       ],
-      closing: "어떤 일을 더 빨리 끝내고 싶으신가요?",
+      closing: "팀의 업무에 맞는 AI 교육을 설계합니다",
       prompt:
         "참가자가 자주 하는 업무와 가장 오래 걸리는 단계를 알려주세요. 그 일에 맞춰 실습을 설계해 드립니다.",
       work: {
         label: "직무별 교육 과정",
-        title: "맡은 일에 따라\n배울 내용도 달라집니다.",
+        title: "직무에 맞춘 AI 실무 역량",
         areas: [
           [
             "의사결정자와 현업 담당자",
@@ -261,25 +261,25 @@ export const products = {
     },
     security: {
       title: "AI 보안",
-      headline: "AI 답변 속 정보 노출,\n원인까지 짚어냅니다.",
+      headline: "기업의 데이터와 AI를\n함께 보호합니다.",
       intro:
-        "사내망과 에어갭 환경에서 문서가 이동하는 경로를 확인합니다. 계정별 검색 결과와 답변을 대조해 기밀이 노출되는 지점을 찾습니다.",
+        "클라우드 보안과 의료 AI의 접근 권한 설계 경험을 바탕으로 사내망과 에어갭 환경에 맞는 보안 체계를 설계합니다. 원문, 검색, AI 답변, 로그까지 데이터가 이동하는 경로를 확인하고 검증합니다.",
       action: "보안 진단 문의",
       benefits: [
         [
-          "노출 지점을 찾습니다",
+          "AI 전체 경로의 접근 통제",
           "원문 열람부터 검색 결과, 답변과 출처 미리보기까지 같은 계정의 접근 범위를 대조합니다.",
         ],
         [
-          "조치 순서를 정합니다",
+          "영향도에 따른 보안 조치",
           "영향을 받는 문서와 사용자 범위를 근거로 우선순위를 정해 담당 부서에 전달합니다.",
         ],
         [
-          "수정 효과를 확인합니다",
-          "같은 조건에서 다시 시험해 제한된 정보가 가려지고 허용된 업무는 계속되는지 확인합니다.",
+          "재검증으로 보안 상태 확인",
+          "같은 조건에서 다시 시험해 제한된 정보가 가려지고 허용된 업무는 계속되는지 확인합니다. 운영 중에는 필요한 보안 기록과 점검 주기를 합의합니다.",
         ],
       ],
-      scope: "진단 결과를 조치로 연결합니다",
+      scope: "진단부터 재검증까지 이어지는 보안",
       proof:
         "의료 AI 플랫폼에서 HIPAA 요구사항을 고려해 접근 권한을 설계한 경험을 바탕으로, 원문에서 답변까지 정보가 이동하는 경로를 점검합니다.",
       deliverables: [
@@ -296,11 +296,11 @@ export const products = {
           "수정한 항목을 다시 확인하고 해결된 문제와 추가로 점검할 사항을 구분합니다.",
         ],
       ],
-      closing: "어떤 자료의 노출이 가장 걱정되시나요?",
+      closing: "기업의 보안 요구에 맞는 AI를 설계합니다",
       prompt: "문서의 종류와 누가 어디까지 볼 수 있어야 하는지 알려주세요.",
       work: {
         label: "권한과 데이터 보호",
-        title: "문서에 걸어둔 권한을\nAI 답변까지 이어갑니다.",
+        title: "폐쇄망부터 답변까지\n이어지는 보안 설계",
         areas: [
           [
             "문서별 접근 통제",
@@ -312,7 +312,7 @@ export const products = {
           ],
           [
             "산업별 기록 관리",
-            "의료·금융·방산 조직의 내부 기준에 맞춰 어떤 자료를 누가 조회했는지, 어떤 모델과 문서 버전을 썼는지 확인할 기록을 정합니다. 로그 자체에 남는 민감정보도 검토합니다.",
+            "의료·금융·방산 조직의 내부 기준에 맞춰 조회 이력, 모델과 문서 버전, 접근 권한 변경을 기록하도록 설계합니다. 점검 주기와 이상 징후의 확인 방법을 정하고 로그 자체에 남는 민감정보도 검토합니다.",
           ],
         ],
       },
@@ -321,27 +321,27 @@ export const products = {
   en: {
     ax: {
       title: "Enterprise AI",
-      headline: "Bring AI into the\ntools you use.",
+      headline: "AI teammates for\nthe way you work",
       intro:
-        "We connect company records and business applications so an agent can retrieve information and prepare work for approval in your existing tools.",
+        "Drawing on cloud, platform and systems integration experience, we build AI teammates that turn company knowledge into informed decisions and approved workflows.",
       action: "Discuss AX",
       benefits: [
         [
-          "Enter information once",
+          "Keep your existing systems",
           "The agent reads existing records and flags missing or changed fields for review.",
         ],
         [
-          "Check the source",
+          "Evidence for informed decisions",
           "Each draft links to the passages it uses. Claims without evidence stay open for review.",
         ],
         [
-          "Keep control of decisions",
+          "Work within your approvals",
           "The agent retrieves data and prepares drafts. Sending messages and changing records still require the approvals you set.",
         ],
       ],
-      scope: "Choose the work to commission",
+      scope: "Built around your business, from design to operations",
       proof:
-        "Start with document retrieval or add AI to a product you already sell. We agree on integrations and acceptance criteria before development.",
+        "Our enterprise engineering experience helps us scope document retrieval, agent automation and product integration. We agree on interfaces and success criteria before development and build for handover to your operations team.",
       deliverables: [
         [
           "Workflow design",
@@ -356,12 +356,12 @@ export const products = {
           "Compare completion time, omissions and corrections before and after deployment. We walk operators through updates and recovery.",
         ],
       ],
-      closing: "Where does your team repeat work?",
+      closing: "Let’s design your first AI teammate",
       prompt:
-        "Tell us which tools you use and which tasks involve entering the same information twice.",
+        "Tell us which systems you use, what you would like AI to handle and what outcome you need.",
       work: {
         label: "Custom development",
-        title: "From finding a document to acting on it",
+        title: "From enterprise knowledge to everyday execution",
         areas: [
           [
             "Internal search",
@@ -380,21 +380,21 @@ export const products = {
     },
     infra: {
       title: "AI infrastructure",
-      headline: "Would another GPU\nspeed things up?",
+      headline: "AI infrastructure\nbuilt for your business",
       intro:
-        "We replay peak demand on your servers, isolate delays and compare the cost of tuning your setup with the cost of adding hardware.",
+        "Drawing on enterprise cloud and GPU operations experience, we size infrastructure for real workloads, concurrent users, answer quality and operating cost.",
       action: "Discuss servers",
       benefits: [
         [
-          "Locate the bottleneck",
+          "Measure real workloads",
           "We time document loading, retrieval and the wait for the model’s first response separately.",
         ],
         [
-          "Set a buying threshold",
+          "Size capacity precisely",
           "See how much work your servers can handle within the wait time your team can accept.",
         ],
         [
-          "Compare running costs",
+          "Compare total operating costs",
           "We compare hardware, power, maintenance and staff costs with cloud compute, storage and transfer charges over the same period.",
         ],
       ],
@@ -415,12 +415,12 @@ export const products = {
           "Within the agreed scope, we connect storage to compute and document allocation, monitoring and recovery.",
         ],
       ],
-      closing: "When does your team wait the longest?",
+      closing: "Find the infrastructure your business needs",
       prompt:
         "Tell us about your hardware, your busiest hours and the work that slows down.",
       work: {
         label: "Infrastructure design",
-        title: "Find the capacity of the hardware you own",
+        title: "Infrastructure designed around your workload",
         areas: [
           [
             "Hardware and model selection",
@@ -439,21 +439,21 @@ export const products = {
     },
     advisory: {
       title: "Technical advisory",
-      headline: "Check the claims\nbefore you sign.",
+      headline: "The right balance of\ncost and performance",
       intro:
-        "We review software proposals and AI performance claims so you know what to approve, what to question and what evidence to request before committing funds.",
+        "Engineering leadership experience informs our review of real-world performance, development scope and cost, so you can decide where and when to invest.",
       action: "Discuss a proposal",
       benefits: [
         [
-          "Spot extra costs",
+          "Understand the full investment",
           "See which work the initial fee covers and which tasks the vendor will bill for after launch.",
         ],
         [
-          "Test the claims",
+          "Validate against real work",
           "We score retrieval and answers separately to tell a missing source from a misread one.",
         ],
         [
-          "Agree on acceptance",
+          "Set clear acceptance criteria",
           "Define what must pass at delivery and how to retest a fix before signing off.",
         ],
       ],
@@ -474,12 +474,12 @@ export const products = {
           "See what can proceed, what should wait and which questions to raise with the vendor first.",
         ],
       ],
-      closing: "What decision are you facing?",
+      closing: "Make your important technical decisions with us",
       prompt:
         "Tell us if you are selecting a vendor, evaluating an existing system or preparing to accept delivery.",
       work: {
         label: "Technical decision support",
-        title: "Evidence before purchase and after delivery",
+        title: "From investment decisions to fractional CTO support",
         areas: [
           [
             "Proposal review",
@@ -498,25 +498,25 @@ export const products = {
     },
     education: {
       title: "Hands-on AI training",
-      headline: "Put AI to work the\nday after training.",
+      headline: "Real AI training\nthat changes work",
       intro:
-        "Bring a task your team repeats every week. We help you cut unnecessary steps, find where AI helps and build a process your team can run on its own.",
+        "Your team’s actual work becomes the training material. Participants apply AI, measure time and quality, and learn to run the process on their own.",
       action: "Discuss training",
       benefits: [
         [
-          "Start with the work",
+          "Practise on your actual tasks",
           "Find delays and duplicate entry. Decide what a simpler process can fix and where an AI tool would help.",
         ],
         [
-          "Count the time spent fixing errors",
+          "Measure training impact in real work",
           "Complete the same task with and without AI. Compare total time, missed details and corrections before choosing a method.",
         ],
         [
-          "Know when to switch tools",
+          "Build skills that transfer across tools",
           "Define the inputs and what a good result looks like. Use those criteria to judge whether a new tool is worth adopting.",
         ],
       ],
-      scope: "A guide your team can use together",
+      scope: "Practical resources that stay with your team",
       proof:
         "At the end of the course, a colleague repeats the task using only the written instructions. We work through any gaps together so the next person can follow the process.",
       deliverables: [
@@ -533,12 +533,12 @@ export const products = {
           "Business teams get reusable prompts and review criteria. Technical courses include code, configuration and recovery instructions.",
         ],
       ],
-      closing: "Which task would you like to finish sooner?",
+      closing: "Training built around your team’s work",
       prompt:
         "Tell us what your team does often and which step takes the longest. We’ll build the practical session around it.",
       work: {
         label: "Training by role",
-        title: "Each role has a different job to master",
+        title: "Practical AI skills for every role",
         areas: [
           [
             "Business teams and leaders",
@@ -557,25 +557,25 @@ export const products = {
     },
     security: {
       title: "AI security",
-      headline: "Do access rules hold\nwhen AI answers?",
+      headline: "Protect enterprise data\nand AI together",
       intro:
-        "We trace data through private and air-gapped networks and compare search results and answers by role to locate exposure.",
+        "Drawing on cloud security and medical AI access controls, we design safeguards for private and air-gapped networks, tracing data from source to answer and logs.",
       action: "Discuss a review",
       benefits: [
         [
-          "Find exposure points",
+          "Control access throughout AI workflows",
           "Compare file permissions with search results, generated answers and citation previews.",
         ],
         [
-          "Prioritize fixes",
+          "Prioritize fixes by impact",
           "Use the affected records and accounts to decide where the team should start.",
         ],
         [
-          "Verify remediation",
-          "Repeat the checks to confirm restricted data stays private and authorized tasks still function.",
+          "Validate security through retesting",
+          "Repeat the checks to confirm restricted data stays private and authorized work still functions. Agree on the security records and review schedule needed in operations.",
         ],
       ],
-      scope: "From findings to fixes",
+      scope: "Security from assessment through retesting",
       proof:
         "We draw on experience designing medical AI access controls with HIPAA requirements in mind to follow information from source to answer.",
       deliverables: [
@@ -592,12 +592,12 @@ export const products = {
           "Document what changed after remediation and what still needs attention.",
         ],
       ],
-      closing: "Which documents concern you most?",
+      closing: "Design AI around your security requirements",
       prompt:
         "Tell us what the records contain and who should be able to see them.",
       work: {
         label: "Access and data protection",
-        title: "Carry source permissions through to the answer",
+        title: "Security from isolated networks to AI answers",
         areas: [
           [
             "Document access",
@@ -609,7 +609,7 @@ export const products = {
           ],
           [
             "Audit records",
-            "We work with health, finance and defense teams to define the access, model and document history they need. We also review sensitive information retained in logs.",
+            "We design records of access history, model and document versions, and permission changes for health, finance and defense environments. We agree on review schedules and how to investigate anomalies, including sensitive information retained in logs.",
           ],
         ],
       },
