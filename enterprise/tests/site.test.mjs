@@ -285,8 +285,8 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         title,
         lang === "ko"
-          ? /제약 없이, AI 날개를\s*달아드립니다\./
-          : /Give your business\s*wings with AI\./,
+          ? /수십억 개의\s+쉬지 않는 판단으로\s+기업의 미래를 만듭니다\./
+          : /Billions of decisions,\s+around the clock,\s+shaping your future\./,
       );
       assert.ok(html.includes('href="#outcomes"'));
       assert.match(
@@ -347,7 +347,9 @@ for (const [lang, base] of Object.entries(bases)) {
       );
       assert.match(
         start,
-        lang === "ko" ? /비싼 GPU 없이도/ : /without buying expensive GPUs/,
+        lang === "ko"
+          ? /기업의 지속 가능한 성장을 위해\s+경영진 수준의 인사이트를 제공하는 AI 직원을 만들어 드립니다\./
+          : /We build AI teammates that deliver executive-level insights for your company’s sustainable growth\./,
       );
       assert.doesNotMatch(html, /엑셀에 한 번|Once in Excel/);
       assert.match(

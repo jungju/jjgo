@@ -1,8 +1,8 @@
 export const homeCopy = {
   ko: {
-    heroTitle: "제약 없이, AI 날개를\n달아드립니다.",
+    heroTitle: "수십억 개의\n쉬지 않는 판단으로\n기업의 미래를 만듭니다.",
     heroBody:
-      "비싼 GPU 없이도 시작할 수 있도록\n기존 장비에 맞춰 AI 도입 비용을 낮춥니다.",
+      "기업의 지속 가능한 성장을 위해\n경영진 수준의 인사이트를 제공하는 AI 직원을 만들어 드립니다.",
     contactAction: "프로젝트 문의",
     heroAction: "서비스 보기",
     scope: "기업 AI 서비스",
@@ -38,9 +38,9 @@ export const homeCopy = {
     backToTop: "맨 위로",
   },
   en: {
-    heroTitle: "Give your business\nwings with AI.",
+    heroTitle: "Billions of decisions,\naround the clock,\nshaping your future.",
     heroBody:
-      "We tailor AI to your hardware so you can start without buying expensive GPUs.",
+      "We build AI teammates that deliver executive-level insights for your company’s sustainable growth.",
     contactAction: "Discuss a project",
     heroAction: "View services",
     scope: "Enterprise AI services",
