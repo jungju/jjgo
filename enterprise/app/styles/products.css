@@ -1,4 +1,4 @@
-/* The three product pages share a static, server-rendered layout. */
+/* All service pages share a server-rendered layout. */
 .product-page {
   --product-line: 1px solid #b4d5d236;
   --spacing: clamp(64px, 7.5vw, 144px);
@@ -45,6 +45,38 @@
 .product-page .detail-word {
   opacity: 0.91;
   mask-image: linear-gradient(90deg, transparent 34%, black 60%);
+}
+
+@keyframes product-background-arrival {
+  from {
+    transform: translate3d(clamp(4px, 0.6vw, 9px), 0, 0) scale(1.035);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes product-lettering-arrival {
+  from {
+    transform: translate3d(calc(-1 * clamp(5px, 0.95vw, 14px)), 4px, 0)
+      scale(0.995);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-page .product-photo {
+    transform-origin: right center;
+    animation: product-background-arrival 780ms
+      cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
+
+  .product-page .detail-word {
+    animation: product-lettering-arrival 660ms
+      cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
 }
 .product-page .detail-copy {
   width: 60%;
@@ -204,13 +236,73 @@
 .product-use .use-grid {
   align-items: start;
 }
+.work-photo-frame {
+  --frame-yaw: -7deg;
+  --frame-pitch: 4deg;
+  --frame-lift: 14px;
+  margin-top: clamp(24px, 3vw, 50px);
+  padding: 4px;
+  border: 1px solid #96bcb783;
+  border-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    #4b6762,
+    #172323 34%,
+    #172323 72%,
+    #38524e
+  );
+  box-shadow: 0 16px 40px #080d0e70;
+  transform-origin: center;
+}
+
+.work-photo-window {
+  overflow: clip;
+  border-radius: 1px;
+  border: 1px solid #e0f0eb28;
+}
+
 .work-photo {
   width: 100%;
   height: auto;
   aspect-ratio: 1.85;
   object-fit: cover;
   display: block;
-  margin-top: clamp(24px, 3vw, 50px);
+}
+
+@keyframes work-photo-reveal {
+  from {
+    transform: perspective(1000px) rotateY(var(--frame-yaw))
+      rotateX(var(--frame-pitch)) translateY(var(--frame-lift)) scale(0.985);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes work-photo-depth {
+  from {
+    transform: scale(1.045) translateY(-3px);
+  }
+  to {
+    transform: scale(1.006);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .product-page .work-photo-frame {
+      view-timeline-name: --work-photo;
+      animation: work-photo-reveal linear both;
+      animation-timeline: --work-photo;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .product-page .work-photo {
+      animation: work-photo-depth linear both;
+      animation-timeline: --work-photo;
+      animation-range: entry 0% entry 100%;
+    }
+  }
 }
 .work-areas section {
   border-top: var(--product-line);
@@ -330,6 +422,13 @@
     --lead: 1.16rem;
     --text: 1.08rem;
     --spacing: 54px;
+  }
+  .work-photo-frame {
+    --frame-yaw: -4deg;
+    --frame-pitch: 2deg;
+    --frame-lift: 8px;
+    padding: 3px;
+    box-shadow: 0 7px 20px #080d0e60;
   }
   .product-page .detail-copy {
     width: 100%;

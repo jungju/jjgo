@@ -157,15 +157,19 @@ export function ProductPage({
             <h2>
               <AccentText text={product.work.title} accent={emphasis.work} />
             </h2>
-            <img
-              className="work-photo"
-              src={"/examples/" + section + ".webp"}
-              alt={alt[locale]}
-              width={619}
-              height={409}
-              loading="lazy"
-              decoding="async"
-            />
+            <div className="work-photo-frame">
+              <div className="work-photo-window">
+                <img
+                  className="work-photo"
+                  src={"/examples/" + section + ".webp"}
+                  alt={alt[locale]}
+                  width={619}
+                  height={409}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
           </div>
           <div className="work-areas">
             {product.work.areas.map(([heading, description]) => (

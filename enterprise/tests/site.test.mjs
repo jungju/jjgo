@@ -186,6 +186,10 @@ for (const [lang, base] of Object.entries(bases)) {
           );
           assert.equal(html.match(/class="title-accent"/g)?.length, 13);
           assert.equal(html.match(/class="body-accent"/g)?.length, 3);
+          assert.match(
+            html,
+            /<div class="work-photo-frame"><div class="work-photo-window"><img class="work-photo"[^>]*>/,
+          );
         } else {
           assert.match(
             html,

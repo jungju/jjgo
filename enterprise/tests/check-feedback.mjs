@@ -16,6 +16,17 @@ const errors = [],
   report = [];
 const sizeOf = (locator) =>
   locator.evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+
+async function settleProductArrival(page) {
+  await page.locator(".product-page .detail-opener").evaluate(async (opener) => {
+    const layers = [...opener.querySelectorAll(".product-photo, .detail-word")];
+    await Promise.all(
+      layers
+        .flatMap((layer) => layer.getAnimations())
+        .map((animation) => animation.finished),
+    );
+  });
+}
 // Inspect the composited pixels. WebGL drawing buffers can be discarded
 // by the browser before a JS readback, even when the lettering is visible.
 const tone = async (locator) => {
@@ -556,6 +567,7 @@ const check = async (lang, width, height) => {
     ),
     false,
   );
+  await settleProductArrival(page);
   const detail = await readBackdrop(page, ".detail-copy");
   console.log(name, "product", detail);
   await assertWordPosition(detail, "detail");
@@ -575,6 +587,13 @@ const check = async (lang, width, height) => {
     const product = page.locator("article.product-page");
     await product.locator(".product-photo").evaluate((i) => i.decode());
     await page.evaluate(() => document.fonts.ready);
+    assert.deepEqual(
+      await product
+        .locator(".product-photo, .detail-word")
+        .evaluateAll((layers) => layers.map((layer) => getComputedStyle(layer).animationName)),
+      ["product-background-arrival", "product-lettering-arrival"],
+    );
+    await settleProductArrival(page);
     assert.equal(await product.getAttribute("data-product"), slug);
     assert.equal(await product.locator(".product-values h2").count(), 3);
     assert.equal(await product.locator(".product-scope h3").count(), 3);
@@ -601,6 +620,45 @@ const check = async (lang, width, height) => {
       ),
     );
     await capture(slug + "-product");
+
+    const frame = product.locator(".work-photo-frame");
+    await frame.locator(".work-photo").evaluate((image) => image.decode());
+    assert.equal(
+      await frame.evaluate((el) => getComputedStyle(el).borderTopWidth),
+      "1px",
+    );
+    if (await page.evaluate(() => CSS.supports("animation-timeline: view()"))) {
+      await frame.evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        window.scrollTo({
+          top: rect.top + scrollY - (innerHeight - rect.height * 0.42),
+          behavior: "instant",
+        });
+      });
+      await page.waitForFunction(() => {
+        const photo = document.querySelector(".work-photo-frame");
+        const progress = photo.getAnimations()[0]?.effect.getComputedTiming().progress;
+        return progress > 0 && progress < 1;
+      });
+      assert.ok(
+        await frame.evaluate((el) => getComputedStyle(el).transform !== "none"),
+      );
+      await frame.evaluate((el) =>
+        el.scrollIntoView({ behavior: "instant", block: "center" }),
+      );
+      await page.waitForFunction(() => {
+        const photo = document.querySelector(".work-photo-frame");
+        return photo.getAnimations()[0]?.effect.getComputedTiming().progress === 1;
+      });
+      assert.equal(
+        await frame
+          .locator(".work-photo")
+          .evaluate((el) => el.getAnimations()[0]?.effect.getComputedTiming().progress),
+        1,
+      );
+    }
+    await capture(slug + "-work-photo");
+
     await product.locator(".scope-link").click();
     assert.ok(
       await product
@@ -673,6 +731,17 @@ const check = async (lang, width, height) => {
   assert.equal(await page.locator(".plate-sign,.delivery-text").count(), 0);
   assert.ok(await page.locator("#ax h2").isVisible());
   assert.ok(await page.locator("#ax .chapter-links a").isVisible());
+  await page.goto(url + prefix + "ax/");
+  assert.deepEqual(
+    await page
+      .locator(".product-photo, .detail-word, .work-photo-frame, .work-photo")
+      .evaluateAll((layers) => layers.map((layer) => getComputedStyle(layer).animationName)),
+    ["none", "none", "none", "none"],
+  );
+  assert.equal(
+    await page.locator(".work-photo-frame").evaluate((el) => getComputedStyle(el).borderTopWidth),
+    "1px",
+  );
   await page.close();
   report.push({
     lang,
