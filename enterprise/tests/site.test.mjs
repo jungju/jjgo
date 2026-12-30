@@ -520,6 +520,7 @@ test("both contact forms require consent and prevent native GET submission befor
     assert.doesNotMatch(field("consent"), /\schecked\b/i);
     assert.match(field("website"), /\shidden\b/i);
     assert.match(form, lang === "ko" ? /90일/ : /90 days/);
+    assert.doesNotMatch(html, /접수\s*번호|reference number/i);
     assert.match(form, /<button\b[^>]*type="submit"/i);
     assert.match(form, lang === "ko" ? /문의 보내기/ : /Send inquiry/);
   }

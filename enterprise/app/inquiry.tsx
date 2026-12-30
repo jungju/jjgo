@@ -1,10 +1,14 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { productIds, productNames } from "./catalog";
 import type { SiteLocale } from "./site-spec";
 
-export function Inquiry({ locale, recipient }: {locale: SiteLocale; recipient: string}) {
+export function Inquiry({ locale, recipient, children }: {
+  locale: SiteLocale;
+  recipient: string;
+  children: ReactNode;
+}) {
   const ko = locale === "ko";
   const topics = [
     ...productIds.map(id => ({id, label: productNames[id]})),
@@ -17,8 +21,7 @@ export function Inquiry({ locale, recipient }: {locale: SiteLocale; recipient: s
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [copy, setCopy] = useState<"idle" | "done" | "manual">("idle");
-  const [status, setStatus] = useState<"idle" | "sending" | "unconfirmed">("idle");
-  const [reference, setReference] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "unconfirmed" | "accepted">("idle");
   const receipt = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
   const last = useRef<{payload: string; id: string} | null>(null);
@@ -30,8 +33,8 @@ export function Inquiry({ locale, recipient }: {locale: SiteLocale; recipient: s
     });
   }, []);
   useEffect(() => {
-    if (reference) receipt.current?.focus();
-  }, [reference]);
+    if (status === "accepted") receipt.current?.focus();
+  }, [status]);
 
   const subject = "JJGO · " + topics.find(t => t.id === topic)?.label + (ko ? " 문의" : " inquiry");
   const draft = [
@@ -52,7 +55,7 @@ export function Inquiry({ locale, recipient }: {locale: SiteLocale; recipient: s
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!ready || busy.current || reference) return;
+    if (!ready || busy.current || status === "accepted") return;
     const form = event.currentTarget;
     const data = new FormData(form);
     if (!data.has("consent")) return;
@@ -88,25 +91,24 @@ export function Inquiry({ locale, recipient }: {locale: SiteLocale; recipient: s
       setName("");
       setEmail("");
       setMessage("");
-      setReference(result.reference);
+      setStatus("accepted");
     } catch {
       busy.current = false;
       setStatus("unconfirmed");
     }
   }
-  if (reference) return (
+  if (status === "accepted") return (
     <div className="inquiry-success ph-no-capture" role="status" ref={receipt} tabIndex={-1}>
-      <Check size={24} aria-hidden />
+      <Check size={28} aria-hidden />
       <div>
-        <strong>{ko ? "문의가 접수되었습니다." : "We received your inquiry."}</strong>
-        <p>{ko ? "접수 번호" : "Reference"} <bdi>{reference}</bdi></p>
-        <p>{ko ? "입력하신 이메일로 답변드리겠습니다." : "We’ll reply to the email address you provided."}</p>
+        <h2>{ko ? "문의가 접수되었습니다." : "We received your inquiry."}</h2>
+        <p>{ko ? "내용을 확인한 후 입력하신 이메일로 답변드리겠습니다." : "We’ll review your message and reply by email."}</p>
       </div>
     </div>
   );
 
   const sending = status === "sending";
-  return (
+  const form = (
     <form method="post" className="inquiry ph-no-capture" onSubmit={submit}
       aria-label={ko ? "프로젝트 문의" : "Project inquiry"}
       aria-busy={sending} onChange={() => setCopy("idle")}>
@@ -183,4 +185,5 @@ export function Inquiry({ locale, recipient }: {locale: SiteLocale; recipient: s
       </fieldset>
     </form>
   );
+  return <>{children}{form}</>;
 }

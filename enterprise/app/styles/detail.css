@@ -174,21 +174,22 @@
   opacity: .75;
 }
 .inquiry-success {
-  margin-top: 32px;
   display: flex;
-  gap: 16px;
-  padding-block: 24px;
-  border-block: 1px solid #98bab340;
+  gap: 12px;
+  padding-bottom: 24px;
   line-height: 1.7;
   scroll-margin-block: 20vh;
 }
-.inquiry-success :is(svg, bdi) {
+.inquiry-success svg {
+  flex: none;
+  margin-top: 0.22em;
   color: var(--teal-text);
 }
-.inquiry-success bdi {
-  font-variant-numeric: tabular-nums;
-  font-weight: 650;
-  letter-spacing: .06em;
+.inquiry-success p {
+  color: var(--body-text);
+  font-size: 1.08rem;
+  word-break: keep-all;
+  text-wrap: pretty;
 }
 @media (min-width: 721px) and (max-width: 980px) {
   .site .nav a {

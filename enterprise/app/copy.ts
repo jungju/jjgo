@@ -96,7 +96,7 @@ export const copy = {
       reviewTitle: null,
       closingTitle: "문의 작성",
       outcome: [
-        "아래 양식으로 문의하시면 접수 번호가 표시됩니다. 이메일로 보내셔도 됩니다.",
+        "아래 양식이나 이메일로 문의해 주세요.",
       ],
     },
   },
@@ -196,7 +196,7 @@ export const copy = {
       ],
       reviewTitle: null,
       closingTitle: "Send an inquiry",
-      outcome: ["Submit the form to receive a reference number, or email us instead."],
+      outcome: ["Use the form below or send us an email."],
     },
   },
 } as const;

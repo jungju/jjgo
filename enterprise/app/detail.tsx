@@ -54,6 +54,14 @@ function Article({
   const data = copy[locale][section];
   const contact = section === "contact";
   const recipient = process.env.JJGO_INQUIRY_TO?.trim() || "contact@jjgo.io";
+  const closingCopy = (
+    <>
+      <h2>{data.closingTitle}</h2>
+      {data.outcome.map((line) => (
+        <p key={line}>{line}</p>
+      ))}
+    </>
+  );
   const action = contact
     ? "#inquiry"
     : pathFor(locale, "contact") +
@@ -146,17 +154,18 @@ function Article({
         </section>
       )}
       <section className="detail-close" id="inquiry">
-        <h2>{data.closingTitle}</h2>
-        {data.outcome.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
         {contact ? (
-          <Inquiry locale={locale} recipient={recipient} />
+          <Inquiry locale={locale} recipient={recipient}>
+            {closingCopy}
+          </Inquiry>
         ) : (
-          <ContactLink
-            label={ko ? "프로젝트 문의" : "Discuss a project"}
-            href={action}
-          />
+          <>
+            {closingCopy}
+            <ContactLink
+              label={ko ? "프로젝트 문의" : "Discuss a project"}
+              href={action}
+            />
+          </>
         )}
       </section>
     </article>
