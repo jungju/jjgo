@@ -17,15 +17,67 @@ const errors = [],
 const sizeOf = (locator) =>
   locator.evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
 
-async function settleProductArrival(page) {
-  await page.locator(".product-page .detail-opener").evaluate(async (opener) => {
-    const layers = [...opener.querySelectorAll(".product-photo, .detail-word")];
+async function settleDetailArrival(page) {
+  await page.locator(".detail-opener").evaluate(async (opener) => {
+    const layers = [
+      ...opener.querySelectorAll(".product-photo, .article-hero-photo, .detail-word"),
+    ];
     await Promise.all(
       layers
         .flatMap((layer) => layer.getAnimations())
         .map((animation) => animation.finished),
     );
   });
+}
+
+async function checkFramedPhoto(page, frame) {
+  await frame.locator("img").evaluate((image) => image.decode());
+  assert.equal(
+    await frame.evaluate((el) => getComputedStyle(el).borderTopWidth),
+    "1px",
+  );
+  if (!(await page.evaluate(() => CSS.supports("animation-timeline: view()")))) {
+    return;
+  }
+
+  const entryTarget = await frame.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.top + scrollY - (innerHeight - rect.height * 0.42);
+  });
+  // A photograph already in the first viewport uses the short arrival effect.
+  // There is no earlier scroll position from which to test its view timeline.
+  if (entryTarget > 0) {
+    await page.evaluate(
+      (top) => window.scrollTo({ top, behavior: "instant" }),
+      entryTarget,
+    );
+    await page.waitForFunction(() => {
+      const animation = document.querySelector(".work-photo-frame")
+        .getAnimations()
+        .find((motion) => motion.animationName === "work-photo-reveal");
+      const progress = animation?.effect.getComputedTiming().progress;
+      return progress > 0 && progress < 1;
+    });
+    assert.ok(
+      await frame.evaluate((el) => getComputedStyle(el).transform !== "none"),
+    );
+  }
+
+  await frame.evaluate((el) =>
+    el.scrollIntoView({ behavior: "instant", block: "center" }),
+  );
+  await page.waitForFunction(() => {
+    const animation = document.querySelector(".work-photo-frame")
+      .getAnimations()
+      .find((motion) => motion.animationName === "work-photo-reveal");
+    return animation?.effect.getComputedTiming().progress === 1;
+  });
+  assert.equal(
+    await frame.locator("img").evaluate(
+      (el) => el.getAnimations()[0]?.effect.getComputedTiming().progress,
+    ),
+    1,
+  );
 }
 // Inspect the composited pixels. WebGL drawing buffers can be discarded
 // by the browser before a JS readback, even when the lettering is visible.
@@ -567,7 +619,7 @@ const check = async (lang, width, height) => {
     ),
     false,
   );
-  await settleProductArrival(page);
+  await settleDetailArrival(page);
   const detail = await readBackdrop(page, ".detail-copy");
   console.log(name, "product", detail);
   await assertWordPosition(detail, "detail");
@@ -593,7 +645,7 @@ const check = async (lang, width, height) => {
         .evaluateAll((layers) => layers.map((layer) => getComputedStyle(layer).animationName)),
       ["product-background-arrival", "product-lettering-arrival"],
     );
-    await settleProductArrival(page);
+    await settleDetailArrival(page);
     assert.equal(await product.getAttribute("data-product"), slug);
     assert.equal(await product.locator(".product-values h2").count(), 3);
     assert.equal(await product.locator(".product-scope h3").count(), 3);
@@ -621,42 +673,7 @@ const check = async (lang, width, height) => {
     );
     await capture(slug + "-product");
 
-    const frame = product.locator(".work-photo-frame");
-    await frame.locator(".work-photo").evaluate((image) => image.decode());
-    assert.equal(
-      await frame.evaluate((el) => getComputedStyle(el).borderTopWidth),
-      "1px",
-    );
-    if (await page.evaluate(() => CSS.supports("animation-timeline: view()"))) {
-      await frame.evaluate((el) => {
-        const rect = el.getBoundingClientRect();
-        window.scrollTo({
-          top: rect.top + scrollY - (innerHeight - rect.height * 0.42),
-          behavior: "instant",
-        });
-      });
-      await page.waitForFunction(() => {
-        const photo = document.querySelector(".work-photo-frame");
-        const progress = photo.getAnimations()[0]?.effect.getComputedTiming().progress;
-        return progress > 0 && progress < 1;
-      });
-      assert.ok(
-        await frame.evaluate((el) => getComputedStyle(el).transform !== "none"),
-      );
-      await frame.evaluate((el) =>
-        el.scrollIntoView({ behavior: "instant", block: "center" }),
-      );
-      await page.waitForFunction(() => {
-        const photo = document.querySelector(".work-photo-frame");
-        return photo.getAnimations()[0]?.effect.getComputedTiming().progress === 1;
-      });
-      assert.equal(
-        await frame
-          .locator(".work-photo")
-          .evaluate((el) => el.getAnimations()[0]?.effect.getComputedTiming().progress),
-        1,
-      );
-    }
+    await checkFramedPhoto(page, product.locator(".work-photo-frame"));
     await capture(slug + "-work-photo");
 
     await product.locator(".scope-link").click();
@@ -676,7 +693,40 @@ const check = async (lang, width, height) => {
       slug,
     );
   }
-  // The project method, company and contact routes keep the reading layout.
+  // About and contact keep their reading column and share the service motion.
+  for (const slug of ["about", "contact"]) {
+    await page.goto(url + prefix + slug + "/");
+    await page.evaluate(() => document.fonts.ready);
+    const article = page.locator(`.detail-story[data-visual="${slug}"]`);
+    await article.locator(".article-hero-photo").evaluate((image) => image.decode());
+    assert.deepEqual(
+      await article.locator(".article-hero-photo, .detail-word").evaluateAll((layers) =>
+        layers.map((layer) => getComputedStyle(layer).animationName)),
+      ["product-background-arrival", "product-lettering-arrival"],
+    );
+    if (await page.evaluate(() => CSS.supports("animation-composition: add"))) {
+      assert.match(
+        await article.locator(".article-photo-frame").evaluate((el) => getComputedStyle(el).animationName),
+        /article-photo-arrival/,
+      );
+    }
+    await settleDetailArrival(page);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await capture(slug + "-detail");
+    await checkFramedPhoto(page, article.locator(".article-photo-frame"));
+    await capture(slug + "-framed-photo");
+    if (slug === "contact") {
+      await article.locator("#inquiry").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+      const form = article.locator("form.inquiry");
+      await page.waitForFunction(() => {
+        const select = document.querySelector("form.inquiry select[name=topic]");
+        return select && !select.matches(":disabled");
+      });
+      assert.equal(await form.evaluate((el) => el.checkValidity()), false);
+      await capture("contact-inquiry");
+    }
+  }
+  // The project method keeps its original static reading layout.
   await page.goto(url + prefix + "method/");
   await page.evaluate(() => document.fonts.ready);
   const article = page.locator("article.detail-story");
@@ -742,6 +792,14 @@ const check = async (lang, width, height) => {
     await page.locator(".work-photo-frame").evaluate((el) => getComputedStyle(el).borderTopWidth),
     "1px",
   );
+  for (const slug of ["about", "contact"]) {
+    await page.goto(url + prefix + slug + "/");
+    assert.deepEqual(
+      await page.locator(".article-hero-photo, .detail-word, .article-photo-frame, .article-photo")
+        .evaluateAll((layers) => layers.map((layer) => getComputedStyle(layer).animationName)),
+      ["none", "none", "none", "none"],
+    );
+  }
   await page.close();
   report.push({
     lang,

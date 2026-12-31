@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { ContactLink } from "./contact-link";
 import { AccentText } from "./accent-text";
+import { FramedPhoto } from "./framed-photo";
 import { products, type Product } from "./products";
 import { labels, pathFor, type SiteLocale } from "./site-spec";
 
@@ -157,19 +158,7 @@ export function ProductPage({
             <h2>
               <AccentText text={product.work.title} accent={emphasis.work} />
             </h2>
-            <div className="work-photo-frame">
-              <div className="work-photo-window">
-                <img
-                  className="work-photo"
-                  src={"/examples/" + section + ".webp"}
-                  alt={alt[locale]}
-                  width={619}
-                  height={409}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
+            <FramedPhoto src={"/examples/" + section + ".webp"} alt={alt[locale]} />
           </div>
           <div className="work-areas">
             {product.work.areas.map(([heading, description]) => (

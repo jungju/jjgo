@@ -130,6 +130,100 @@ html:has(.detail) {
   aspect-ratio: 2.25;
   object-fit: cover;
 }
+
+.detail-story[data-visual] .detail-opener {
+  background: var(--night);
+}
+
+.detail-story[data-visual] .detail-opener::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      var(--night) 7%,
+      #101617f0 28%,
+      #101617b3 51%,
+      #10161757 73%,
+      #10161714 100%
+    ),
+    linear-gradient(
+      180deg,
+      #10161720,
+      transparent 45%,
+      #101617cc 87%,
+      var(--night)
+    );
+}
+
+.detail-story[data-visual] .detail-word {
+  opacity: 0.67;
+}
+
+.detail-story[data-visual] .detail-copy h1 {
+  text-shadow: 0 2px 14px #0a121359;
+}
+
+.detail-story[data-visual] .detail-copy > p {
+  color: #dce7e3;
+  text-shadow: 0 2px 12px #101617a0;
+}
+
+.work-photo-frame.article-photo-frame {
+  width: min(54rem, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+}
+
+.article-photo-frame .article-photo {
+  width: 100%;
+  margin: 0;
+}
+
+.detail-story[data-visual] .detail-step h2 {
+  display: block;
+}
+
+.detail-story[data-visual] .experience h2 {
+  color: var(--brand-ivory);
+}
+
+.detail-story[data-visual]
+  :is(.detail-step h2, .signoff h3, .experience h2)
+  .title-accent {
+  --title-accent-gradient: linear-gradient(
+    110deg,
+    var(--brand-ivory) 16%,
+    #b8e0d9 100%
+  );
+}
+
+.detail-story[data-visual="contact"] .inquiry label {
+  color: #dce7e3;
+}
+
+@media (max-width: 720px) {
+  .detail-story[data-visual] .article-hero-photo {
+    width: 100%;
+    height: 100%;
+    object-position: 58% 48%;
+    mask-image: linear-gradient(0deg, transparent 3%, #000 72%);
+  }
+
+  .detail-story[data-visual] .detail-opener::before {
+    background:
+      linear-gradient(90deg, #101617e8 0%, #101617ac 62%, #10161785 100%),
+      linear-gradient(
+        180deg,
+        #10161709,
+        transparent 35%,
+        #101617f3 91%,
+        var(--night)
+      );
+  }
+}
+
 .detail .steps {
   margin-block: 58px;
 }
@@ -148,8 +242,8 @@ html:has(.detail) {
   align-items: baseline;
   gap: 14px;
 }
-.detail-step h2 span,
-.signoff li span {
+.detail-step h2 span:not(.title-accent, .body-accent),
+.signoff li span:not(.title-accent, .body-accent) {
   color: var(--teal-text);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;

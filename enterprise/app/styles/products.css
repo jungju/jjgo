@@ -16,7 +16,8 @@
   background: #101617;
   isolation: isolate;
 }
-.product-photo {
+.product-photo,
+.article-hero-photo {
   position: absolute;
   inset: 0 0 0 auto;
   height: 100%;
@@ -67,13 +68,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .product-page .product-photo {
+  .product-page .product-photo,
+  .detail-story[data-visual] .article-hero-photo {
     transform-origin: right center;
     animation: product-background-arrival 780ms
       cubic-bezier(0.2, 0.65, 0.25, 1) both;
   }
 
-  .product-page .detail-word {
+  .product-page .detail-word,
+  .detail-story[data-visual] .detail-word {
     animation: product-lettering-arrival 660ms
       cubic-bezier(0.2, 0.65, 0.25, 1) both;
   }
@@ -225,7 +228,9 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .product-page :is(.product-use, .product-scope, .product-cta) h2 {
+    .product-page :is(.product-use, .product-scope, .product-cta) h2,
+    .detail-story[data-visual]
+      :is(.experience h2, .detail-step h2, .signoff h2, .detail-close h2) {
       animation: heading-entrance linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 85%;
@@ -288,19 +293,49 @@
   }
 }
 
+@keyframes article-photo-arrival {
+  from {
+    transform: perspective(1000px) rotateY(-3deg) rotateX(2deg)
+      translateY(6px) scale(0.995);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail-story[data-visual] .article-photo-frame {
+    animation: article-photo-arrival 720ms cubic-bezier(0.2, 0.65, 0.25, 1) backwards;
+  }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .product-page .work-photo-frame {
+    .product-page .work-photo-frame,
+    .detail-story[data-visual] .work-photo-frame {
       view-timeline-name: --work-photo;
       animation: work-photo-reveal linear both;
       animation-timeline: --work-photo;
       animation-range: entry 0% entry 100%;
     }
 
-    .product-page .work-photo {
+    .product-page .work-photo,
+    .detail-story[data-visual] .article-photo {
       animation: work-photo-depth linear both;
       animation-timeline: --work-photo;
       animation-range: entry 0% entry 100%;
+    }
+
+    /* A short, additive arrival also moves a photo already inside the viewport. */
+    @supports (animation-composition: add) {
+      .detail-story[data-visual] .article-photo-frame {
+        animation:
+          work-photo-reveal linear both,
+          article-photo-arrival 720ms cubic-bezier(0.2, 0.65, 0.25, 1) backwards;
+        animation-timeline: --work-photo, auto;
+        animation-range: entry 0% entry 100%, normal;
+        animation-composition: replace, add;
+      }
     }
   }
 }

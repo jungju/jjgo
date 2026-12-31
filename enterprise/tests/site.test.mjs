@@ -193,9 +193,29 @@ for (const [lang, base] of Object.entries(bases)) {
         } else {
           assert.match(
             html,
-            /<article class="detail-story" aria-labelledby="article-title">/,
+            /<article class="detail-story" aria-labelledby="article-title"(?: data-visual="(?:about|contact)")?>/,
           );
-          assert.match(html, /<h1 id="article-title">[^<]+<\/h1>/);
+          if (section === "method/") {
+            assert.match(html, /<h1 id="article-title">[^<]+<\/h1>/);
+          } else {
+            assert.match(
+              html,
+              /<h1 id="article-title">[\s\S]*?<span class="title-accent">[^<]+<\/span>[\s\S]*?<\/h1>/,
+            );
+            assert.equal(
+              html.match(/class="title-accent"/g)?.length,
+              section === "about/" ? 11 : 5,
+            );
+            assert.equal(
+              html.match(/class="body-accent"/g)?.length,
+              section === "about/" ? 8 : 5,
+            );
+            assert.match(html, /<img class="article-hero-photo"[^>]*>/);
+            assert.match(
+              html,
+              /<div class="work-photo-frame article-photo-frame"><div class="work-photo-window"><img class="article-photo"[^>]*>/,
+            );
+          }
         }
       }
       assert.match(html, /<title\b[^>]*>[^<]+<\/title>/i);

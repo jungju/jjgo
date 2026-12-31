@@ -35,6 +35,18 @@ export const copy = {
       title: "고객을 위해 쌓아온 20년",
       intro:
         "20년간 다양한 산업에서 쌓은 엔지니어링 경험을 기업 AI 설계에 연결합니다. 대기업 사내 클라우드와 GPU 인프라, 의료 AI, 방산 AX에서 익힌 기술을 고객의 업무와 운영 환경에 맞춰 적용합니다.",
+      emphasis: {
+        title: "20년",
+        intro: "엔지니어링 경험",
+        steps: [
+          ["GPU를 쓸 수 있도록", "같은 기준으로 비교"],
+          ["실험 이력을 추적", "어떤 문서의 어느 판본"],
+          ["개정 이력과 배포 승인 범위"],
+          ["사내에서 맡으실 업무와 저희가 지원할 범위"],
+        ],
+        closingTitle: "고객의 문제",
+        outcome: ["설계 검토와 시범 구축, 운영 인계"],
+      },
       steps: [
         {
           title: "대기업 사내 클라우드와 GPU Infra",
@@ -73,6 +85,13 @@ export const copy = {
       title: "프로젝트 문의",
       intro:
         "기업이 마주한 문제부터 함께 살펴봅니다. 원하는 결과와 현재 업무 환경을 알려주시면, 필요한 서비스와 범위, 비용을 판단하기 위한 조건을 정리해 드립니다.",
+      emphasis: {
+        title: "문의",
+        intro: "필요한 서비스와 범위, 비용",
+        steps: [["투자 결정이나 납품 검수"], ["작업 범위"], ["이메일로 답변"]],
+        closingTitle: "문의 작성",
+        outcome: ["양식이나 이메일"],
+      },
       steps: [
         {
           title: "어떤 도움이 필요하신가요?",
@@ -136,6 +155,18 @@ export const copy = {
       title: "20 years of expertise for your business",
       intro:
         "We bring 20 years of engineering experience to enterprise AI, spanning private clouds and GPU infrastructure at large enterprises, medical AI and defense.",
+      emphasis: {
+        title: "20 years of expertise",
+        intro: "engineering experience",
+        steps: [
+          ["GPU access to development teams", "capacity available to AI"],
+          ["tracking training data and experiment history", "document and revision"],
+          ["revision history alongside distribution approvals"],
+          ["the internal team will handle and the support we will provide"],
+        ],
+        closingTitle: "the challenges you face",
+        outcome: ["a design review, a pilot or an operational handover"],
+      },
       steps: [
         {
           title: "Private clouds and GPU infrastructure",
@@ -174,6 +205,17 @@ export const copy = {
       title: "Project inquiries",
       intro:
         "Tell us about the challenges your business faces, the outcome you need and your current workflows. We’ll identify the services, scope and pricing considerations that fit your project.",
+      emphasis: {
+        title: "inquiries",
+        intro: "services, scope and pricing considerations",
+        steps: [
+          ["review of an investment or delivery"],
+          ["data volume, integrations and network restrictions"],
+          ["reply by email"],
+        ],
+        closingTitle: "Send an inquiry",
+        outcome: ["form below or send us an email"],
+      },
       steps: [
         {
           title: "Choose the support you need",

@@ -1,4 +1,5 @@
 import type { SiteLocale } from "./site-spec";
+import { AccentText } from "./accent-text";
 
 const experience = {
   ko: [
@@ -23,9 +24,18 @@ export function Experience({ locale }: { locale: SiteLocale }) {
       aria-labelledby="experience-title"
     >
       <h2 id="experience-title">
-        {locale === "ko"
-          ? "엔지니어의 주요 경력과 프로젝트 기여"
-          : "Engineering experience and project contributions"}
+        <AccentText
+          text={
+            locale === "ko"
+              ? "엔지니어의 주요 경력과 프로젝트 기여"
+              : "Engineering experience and project contributions"
+          }
+          accent={
+            locale === "ko"
+              ? "주요 경력과 프로젝트 기여"
+              : "experience and project contributions"
+          }
+        />
       </h2>
       <dl>
         {experience[locale].map(([org, role]) => (

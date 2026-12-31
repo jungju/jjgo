@@ -101,7 +101,9 @@ export function Inquiry({ locale, recipient, children }: {
     <div className="inquiry-success ph-no-capture" role="status" ref={receipt} tabIndex={-1}>
       <Check size={28} aria-hidden />
       <div>
-        <h2>{ko ? "문의가 접수되었습니다." : "We received your inquiry."}</h2>
+        <h2>
+          <span className="title-accent">{ko ? "문의가 접수되었습니다." : "We received your inquiry."}</span>
+        </h2>
         <p>{ko ? "내용을 확인한 후 입력하신 이메일로 답변드리겠습니다." : "We’ll review your message and reply by email."}</p>
       </div>
     </div>
