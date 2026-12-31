@@ -240,6 +240,84 @@ html {
     gap: 5px;
   }
 }
+
+@media (max-width: 960px) {
+  .site .topbar:has(.home-menu[aria-expanded="true"])::after {
+    content: "";
+    position: fixed;
+    inset: var(--site-header-height) 0 0;
+    background: #0a1011b8;
+    backdrop-filter: blur(3px);
+    touch-action: none;
+    z-index: 0;
+  }
+  .site .topbar .nav {
+    z-index: 1;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .product-page .detail-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .product-page .detail-actions .home-contact-link {
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  .product-page .detail-actions .contact-title {
+    white-space: normal;
+    text-wrap: pretty;
+  }
+  .product-page .detail-actions .contact-arrow,
+  .product-page .scope-link svg {
+    flex: none;
+  }
+  .product-page .scope-link {
+    white-space: nowrap;
+    justify-self: end;
+  }
+  .site:lang(en) .passage-caption + .passage-caption .caption-title {
+    font-size: clamp(1.55rem, 7.4vw, 2.75rem);
+  }
+  .inquiry .detail-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .inquiry .detail-actions > button[type="submit"] {
+    grid-column: 1 / -1;
+    justify-content: center;
+    min-height: 56px;
+    padding: 7px 14px;
+    border: 1px solid #78a9a2;
+    border-radius: 4px;
+    background: #244b46;
+  }
+  .inquiry .detail-actions .home-outcomes-link {
+    gap: 7px;
+    padding-inline: 3px;
+    text-align: center;
+  }
+  .inquiry .detail-actions .home-outcomes-link svg {
+    flex: none;
+  }
+  .inquiry-privacy label {
+    min-height: 44px;
+    align-items: center;
+  }
+  .inquiry-privacy input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+  }
+  .inquiry-privacy small {
+    margin-left: 33px;
+  }
+}
+
 @media (min-width: 961px) {
   .site .nav a:nth-child(6) {
     border-left: 1px solid #ffffff42;

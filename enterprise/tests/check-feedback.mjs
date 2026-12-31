@@ -107,9 +107,10 @@ const tone = async (locator) => {
 async function readBackdrop(page, selector) {
   const copy = page.locator(selector);
   const rect = await copy.boundingBox();
-  // Navigation is foreground too. Its glyph antialiasing changes when a sticky image is hidden.
+  // Hide navigation and content below the detail hero as well. Its animated
+  // headings can enter a short viewport when the hero actions use fewer rows.
   const blank = await page.addStyleTag({
-    content: selector + ",.topbar{visibility:hidden!important}",
+    content: selector + ",.topbar,.detail-opener ~ *{visibility:hidden!important}",
   });
   const on = await page.screenshot();
   const offSheet = await page.addStyleTag({
@@ -662,6 +663,14 @@ const check = async (lang, width, height) => {
         button.y + button.height <= height + 1,
       name + " first-screen inquiry",
     );
+    if (small) {
+      const scopeButton = await product.locator(".scope-link").boundingBox();
+      assert.ok(
+        Math.abs(button.y - scopeButton.y) < 1 &&
+          button.height >= 44 && scopeButton.height >= 44,
+        name + " aligned service actions",
+      );
+    }
     assert.ok(
       await product.evaluate(
         (el) =>
@@ -736,6 +745,18 @@ const check = async (lang, width, height) => {
         return select && !select.matches(":disabled");
       });
       assert.equal(await form.evaluate((el) => el.checkValidity()), false);
+      if (small) {
+        const [send, email, copy] = await form.locator(".detail-actions > *").evaluateAll(
+          (items) => items.map((item) => {
+            const { y, width, height } = item.getBoundingClientRect();
+            return { y, width, height };
+          }),
+        );
+        assert.ok(send.height >= 56 && send.width > email.width + copy.width);
+        assert.ok(Math.abs(email.y - copy.y) < 1 && email.height >= 44 && copy.height >= 44);
+        const consent = await form.locator(".inquiry-privacy label").boundingBox();
+        assert.ok(consent.height >= 44, name + " consent touch target");
+      }
       await capture("contact-inquiry");
     }
   }
@@ -865,7 +886,15 @@ async function checkPhone(lang) {
           last && last.y + last.height <= height,
           name + " clipped menu",
         );
-        await menu.tap();
+        const cta = await page.locator(".home-hero-actions .home-contact-link").boundingBox();
+        if (width <= 720 && cta && cta.y > last.y + last.height + 25) {
+          const original = page.url();
+          await page.touchscreen.tap(cta.x + 10, cta.y + cta.height / 2);
+          await page.waitForFunction(() => document.querySelector(".home-menu").getAttribute("aria-expanded") === "false");
+          assert.equal(page.url(), original, name + " backdrop blocks the underlying CTA");
+        } else {
+          await menu.tap();
+        }
       }
       const issues = await page.evaluate(async () => {
         await document.fonts.ready;

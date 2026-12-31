@@ -24,11 +24,11 @@ export function HomeMenu({ locale }: { locale: SiteLocale }) {
         setOpen(false);
     }
     document.addEventListener("keydown", escape);
-    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("click", dismiss);
     document.addEventListener("focusin", dismiss);
     return () => {
       document.removeEventListener("keydown", escape);
-      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("click", dismiss);
       document.removeEventListener("focusin", dismiss);
     };
   }, [open]);
