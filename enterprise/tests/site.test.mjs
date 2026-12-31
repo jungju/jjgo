@@ -49,6 +49,18 @@ function checkAsset(path) {
   assert.ok(stats.isFile() && stats.size > 0, path);
 }
 
+test("page-transition opt-in is available in the initial document head", () => {
+  for (const base of Object.values(bases)) {
+    for (const section of sections) {
+      const file = new URL((base + section).slice(1) + "index.html", out);
+      const html = readFileSync(file, "utf8");
+      const head = html.match(/<head>[\s\S]*?<\/head>/)?.[0] ?? "";
+      assert.match(head, /<style[^>]*>[\s\S]*?@view-transition\s*\{\s*navigation:\s*auto\s*;/);
+      assert.match(head, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*@view-transition\s*\{\s*navigation:\s*none\s*;/);
+    }
+  }
+});
+
 test("the 3D scene, deferred videos and typeface ship with the export", () => {
   for (const file of [
     "section.bin",

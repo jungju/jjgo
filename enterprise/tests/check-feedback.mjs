@@ -948,6 +948,67 @@ async function checkLetterDock(width, height) {
   }
 }
 
+async function checkPageTransition(viewport, reducedMotion) {
+  const page = await browser.newPage({ viewport, reducedMotion });
+  try {
+    await page.addInitScript(() => {
+      window.navigationMotion = { revealed: false, active: false };
+      window.addEventListener("pagereveal", (event) => {
+        const transition = event.viewTransition;
+        const result = window.navigationMotion = {
+          revealed: true,
+          active: Boolean(transition),
+          ready: false,
+          finished: false,
+        };
+        if (!transition) return;
+        transition.ready.then(() => {
+          result.ready = true;
+          const incoming = getComputedStyle(document.documentElement, "::view-transition-new(root)");
+          const header = getComputedStyle(document.documentElement, "::view-transition-group(jjgo-navigation)");
+          result.animation = incoming.animationName;
+          result.duration = incoming.animationDuration;
+          result.headerAnimation = header.animationName;
+        }).catch((error) => { result.error = String(error); });
+        transition.finished.then(() => { result.finished = true; });
+      });
+    });
+    await page.goto(url + "/ax/");
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator(".detail-word img").evaluate((image) => image.decode());
+    await settleDetailArrival(page);
+    if (viewport.width <= 960) {
+      await page.locator(".home-menu").click();
+    }
+    await page.locator('#global-nav a[href="/infra/"]').click();
+    await page.waitForURL(url + "/infra/");
+
+    if (await page.evaluate(() => "onpagereveal" in window)) {
+      await page.waitForFunction(() => window.navigationMotion.revealed);
+      if (reducedMotion === "reduce") {
+        assert.equal(await page.evaluate(() => window.navigationMotion.active), false);
+      } else {
+        assert.equal(await page.evaluate(() => window.navigationMotion.active), true);
+        await page.waitForFunction(() => window.navigationMotion.finished || window.navigationMotion.error);
+        const result = await page.evaluate(() => window.navigationMotion);
+        assert.deepEqual(result, {
+          revealed: true,
+          active: true,
+          ready: true,
+          finished: true,
+          animation: "jjgo-page-arrival",
+          duration: "0.28s",
+          headerAnimation: "none",
+        });
+      }
+    }
+
+    assert.equal(await page.locator(".product-page").getAttribute("data-product"), "infra");
+  } finally {
+    await page.close();
+  }
+}
+
 try {
   const config = process.env.JJGO_CHROME
     ? { executablePath: process.env.JJGO_CHROME }
@@ -963,6 +1024,9 @@ try {
   }
   await checkLetterDock(1000, 800);
   await checkLetterDock(320, 568);
+  await checkPageTransition({ width: 1440, height: 900 }, "no-preference");
+  await checkPageTransition({ width: 390, height: 844 }, "no-preference");
+  await checkPageTransition({ width: 390, height: 844 }, "reduce");
   assert.deepEqual(errors, []);
   console.log("All owner feedback checks passed.");
 } finally {
