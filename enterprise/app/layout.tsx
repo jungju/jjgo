@@ -11,6 +11,7 @@ import "./styles/mobile.css";
 import "./styles/visit-letter.css";
 import "./styles/arrival-preview.css";
 import "./styles/page-transition.css";
+import "./styles/gradient-reflection.css";
 export const metadata = {
   applicationName: "JJGO",
   robots:

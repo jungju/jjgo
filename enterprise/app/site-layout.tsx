@@ -3,6 +3,7 @@ import { LanguageToggle } from "./language-toggle";
 import { HomeMenu } from "./home/home-menu";
 import { Wordmark } from "./wordmark";
 import { VisitLetter } from "./visit-letter";
+import { GradientReflection } from "./gradient-reflection";
 import {
   type SiteLocale,
   type PageName,
@@ -101,6 +102,7 @@ export function SiteLayout({
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>
+      <GradientReflection />
     </div>
   );
 }

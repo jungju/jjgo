@@ -1009,6 +1009,65 @@ async function checkPageTransition(viewport, reducedMotion) {
   }
 }
 
+async function checkGradientReflection() {
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: "no-preference",
+  });
+  try {
+    await page.goto(url + "/?gradient=static");
+    const hero = page.locator(".home-hero .title-accent[data-reflection]");
+    await hero.waitFor();
+    assert.equal(await hero.evaluate((el) => getComputedStyle(el).animationName), "jjgo-reflection-flow");
+    const firstPosition = await hero.evaluate((el) => getComputedStyle(el).backgroundPosition);
+    await page.waitForFunction((initial) => {
+      const el = document.querySelector(".home-hero .title-accent");
+      return getComputedStyle(el).backgroundPosition !== initial;
+    }, firstPosition);
+
+    const box = await hero.boundingBox();
+    await page.mouse.move(box.x + 4, box.y + box.height / 2);
+    await page.waitForFunction(() => {
+      const style = getComputedStyle(document.querySelector(".home-hero .title-accent"));
+      return parseFloat(style.getPropertyValue("--reflection-x")) < 30 &&
+        parseFloat(style.getPropertyValue("--reflection-strength")) > 0.6;
+    });
+    await page.mouse.move(box.x + box.width - 4, box.y + box.height / 2);
+    await page.waitForFunction(() => {
+      const style = getComputedStyle(document.querySelector(".home-hero .title-accent"));
+      return parseFloat(style.getPropertyValue("--reflection-x")) > 75;
+    });
+
+    await page.goto(url + "/security/");
+    const subheading = page.locator(".work-areas h3 .title-accent").first();
+    await subheading.evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
+    await page.locator(".work-areas h3 .title-accent[data-reflection]").first().waitFor();
+    assert.equal(await subheading.evaluate((el) => getComputedStyle(el).animationDuration), "9s");
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForFunction(() => !document.querySelector("[data-reflection]"));
+    assert.equal(await subheading.evaluate((el) => getComputedStyle(el).animationName), "none");
+  } finally {
+    await page.close();
+  }
+
+  const mobile = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: "no-preference",
+  });
+  try {
+    await mobile.goto(url + "/security/");
+    const title = mobile.locator(".detail-copy h1 .title-accent[data-reflection]");
+    await title.waitFor();
+    assert.equal(await title.evaluate((el) => getComputedStyle(el).animationName), "jjgo-reflection-flow");
+    assert.equal(await title.evaluate((el) => getComputedStyle(el).getPropertyValue("--reflection-strength").trim()), "0");
+  } finally {
+    await mobile.close();
+  }
+}
+
 try {
   const config = process.env.JJGO_CHROME
     ? { executablePath: process.env.JJGO_CHROME }
@@ -1027,6 +1086,7 @@ try {
   await checkPageTransition({ width: 1440, height: 900 }, "no-preference");
   await checkPageTransition({ width: 390, height: 844 }, "no-preference");
   await checkPageTransition({ width: 390, height: 844 }, "reduce");
+  await checkGradientReflection();
   assert.deepEqual(errors, []);
   console.log("All owner feedback checks passed.");
 } finally {

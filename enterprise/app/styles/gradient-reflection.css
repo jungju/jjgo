@@ -1,0 +1,79 @@
+/* A brushed titanium reflection using the existing ivory and teal palette. */
+@property --reflection-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --reflection-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --reflection-strength {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes jjgo-reflection-flow {
+  from {
+    background-position: center, 0% 50%;
+  }
+  to {
+    background-position: center, 100% 50%;
+  }
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .site .title-accent[data-reflection] {
+      --reflection-x: 50%;
+      --reflection-y: 50%;
+      --reflection-strength: 0;
+      background-image:
+        radial-gradient(
+          ellipse 32% 115% at var(--reflection-x) var(--reflection-y),
+          rgb(243 242 236 / var(--reflection-strength)) 0%,
+          rgb(220 234 230 / calc(var(--reflection-strength) * 0.55)) 38%,
+          transparent 76%
+        ),
+        var(
+          --reflection-palette,
+          linear-gradient(
+            110deg,
+            var(--brand-ivory) 0%,
+            #dceae6 14%,
+            #a7d8d0 36%,
+            #9acac0 50%,
+            #dceae6 69%,
+            #c6e2dc 82%,
+            #a7d8d0 100%
+          )
+        );
+      background-size: 100% 100%, 195% 100%;
+      background-position: center, 0% 50%;
+      animation: jjgo-reflection-flow var(--reflection-duration, 6s) ease-in-out
+        infinite alternate;
+      transition:
+        --reflection-x 220ms ease-out,
+        --reflection-y 220ms ease-out,
+        --reflection-strength 260ms ease-out;
+    }
+
+    .detail
+      :is(.product-values, .work-areas, .product-scope li, .experience, .signoff li)
+      .title-accent[data-reflection] {
+      --reflection-duration: 9s;
+      --reflection-palette: linear-gradient(
+        110deg,
+        var(--brand-ivory) 0%,
+        #e0ece8 20%,
+        #b8e0d9 48%,
+        #e8f0ec 70%,
+        #b8e0d9 100%
+      );
+    }
+  }
+}
