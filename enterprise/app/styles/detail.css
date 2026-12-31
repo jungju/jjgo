@@ -110,6 +110,10 @@
   font-size: 1.06rem;
   font-weight: 420;
 }
+.inquiry :is(input, textarea)::placeholder {
+  color: var(--muted-text);
+  opacity: 1;
+}
 .inquiry .detail-actions {
   margin-top: 3px;
   gap: 6px 24px;
@@ -242,6 +246,11 @@
   letter-spacing: 0;
   font-weight: 540;
   overflow-wrap: anywhere;
+}
+.detail-actions .business-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .detail .business-mail:hover {
   text-decoration: underline;

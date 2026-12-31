@@ -13,6 +13,7 @@
   font-display: swap;
 }
 html:has(.site) {
+  --site-header-height: clamp(76px, 10.2svh, 108px);
   background: var(--night);
   scrollbar-gutter: auto;
 }
@@ -34,7 +35,7 @@ html:has(.site) {
   position: absolute;
   inset: 0 var(--gutter) auto;
   padding: 0;
-  min-height: clamp(76px, 10.2svh, 108px);
+  min-height: var(--site-header-height);
   gap: 20px;
   grid-template-columns: 1fr auto 1fr;
   background: transparent;
@@ -71,32 +72,37 @@ html:has(.site) {
   transition: color 0.18s;
 }
 .site .nav a:is([aria-current], :hover) {
-  color: var(--brand-ivory);
+  color: var(--teal-text);
 }
 .site .nav a::after {
   content: "";
   position: absolute;
   inset: auto 0 1px;
-  background: var(--brand-teal);
+  background: var(--teal-text);
   height: 2px;
   transform: scaleX(0);
   transition: transform 0.2s;
 }
-.site .nav a:is(:focus-visible, :hover)::after {
+.site .nav a:is([aria-current], :focus-visible, :hover)::after {
   transform: scaleX(1);
 }
-.site .nav a[aria-current]::before {
-  content: "";
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: var(--brand-teal);
-  border-radius: 50%;
-  left: -11px;
-}
-.site .language-toggle {
+
+.site .header-tools {
+  display: flex;
+  align-items: center;
+  justify-self: end;
   grid-column: 3;
   grid-row: 1;
+  gap: clamp(8px, 1.1vw, 18px);
+}
+
+.detail-letter-slot {
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.site .language-toggle {
   border: 0;
   border-radius: 0;
   align-items: center;
@@ -438,33 +444,21 @@ html:has(.site) {
     transparent max(96px, 14svh)
   );
 }
-/* Keep the pause control reachable over the benefits. */
+/* The overview keeps a route back to the entrance without covering its service list. */
 .passage[data-motion][data-reading] .passage-dock:not([data-playing]) {
-  opacity: 0;
+  z-index: 5;
+  background: none;
 }
 .passage[data-motion][data-reading]
   .passage-dock:not([data-playing])
-  .passage-foot
-  > * {
-  pointer-events: none;
-}
-.passage[data-motion][data-reading]
-  .passage-dock:not([data-playing]):has(:focus-visible) {
-  z-index: 5;
-  opacity: 1;
-}
-.passage[data-motion][data-reading]
-  .passage-dock:not([data-playing]):has(:focus-visible)
   .passage-foot {
-  bottom: max(89px, 10.8svh);
-  background: #101617f5;
-  padding: 6px;
+  justify-content: flex-end;
+  gap: clamp(16px, 2.4vw, 28px);
 }
 .passage[data-motion][data-reading]
-  .passage-dock:not([data-playing]):has(:focus-visible)
-  .passage-foot
-  > * {
-  pointer-events: auto;
+  .passage-dock:not([data-playing])
+  .passage-transport {
+  display: none;
 }
 .passage[data-reading] .passage-dock[data-playing] {
   z-index: 5;
@@ -475,7 +469,7 @@ html:has(.site) {
 }
 .passage[data-reading]
   .passage-dock[data-playing]
-  :is(.passage-scroll, .passage-transport > span, .passage-transport input) {
+  :is(.passage-scroll, .passage-transport > span, .passage-transport input, .jj-nudge) {
   display: none;
 }
 .passage[data-reading] .passage-dock[data-playing] .passage-transport button {
@@ -822,16 +816,20 @@ html:has(.site) {
   }
 }
 @media (max-width: 960px) {
+  html:has(.site) {
+    --site-header-height: 66px;
+  }
   .site .topbar {
     grid-template-columns: 1fr auto auto;
-    min-height: 66px;
     gap: 12px;
   }
   .brand {
     font-size: 1.85rem;
   }
-  .site .language-toggle {
+  .site .header-tools {
     grid-column: 2;
+  }
+  .site .language-toggle {
     font-size: 0.76rem;
   }
   .site .home-menu {
@@ -862,6 +860,10 @@ html:has(.site) {
   .site .nav a {
     min-height: 52px;
     font-size: 1.04rem;
+  }
+  .site .nav a::after {
+    inset: auto auto 5px 0;
+    width: 28px;
   }
 }
 @media (max-width: 720px) {
@@ -1016,11 +1018,11 @@ html:has(.site) {
   }
 }
 @media (orientation: landscape) and (max-height: 640px) {
+  html:has(.site) {
+    --site-header-height: 58px;
+  }
   .passage {
     --screen: max(300px, 100svh);
-  }
-  .site .topbar {
-    min-height: 58px;
   }
   .site .home-hero h1,
   .site:lang(en) .home-hero h1 {

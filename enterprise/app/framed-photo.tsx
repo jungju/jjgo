@@ -2,10 +2,12 @@ export function FramedPhoto({
   src,
   alt,
   article = false,
+  eager = false,
 }: {
   src: string;
   alt: string;
   article?: boolean;
+  eager?: boolean;
 }) {
   return (
     <div
@@ -20,7 +22,8 @@ export function FramedPhoto({
           alt={alt}
           width={619}
           height={409}
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : undefined}
           decoding="async"
         />
       </div>

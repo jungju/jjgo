@@ -3,12 +3,12 @@ import { isProduct, type ArticleSection } from "./products";
 import { ContactLink } from "./contact-link";
 import { AccentText } from "./accent-text";
 import { FramedPhoto } from "./framed-photo";
+import { DetailWord } from "./detail-word";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { type Section, type SiteLocale, labels, pathFor } from "./site-spec";
 import { copy } from "./copy";
 import { SiteLayout } from "./site-layout";
 import { Wordmark } from "./wordmark";
-import { modelWords, letteringUrl } from "./deliverables";
 import { acceptance } from "./acceptance";
 import { Experience } from "./experience";
 
@@ -81,7 +81,8 @@ function Article({
     ? "#inquiry"
     : pathFor(locale, "contact") +
       "?topic=" +
-      (section === "method" ? "advisory" : section);
+      (section === "method" ? "advisory" : section) +
+      "#inquiry";
   return (
     <article
       className="detail-story"
@@ -99,23 +100,7 @@ function Article({
             fetchPriority="high"
           />
         )}
-        <picture className="detail-word">
-          <source
-            media="(max-aspect-ratio: 11/10)"
-            srcSet={letteringUrl(
-              "/lettering/" + section + "-small.webp",
-              section,
-            )}
-          />
-          <img
-            aria-hidden="true"
-            alt={modelWords[section]}
-            src={letteringUrl("/lettering/" + section + ".webp", section)}
-            width="1850"
-            height="1087"
-            fetchPriority="high"
-          />
-        </picture>
+        <DetailWord section={section} />
         <div className="detail-copy">
           <nav
             className="home-kicker breadcrumb"
@@ -163,7 +148,12 @@ function Article({
       {section === "about" && <Experience locale={locale} />}
       <div id="approach">
         {emphasis ? (
-          <FramedPhoto src={"/examples/" + section + ".webp"} alt="" article />
+          <FramedPhoto
+            src={"/examples/" + section + ".webp"}
+            alt=""
+            article
+            eager={contact}
+          />
         ) : (
           <img
             className="article-photo"

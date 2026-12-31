@@ -496,7 +496,7 @@ test("the home guide links to complete services without intermediate decisions",
           )?.[0] ?? "";
         assert.equal(scope.match(/<h3>/g)?.length, 3);
         assert.equal(
-          html.split('href="' + base + "contact/?topic=" + key + '"').length -
+          html.split('href="' + base + "contact/?topic=" + key + '#inquiry"').length -
             1,
           2,
         );

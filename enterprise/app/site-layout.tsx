@@ -85,12 +85,22 @@ export function SiteLayout({
             </a>
           ))}
         </nav>
-        <LanguageToggle locale={locale} path={pathFor("ko", page)} />
+        <div className="header-tools">
+          {page !== "home" && page !== "contact" && (
+            <div className="detail-letter-slot">
+              <VisitLetter locale={locale} page={page} />
+            </div>
+          )}
+          <LanguageToggle
+            locale={locale}
+            koPath={pathFor("ko", page)}
+            enPath={pathFor("en", page)}
+          />
+        </div>
       </header>
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>
-      {page !== "contact" && <VisitLetter locale={locale} page={page} />}
     </div>
   );
 }

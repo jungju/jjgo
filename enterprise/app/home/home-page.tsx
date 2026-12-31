@@ -29,7 +29,7 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
             <div className="home-hero-actions">
               <ContactLink
                 label={text.contactAction}
-                href={pathFor(locale, "contact")}
+                href={pathFor(locale, "contact") + "#inquiry"}
               />
             </div>
           </header>
@@ -79,7 +79,7 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                     <>
                       <ContactLink
                         label={ko ? "문의 작성" : "Start an inquiry"}
-                        href={pathFor(locale, key)}
+                        href={pathFor(locale, key) + "#inquiry"}
                       />
                       <footer>
                         <a href="#main-content">

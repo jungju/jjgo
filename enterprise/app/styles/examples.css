@@ -1,11 +1,28 @@
-/* The detail routes use normal document flow. The home tour has its own controls. */
+/* Detail navigation stays available while visitors read a service or inquiry. */
 html:has(.detail) {
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--site-header-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.detail) {
+    scroll-behavior: auto;
+  }
 }
 .detail .topbar {
-  position: relative;
-  inset: auto;
+  position: sticky;
+  inset: 0 auto auto;
   margin-inline: var(--gutter);
+  isolation: isolate;
+}
+.detail .topbar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 calc(-1 * var(--gutter));
+  background: #101617f2;
+  backdrop-filter: blur(14px);
 }
 .detail *,
 .detail *::before,
@@ -13,7 +30,6 @@ html:has(.detail) {
   transition: none;
   animation: none;
 }
-.detail .nav a::after,
 .detail .contact-arrow svg + svg {
   display: none;
 }
@@ -30,10 +46,6 @@ html:has(.detail) {
 }
 .detail :is(a, button):hover {
   color: var(--teal-text);
-}
-.detail .nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
 }
 .detail {
   --measure: 46rem;
@@ -120,7 +132,7 @@ html:has(.detail) {
   color: var(--teal-text);
 }
 .detail :is(#approach, #inquiry, #signoff) {
-  scroll-margin-top: 32px;
+  scroll-margin-top: 0;
 }
 .article-photo {
   display: block;

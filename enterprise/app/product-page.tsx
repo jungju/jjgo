@@ -1,4 +1,3 @@
-import { letteringUrl } from "./deliverables";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -22,6 +21,7 @@ import {
 import { ContactLink } from "./contact-link";
 import { AccentText } from "./accent-text";
 import { FramedPhoto } from "./framed-photo";
+import { DetailWord } from "./detail-word";
 import { products, type Product } from "./products";
 import { labels, pathFor, type SiteLocale } from "./site-spec";
 
@@ -75,7 +75,7 @@ export function ProductPage({
   const { emphasis } = product;
   const productName = labels[locale][section];
   const { icons, alt } = visuals[section];
-  const action = pathFor(locale, "contact") + "?topic=" + section;
+  const action = pathFor(locale, "contact") + "?topic=" + section + "#inquiry";
   return (
     <article
       className="product-page"
@@ -91,22 +91,7 @@ export function ProductPage({
           height="760"
           fetchPriority="high"
         />
-        <picture className="detail-word">
-          <source
-            media="(max-aspect-ratio:11/10)"
-            srcSet={letteringUrl(
-              "/product-type/" + section + "-small.webp",
-              section,
-            )}
-          />
-          <img
-            aria-hidden="true"
-            alt={productName}
-            src={letteringUrl("/product-type/" + section + ".webp", section)}
-            width="1850"
-            height="1087"
-          />
-        </picture>
+        <DetailWord section={section} product />
         <div className="product-inner">
           <div className="detail-copy">
             <nav

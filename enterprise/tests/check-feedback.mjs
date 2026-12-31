@@ -677,21 +677,34 @@ const check = async (lang, width, height) => {
     await capture(slug + "-work-photo");
 
     await product.locator(".scope-link").click();
-    assert.ok(
-      await product
-        .locator(".product-scope")
-        .evaluate((e) => e.getBoundingClientRect().top < innerHeight),
-    );
+    await page.waitForFunction(() => {
+      const scope = document.querySelector(".product-scope").getBoundingClientRect();
+      const header = document.querySelector(".topbar").getBoundingClientRect();
+      return location.hash === "#inquiry" && scope.top >= header.bottom - 1 && scope.top < innerHeight;
+    });
     await product.locator(".product-cta a").click();
     await page.waitForURL(
       (u) =>
         u.pathname === prefix + "contact/" &&
-        u.searchParams.get("topic") === slug,
+        u.searchParams.get("topic") === slug &&
+        u.hash === "#inquiry",
     );
     await page.waitForFunction(
       (topic) => document.querySelector('form.inquiry select[name="topic"]')?.value === topic,
       slug,
     );
+    if (slug === "ax") {
+      await page.locator('form.inquiry select[name="topic"]').selectOption("infra");
+      await page.waitForFunction(() => new URLSearchParams(location.search).get("topic") === "infra");
+      const nextLocale = lang === "ko" ? "en" : "ko";
+      const nextPrefix = lang === "ko" ? "/en/" : "/";
+      await page.locator(`.language-toggle a[lang="${nextLocale}"]`).click();
+      await page.waitForURL((u) =>
+        u.pathname === nextPrefix + "contact/" &&
+        u.searchParams.get("topic") === "infra" &&
+        u.hash === "#inquiry");
+      await page.waitForFunction(() => document.querySelector('form.inquiry select[name="topic"]')?.value === "infra");
+    }
   }
   // About and contact keep their reading column and share the service motion.
   for (const slug of ["about", "contact"]) {
@@ -881,6 +894,60 @@ async function checkPhone(lang) {
     await page.close();
   }
 }
+async function checkLetterDock(width, height) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  try {
+    // Reuse the quiet, ready state without contacting the letter service.
+    await page.addInitScript(() => {
+      sessionStorage.setItem("jjgo.visit.arrived", "1");
+      sessionStorage.setItem("jjgo.visit.ready", "1");
+    });
+    await page.goto(url + "/");
+    await page.locator(".passage-foot .jj-nudge").waitFor();
+    await page.locator(".home-outcomes-link").click();
+    await page.waitForFunction(
+      () => Math.abs(document.querySelector("#outcomes").getBoundingClientRect().top) < 2,
+    );
+    assert.ok(await page.locator(".passage-scroll").isVisible());
+    assert.ok(
+      await page.locator(".passage-foot .jj-nudge").evaluate((el) => {
+        const item = el.getBoundingClientRect();
+        const foot = el.closest(".passage-foot").getBoundingClientRect();
+        return item.left >= foot.left - 1 && item.right <= foot.right + 1 &&
+          item.top >= foot.top - 1 && item.bottom <= foot.bottom + 1;
+      }),
+      "the letter stays inside the home controls",
+    );
+    await page.locator('.guide-links a[href="/ax/"]').click();
+    await page.locator(".detail-letter-slot .jj-nudge").waitFor();
+    await page.locator(".product-cta").evaluate((el) =>
+      el.scrollIntoView({ behavior: "instant", block: "center" }),
+    );
+    assert.ok(
+      await page.locator(".detail-letter-slot .jj-nudge").evaluate((el) => {
+        const header = el.closest(".topbar").getBoundingClientRect();
+        const letter = el.getBoundingClientRect();
+        return Math.abs(header.top) < 2 && letter.top >= header.top &&
+          letter.bottom <= header.bottom && document.documentElement.scrollWidth <= innerWidth;
+      }),
+      "the letter remains in the sticky header, clear of the inquiry CTA",
+    );
+    await page.locator(".detail-letter-slot .jj-info").click();
+    await page.locator("#jj-privacy:popover-open").waitFor();
+    assert.ok(
+      await page.locator("#jj-privacy").evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const header = document.querySelector(".topbar").getBoundingClientRect();
+        return box.top >= header.bottom && box.right <= innerWidth && box.bottom <= innerHeight;
+      }),
+      "the disclosure opens below the fixed navigation",
+    );
+    await page.keyboard.press("Escape");
+  } finally {
+    await page.close();
+  }
+}
+
 try {
   const config = process.env.JJGO_CHROME
     ? { executablePath: process.env.JJGO_CHROME }
@@ -894,6 +961,8 @@ try {
       await check(lang, width, height);
     await checkPhone(lang);
   }
+  await checkLetterDock(1000, 800);
+  await checkLetterDock(320, 568);
   assert.deepEqual(errors, []);
   console.log("All owner feedback checks passed.");
 } finally {

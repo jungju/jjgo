@@ -1,15 +1,22 @@
-/* The unread letter takes only its own corner. No backdrop or scroll lock. */
+/* Dock the letter alongside navigation and playback controls, outside reading content. */
 .jj-nudge {
   --edge:clamp(20px, 2.6vw, 42px);
   --right:max(var(--edge), env(safe-area-inset-right));
   --bottom:calc(var(--edge) + env(safe-area-inset-bottom));
-  position:fixed; right:var(--right); bottom:var(--bottom);
-  z-index:8; width:62px; height:48px; line-height:1;
+  position:relative; flex:none;
+  z-index:1; width:44px; height:44px; line-height:1;
   --serif:"NanumMyeongjo","Nanum Myeongjo","나눔명조","Noto Serif KR",Batang,serif;
 }
-/* Keep the bottom row of tour controls and footer links tappable. */
-.landing .jj-nudge {--bottom:calc(clamp(28px,5svh,80px) + 63px + env(safe-area-inset-bottom));}
-.detail .jj-nudge {--bottom:calc(98px + env(safe-area-inset-bottom));}
+.landing .passage-foot .jj-nudge {
+  --right:max(var(--edge), calc(50vw - 187px));
+  --bottom:calc(clamp(28px,5svh,80px) + env(safe-area-inset-bottom));
+}
+.landing .passage[data-reading] .passage-foot .jj-nudge {
+  --right:max(var(--edge), var(--gutter));
+}
+.detail .jj-nudge {
+  --read-top:calc(var(--site-header-height) + 12px + env(safe-area-inset-top));
+}
 .jj-envelope {display:grid;place-items:center;width:100%;height:100%;border-radius:4px;}
 .jj-fold {
   display:block;position:relative;width:100%;aspect-ratio:1.55;
@@ -56,7 +63,7 @@
 .jj-seal {position:absolute;top:54%;left:50%;width:29%;transform:translate(-50%,-50%) rotate(7deg);
   filter:drop-shadow(1px 2px 1px #0d2624b3) drop-shadow(0 1px 1px #04171577);z-index:2;}
 .jj-dismiss {
-  position:absolute;right:-15px;top:-15px;width:30px;height:30px;
+  position:absolute;right:-10px;top:-6px;width:26px;height:26px;
   display:grid;place-items:center;color:#f8f3e8;
 }
 .jj-dismiss svg {background:#152623eb;box-shadow:0 0 0 1px #ffffff45;border-radius:50%;padding:3px;width:19px;height:19px;}
@@ -71,7 +78,13 @@
   background:#f8f4e7;box-shadow:0 8px 35px #00171365,0 2px 5px #00171355;
   overflow:auto;color-scheme:light;scrollbar-width:thin;
 }
+.detail .jj-read {
+  inset:var(--read-top) var(--right) auto auto;
+  max-height:calc(100dvh - var(--read-top) - var(--edge) - env(safe-area-inset-bottom));
+  transform-origin:right top;
+}
 .jj-read:popover-open {animation:jj-unfold .23s ease-out both;transform-origin:right bottom;}
+.detail .jj-read:popover-open {transform-origin:right top;}
 @keyframes jj-unfold {from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
 .jj-paper {
   position:relative;isolation:isolate;overflow:hidden;
@@ -111,9 +124,14 @@
 }
 .jj-letter-note svg {flex:none;margin-top:2px;}
 @media (max-width:600px) {
-  .site .jj-nudge {--edge:18px;width:50px;height:44px;}
-  .landing .jj-nudge {--bottom:calc(78px + env(safe-area-inset-bottom));}
+  .site .jj-nudge {--edge:18px;}
   .jj-paper {font-size:15px;}
+}
+@media (max-width:720px) {
+  .landing .passage-foot .jj-nudge {--bottom:calc(19px + env(safe-area-inset-bottom));}
+}
+@media (orientation:landscape) and (max-height:640px) {
+  .landing .passage-foot .jj-nudge {--bottom:calc(8px + env(safe-area-inset-bottom));}
 }
 @media (prefers-reduced-motion:reduce) {
   .jj-nudge *, .jj-nudge {animation:none!important;transition:none!important;}
@@ -121,7 +139,7 @@
 
 
 .jj-info {
-  position:absolute;z-index:1;left:-16px;top:-15px;width:30px;height:30px;
+  position:absolute;z-index:1;left:-12px;top:0;width:26px;height:26px;
   display:grid;place-items:center;color:#f8f3e8;
 }
 .jj-info svg {background:#152623;border-radius:50%;padding:2px;width:20px;height:20px;}
@@ -131,7 +149,12 @@
   max-height:calc(100dvh - var(--bottom) - 86px - env(safe-area-inset-top));
   margin:0;border:1px solid #728e88;border-radius:6px;padding:14px 16px;
   background:#152623;color:#f8f3e8;box-shadow:0 5px 25px #00171355;
+  overflow:auto;
   font:400 14px/1.6 var(--font-body,system-ui,sans-serif);word-break:keep-all;overflow-wrap:anywhere;
+}
+.detail .jj-privacy {
+  inset:var(--read-top) var(--right) auto auto;
+  max-height:calc(100dvh - var(--read-top) - var(--edge) - env(safe-area-inset-bottom));
 }
 .jj-forecast-credit {display:block;margin-top:10px;font-size:13px;color:#c7dfd7;}
 .jj-forecast-credit a {text-decoration:underline;text-underline-offset:.18em;white-space:nowrap;}

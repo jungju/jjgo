@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { ArrowDown, Pause, Play, RotateCcw } from "lucide-react";
 import { sections, type SiteLocale } from "../site-spec";
 import { modelWords } from "../deliverables";
@@ -9,6 +10,7 @@ import type { AssemblyView } from "../assembly";
 import type { SectionView } from "./section-view";
 import { homeCopy } from "./home-data";
 import { AccentText } from "../accent-text";
+import { VisitLetter } from "../visit-letter";
 
 const labels = {
   ko: {
@@ -78,6 +80,16 @@ export function Passage({
   children: ReactNode;
   intro: ReactNode;
 }) {
+  preload("/atrium/courtyard-small.webp", {
+    as: "image",
+    fetchPriority: "high",
+    media: small,
+  });
+  preload("/atrium/courtyard.webp", {
+    as: "image",
+    fetchPriority: "high",
+    media: "not all and (max-width: 720px) and (orientation: portrait)",
+  });
   const text = labels[locale];
   const container = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -669,6 +681,7 @@ export function Passage({
               defaultValue="0"
             />
           </div>
+          <VisitLetter locale={locale} page="home" />
           <a className="passage-scroll" href="#main-content">
             {text.top}{" "}
             <ArrowDown

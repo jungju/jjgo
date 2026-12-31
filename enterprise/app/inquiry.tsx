@@ -45,6 +45,14 @@ export function Inquiry({ locale, recipient, children }: {
   ].filter(Boolean).join("\n") + "\n\n" + message;
   const uri = "mailto:" + recipient + "?" +
     new URLSearchParams({subject, body: draft}).toString().replaceAll("+", "%20");
+  function changeTopic(value: string) {
+    setTopic(value);
+    const url = new URL(location.href);
+    if (productIds.some(id => id === value)) url.searchParams.set("topic", value);
+    else url.searchParams.delete("topic");
+    history.replaceState(history.state, "", url);
+    window.dispatchEvent(new Event("jjgo:topicchange"));
+  }
   async function copyMessage() {
     try {
       await navigator.clipboard.writeText(draft);
@@ -125,7 +133,7 @@ export function Inquiry({ locale, recipient, children }: {
         <input type="text" name="website" tabIndex={-1} autoComplete="off" hidden />
         <div className="inquiry-row">
           <label>{ko ? "분야" : "Area"}
-            <select name="topic" required value={topic} onChange={e => setTopic(e.target.value)}>
+            <select name="topic" required value={topic} onChange={e => changeTopic(e.target.value)}>
               {topics.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
             </select>
           </label>

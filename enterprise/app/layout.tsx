@@ -9,6 +9,7 @@ import "./styles/examples.css";
 import "./styles/products.css";
 import "./styles/mobile.css";
 import "./styles/visit-letter.css";
+import "./styles/arrival-preview.css";
 export const metadata = {
   applicationName: "JJGO",
   robots:
