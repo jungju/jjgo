@@ -97,7 +97,7 @@ html:has(.site) {
 }
 
 .detail-letter-slot {
-  flex: 0 0 44px;
+  flex: 0 0 70px;
   height: 44px;
   display: grid;
   place-items: center;
@@ -813,6 +813,18 @@ html:has(.site) {
   .site {
     --gutter: clamp(19px, 5.85vw, 40px);
     --small: 0.875rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .detail .topbar:has(.detail-letter-slot) {
+    gap: 4px;
+  }
+  .detail .topbar:has(.detail-letter-slot) .header-tools {
+    gap: 4px;
+  }
+  .detail .topbar:has(.detail-letter-slot) .brand .wordmark {
+    width: 80px;
   }
 }
 @media (max-width: 960px) {

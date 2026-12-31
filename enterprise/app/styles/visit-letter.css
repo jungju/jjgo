@@ -4,7 +4,8 @@
   --right:max(var(--edge), env(safe-area-inset-right));
   --bottom:calc(var(--edge) + env(safe-area-inset-bottom));
   position:relative; flex:none;
-  z-index:1; width:44px; height:44px; line-height:1;
+  z-index:1; width:70px; height:44px; line-height:1;
+  display:grid;grid-template-columns:44px 24px;gap:2px;align-items:center;
   --serif:"NanumMyeongjo","Nanum Myeongjo","나눔명조","Noto Serif KR",Batang,serif;
 }
 .landing .passage-foot .jj-nudge {
@@ -17,7 +18,10 @@
 .detail .jj-nudge {
   --read-top:calc(var(--site-header-height) + 12px + env(safe-area-inset-top));
 }
-.jj-envelope {display:grid;place-items:center;width:100%;height:100%;border-radius:4px;}
+.jj-nudge .jj-envelope {
+  display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center;
+  width:44px;height:44px;min-width:44px;min-height:44px;border-radius:4px;
+}
 .jj-fold {
   display:block;position:relative;width:100%;aspect-ratio:1.55;
   background:#144f46;border-radius:3px;
@@ -62,11 +66,11 @@
 .jj-fold:after {background:url(/paper-grain.svg);opacity:.45;mix-blend-mode:overlay;pointer-events:none;}
 .jj-seal {position:absolute;top:54%;left:50%;width:29%;transform:translate(-50%,-50%) rotate(7deg);
   filter:drop-shadow(1px 2px 1px #0d2624b3) drop-shadow(0 1px 1px #04171577);z-index:2;}
-.jj-dismiss {
-  position:absolute;right:-10px;top:-6px;width:26px;height:26px;
+.jj-nudge .jj-dismiss {
+  position:relative;width:24px;height:44px;min-width:24px;min-height:44px;
   display:grid;place-items:center;color:#f8f3e8;
 }
-.jj-dismiss svg {background:#152623eb;box-shadow:0 0 0 1px #ffffff45;border-radius:50%;padding:3px;width:19px;height:19px;}
+.jj-dismiss svg {background:#152623eb;box-shadow:0 0 0 1px #ffffff45;border-radius:50%;padding:2px;width:17px;height:17px;}
 @media (hover:hover) and (pointer:fine) {
   .jj-nudge:not(:hover):not(:focus-within) .jj-dismiss {opacity:0;pointer-events:none;}
 }
@@ -123,6 +127,13 @@
   word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em;text-wrap:pretty;
 }
 .jj-letter-note svg {flex:none;margin-top:2px;}
+.jj-letter-disclosure {
+  padding:9px clamp(9px, 12vw - 29px, 18px);
+  border-top:1px solid #3c585122;
+  background:#eef1e9;color:#3c5851;
+  font:400 12px/1.55 var(--font-body,system-ui,sans-serif);
+  word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;
+}
 @media (max-width:600px) {
   .site .jj-nudge {--edge:18px;}
   .jj-paper {font-size:15px;}
@@ -137,24 +148,5 @@
   .jj-nudge *, .jj-nudge {animation:none!important;transition:none!important;}
 }
 
-
-.jj-info {
-  position:absolute;z-index:1;left:-12px;top:0;width:26px;height:26px;
-  display:grid;place-items:center;color:#f8f3e8;
-}
-.jj-info svg {background:#152623;border-radius:50%;padding:2px;width:20px;height:20px;}
-.jj-privacy {
-  position:fixed;inset:auto var(--right) calc(var(--bottom) + 68px) auto;
-  width:min(310px,100vw - 2 * var(--edge));
-  max-height:calc(100dvh - var(--bottom) - 86px - env(safe-area-inset-top));
-  margin:0;border:1px solid #728e88;border-radius:6px;padding:14px 16px;
-  background:#152623;color:#f8f3e8;box-shadow:0 5px 25px #00171355;
-  overflow:auto;
-  font:400 14px/1.6 var(--font-body,system-ui,sans-serif);word-break:keep-all;overflow-wrap:anywhere;
-}
-.detail .jj-privacy {
-  inset:var(--read-top) var(--right) auto auto;
-  max-height:calc(100dvh - var(--read-top) - var(--edge) - env(safe-area-inset-bottom));
-}
-.jj-forecast-credit {display:block;margin-top:10px;font-size:13px;color:#c7dfd7;}
+.jj-forecast-credit {display:block;margin-top:6px;font-size:12px;color:#3c5851;}
 .jj-forecast-credit a {text-decoration:underline;text-underline-offset:.18em;white-space:nowrap;}

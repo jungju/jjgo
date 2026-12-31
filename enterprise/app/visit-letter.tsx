@@ -59,21 +59,10 @@ export function VisitLetter({locale, page}: {locale:SiteLocale; page:PageName}) 
     ? "편지를 열면 IP 주소로 공개 등록 정보를 조회해 관련 기관을 추정합니다. 소속을 확정할 수는 없습니다. 편지가 처음 화면에 표시되면 방문 요약과 편지 전문을 사이트 운영자에게 이메일로 보냅니다."
     : "Opening the letter looks up public IP records to suggest a possible organization. This cannot confirm your affiliation. When the letter first appears, the site operator receives your visit summary and the full letter by email.";
   return <aside className="jj-nudge ph-no-capture" data-quiet={arrival === "quiet"} aria-label={label}>
-    <button type="button" className="jj-info" popoverTarget="jj-privacy"
-      aria-label={ko ? "편지를 열기 전 정보 이용 안내" : "How your information is used when you open the letter"}>
-      <Info size={16} aria-hidden="true"/>
-    </button>
-    <div id="jj-privacy" className="jj-privacy" popover="auto" role="note">
-      {disclosure}
-      <span className="jj-forecast-credit">
-        {ko ? "날씨는 발신지의 시간별 예보를 요약해 참고합니다." : "We use a summary of the hourly forecast at the sender’s location."}
-        {" "}<a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a>
-        {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-      </span>
-    </div>
+    <span id="jj-letter-description" className="sr-only">{disclosure}</span>
     <button type="button" className="jj-envelope" popoverTarget="jj-letter"
       aria-label={ko ? "편지 열기" : "Open letter"} title={label}
-      aria-describedby="jj-privacy" onClick={() => void open()}>
+      aria-describedby="jj-letter-description" onClick={() => void open()}>
       <span className="jj-fold" aria-hidden="true">
         <span className="jj-pocket" /><span className="jj-lid"/><Seal/>
       </span>
@@ -92,6 +81,14 @@ export function VisitLetter({locale, page}: {locale:SiteLocale; page:PageName}) 
       </> : <div className="jj-writing" role="status">
         <MailOpen size={20} aria-hidden/>{ko ? "편지를 여는 중이에요…" : "Opening your letter…"}
       </div>}
+      <div className="jj-letter-disclosure" lang={locale}>
+        {disclosure}
+        <span className="jj-forecast-credit">
+          {ko ? "날씨는 발신지의 시간별 예보를 요약해 참고합니다." : "We use a summary of the hourly forecast at the sender’s location."}
+          {" "}<a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a>
+          {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+        </span>
+      </div>
       <div className="jj-actions">
         <button type="button" className="jj-close" popoverTarget="jj-letter" popoverTargetAction="hide">
           <X size={16}/>{ko ? "닫기" : "Close"}
