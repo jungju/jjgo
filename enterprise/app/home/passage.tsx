@@ -30,9 +30,9 @@ const labels = {
         "업무 효율",
       ],
       [
-        "쉬지 않는 철통 보안",
+        "비즈니스의 골든타임,\n완벽한 자산 보호",
         "인터넷과 분리된 사내망에 AI를 구축하고, 정보 접근과 보안 상태를 지속적으로 모니터링합니다.",
-        "철통 보안",
+        "완벽한 자산 보호",
         "사내망",
       ],
     ],
@@ -54,9 +54,9 @@ const labels = {
         "the systems you already use",
       ],
       [
-        "Security around the clock",
+        "Business-critical moments,\ncomplete asset protection",
         "We deploy AI on your internal network, isolated from the internet, and continuously monitor information access and security.",
-        "Security",
+        "complete asset protection",
         "internal network",
       ],
     ],

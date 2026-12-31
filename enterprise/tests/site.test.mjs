@@ -384,8 +384,8 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         start,
         lang === "ko"
-          ? /쉬지 않는 철통 보안/
-          : /Security around the clock/,
+          ? /비즈니스의 골든타임,\s+완벽한 자산 보호/
+          : /Business-critical moments,\s+complete asset protection/,
       );
       assert.match(
         start,

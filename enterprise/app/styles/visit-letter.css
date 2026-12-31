@@ -127,13 +127,7 @@
   word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em;text-wrap:pretty;
 }
 .jj-letter-note svg {flex:none;margin-top:2px;}
-.jj-letter-disclosure {
-  padding:9px clamp(9px, 12vw - 29px, 18px);
-  border-top:1px solid #3c585122;
-  background:#eef1e9;color:#3c5851;
-  font:400 12px/1.55 var(--font-body,system-ui,sans-serif);
-  word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;
-}
+.jj-letter-note a {text-decoration:underline;text-underline-offset:.18em;}
 @media (max-width:600px) {
   .site .jj-nudge {--edge:18px;}
   .jj-paper {font-size:15px;}
@@ -147,6 +141,3 @@
 @media (prefers-reduced-motion:reduce) {
   .jj-nudge *, .jj-nudge {animation:none!important;transition:none!important;}
 }
-
-.jj-forecast-credit {display:block;margin-top:6px;font-size:12px;color:#3c5851;}
-.jj-forecast-credit a {text-decoration:underline;text-underline-offset:.18em;white-space:nowrap;}

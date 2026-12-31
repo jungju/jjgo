@@ -954,7 +954,8 @@ async function checkLetterDock(width, height) {
       if (touch) await page.touchscreen.tap(result.right, result.centerY);
       else await page.mouse.click(result.right, result.centerY);
       await page.locator("#jj-letter:popover-open").waitFor();
-      assert.ok(await page.locator(".jj-letter-disclosure").isVisible());
+      assert.equal(await page.locator(".jj-letter-disclosure, .jj-forecast-credit").count(), 0);
+      assert.match(await page.locator(".jj-letter-note a").getAttribute("href"), /^\/letter-info\.html#/);
       await page.locator(".jj-close").click();
       await page.locator("#jj-letter:popover-open").waitFor({ state: "hidden" });
     }
