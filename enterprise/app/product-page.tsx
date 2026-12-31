@@ -72,7 +72,6 @@ export function ProductPage({
 }) {
   const ko = locale === "ko";
   const product = products[locale][section];
-  const { emphasis } = product;
   const productName = labels[locale][section];
   const { icons, alt } = visuals[section];
   const action = pathFor(locale, "contact") + "?topic=" + section + "#inquiry";
@@ -104,15 +103,15 @@ export function ProductPage({
             </nav>
             <p className="product-kind">{product.title}</p>
             <h1 id="product-title">
-              <AccentText text={product.headline} accent={emphasis.headline} />
+              <AccentText text={product.headline} accent={product.headline.split("\n").at(-1) || product.headline} />
             </h1>
             <p className="product-intro">
-              <AccentText text={product.intro} accent={emphasis.intro} body />
+              <AccentText text={product.intro} accent={product.introAccent} body />
             </p>
             <div className="detail-actions">
-              <ContactLink href={action} label={product.action} />
+              <ContactLink href={action} label={product.heroAction || product.action} />
               <a className="scope-link" href="#inquiry">
-                {ko ? "제공 범위" : "What’s included"}{" "}
+                {product.scopeAction}{" "}
                 <ArrowDown size={17} aria-hidden />
               </a>
             </div>
@@ -136,60 +135,85 @@ export function ProductPage({
           );
         })}
       </section>
-      <section className="product-use" id="approach">
+      <section className="product-use" id="approach" aria-labelledby="examples-title">
         <div className="product-inner use-grid">
           <div className="use-copy">
-            <p className="home-kicker">{product.work.label}</p>
-            <h2>
-              <AccentText text={product.work.title} accent={emphasis.work} />
+            {product.examples.title && <p className="home-kicker">{product.examples.label}</p>}
+            <h2 id="examples-title">
+              <span className="title-accent">{product.examples.title || product.examples.label}</span>
             </h2>
             <FramedPhoto src={"/examples/" + section + ".webp"} alt={alt[locale]} />
           </div>
           <div className="work-areas">
-            {product.work.areas.map(([heading, description]) => (
-              <section key={heading}>
+            {product.examples.items.map((item) => (
+              <section key={item.title}>
+                {item.label && <p className="product-sub-label">{item.label}</p>}
                 <h3>
-                  <span className="title-accent">{heading}</span>
+                  <span className="title-accent">{item.title}</span>
                 </h3>
-                <p>{description}</p>
+                {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </section>
             ))}
           </div>
         </div>
+        {product.examples.closing && (
+          <div className="product-inner product-example-note">
+            <p className="title-accent">{product.examples.closing}</p>
+          </div>
+        )}
       </section>
-      <section id="inquiry" className="product-scope product-inner">
+      <section id="inquiry" className="product-technical product-inner" aria-labelledby="technical-title">
         <div>
-          <p className="home-kicker">{ko ? "제공 범위" : "What’s included"}</p>
-          <h2>
-            <AccentText text={product.scope} accent={emphasis.scope} />
+          <p className="home-kicker">{product.scopeAction}</p>
+          <h2 id="technical-title">
+            <span className="title-accent">{product.technical.title}</span>
           </h2>
-          <p>
-            <AccentText text={product.proof} accent={emphasis.proof} body />
-          </p>
+          {product.technical.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        <ul>
-          {product.deliverables.map(([title, body]) => (
-            <li key={title}>
-              <ClipboardCheck aria-hidden size={23} strokeWidth={1.5} />
-              <div>
-                <h3>
-                  <span className="title-accent">{title}</span>
-                </h3>
-                <p>{body}</p>
-              </div>
-            </li>
+        <div className="work-areas technical-areas">
+          {product.technical.items.map((item) => (
+            <section key={item.label}>
+              <p className="product-sub-label">{item.label}</p>
+              <h3><span className="title-accent">{item.title}</span></h3>
+              {item.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {item.topics && <ul className="technical-topics">{item.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>}
+              {item.tags && <p className="technical-tags">{item.tags}</p>}
+            </section>
           ))}
-        </ul>
+        </div>
+      </section>
+      <section id="verification" className="product-verification">
+        <div className="product-scope product-inner">
+          <div>
+            <p className="home-kicker">{product.verification.label}</p>
+            <h2><span className="title-accent">{product.verification.title}</span></h2>
+            <p>{product.verification.intro}</p>
+          </div>
+          <ul>
+            {product.verification.items.map(([title, body]) => (
+              <li key={title}>
+                <ClipboardCheck aria-hidden size={23} strokeWidth={1.5} />
+                <div>
+                  <h3><span className="title-accent">{title}</span></h3>
+                  <p>{body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {product.verification.closing && (
+            <div className="product-verification-note">
+              {product.verification.closing.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          )}
+        </div>
       </section>
       <section className="product-cta">
         <div className="product-inner">
           <div>
             <h2>
-              <AccentText text={product.closing} accent={emphasis.closing} />
+              <span className="title-accent">{product.closing}</span>
             </h2>
-            <p>
-              <AccentText text={product.prompt} accent={emphasis.prompt} body />
-            </p>
+            {product.prompt.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
           <a href={action}>
             {product.action}

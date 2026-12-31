@@ -22,6 +22,9 @@ html {
   .product-page .breadcrumb {
     margin-bottom: 84px;
   }
+  .product-page:lang(en) .breadcrumb {
+    margin-bottom: 70px;
+  }
 }
 @media (max-width: 960px) and (max-height: 490px) {
   .site .home-menu[aria-expanded="true"] + .nav {
@@ -261,6 +264,7 @@ html {
   .product-page .detail-actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
     gap: 12px;
   }
   .product-page .detail-actions .home-contact-link {
@@ -279,13 +283,16 @@ html {
     white-space: nowrap;
     justify-self: end;
   }
-  .site:lang(en) .passage-caption + .passage-caption .caption-title {
-    font-size: clamp(1.55rem, 7.4vw, 2.75rem);
+  .site:lang(en) .passage-caption .caption-title {
+    font-size: clamp(1.8rem, 9.25vw, 3rem);
   }
   .inquiry .detail-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+  .inquiry :is(input, textarea, select) {
+    scroll-margin-top: 64px;
   }
   .inquiry .detail-actions > button[type="submit"] {
     grid-column: 1 / -1;

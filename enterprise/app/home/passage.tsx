@@ -10,7 +10,6 @@ import type { AssemblyView } from "../assembly";
 import type { SectionView } from "./section-view";
 import { homeCopy } from "./home-data";
 import { AccentText } from "../accent-text";
-import { VisitLetter } from "../visit-letter";
 
 const labels = {
   ko: {
@@ -24,16 +23,16 @@ const labels = {
       "금속 아치의 단면을 지나 로비로 들어가고, 티타늄 조형물의 구조를 따라 이동하는 가상의 3D 공간.",
     steps: [
       [
-        "이질감 없는 혁신",
-        "새로운 도구를 배우거나 업무 방식을 바꿀 필요 없이, 지금 쓰는 시스템에 AI를 더해 업무 효율을 높입니다.",
-        "혁신",
-        "업무 효율",
+        "오랜 시간 쌓아온 것들을\n소중히 여깁니다.",
+        "익숙한 시스템과 검증된 업무 방식 위에 AI의 새로운 역량을 더합니다.",
+        "소중히 여깁니다.",
+        "AI의 새로운 역량",
       ],
       [
-        "비즈니스의 골든타임,\n완벽한 자산 보호",
-        "인터넷과 분리된 사내망에 AI를 구축하고, 정보 접근과 보안 상태를 지속적으로 모니터링합니다.",
-        "완벽한 자산 보호",
-        "사내망",
+        "소중히 지켜온 신뢰가\n앞으로도 이어지도록.",
+        "기업의 기술과 고객의 정보를 보호하는 일. JJGO가 AI를 설계할 때 가장 먼저 고민하는 일입니다.",
+        "앞으로도 이어지도록.",
+        "고객의 정보를 보호하는 일.",
       ],
     ],
   },
@@ -48,16 +47,16 @@ const labels = {
       "A virtual flight through the structure of an archway and the individual blades of a titanium sculpture.",
     steps: [
       [
-        "Seamless innovation",
-        "We bring AI into the systems you already use to improve efficiency, without requiring you to learn new tools or change how you work.",
-        "innovation",
-        "the systems you already use",
+        "We respect what you’ve built\nover time.",
+        "We add new AI capabilities to familiar systems and proven ways of working.",
+        "what you’ve built",
+        "new AI capabilities",
       ],
       [
-        "Business-critical moments,\ncomplete asset protection",
-        "We deploy AI on your internal network, isolated from the internet, and continuously monitor information access and security.",
-        "complete asset protection",
-        "internal network",
+        "So the trust you’ve built\ncan endure.",
+        "Protecting your company’s technology and your customers’ information is the first thing we consider when designing AI at JJGO.",
+        "can endure.",
+        "your customers’ information",
       ],
     ],
   },
@@ -681,7 +680,6 @@ export function Passage({
               defaultValue="0"
             />
           </div>
-          <VisitLetter locale={locale} page="home" />
           <a className="passage-scroll" href="#main-content">
             {text.top}{" "}
             <ArrowDown

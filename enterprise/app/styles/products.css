@@ -133,6 +133,7 @@
   line-height: 1.57;
   font-weight: 450;
   color: #dce7e3;
+  white-space: pre-line;
 }
 
 .product-page
@@ -197,7 +198,7 @@
   text-wrap: pretty;
 }
 .product-page
-  :is(.product-values, .product-use, .product-scope, .product-cta)
+  :is(.product-values, .product-use, .product-technical, .product-scope, .product-cta)
   p:not(.home-kicker) {
   font-size: var(--text);
   font-weight: 430;
@@ -210,13 +211,14 @@
   background: #192121;
 }
 .use-grid,
+.product-technical,
 .product-scope {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(44px, 7vw, 128px);
   align-items: center;
 }
-.product-page :is(.product-use, .product-scope, .product-cta) h2 {
+.product-page :is(.product-use, .product-technical, .product-scope, .product-cta) h2 {
   font-size: var(--title);
   letter-spacing: -0.043em;
   font-weight: 665;
@@ -228,7 +230,7 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .product-page :is(.product-use, .product-scope, .product-cta) h2,
+    .product-page :is(.product-use, .product-technical, .product-scope, .product-cta) h2,
     .detail-story[data-visual]
       :is(.experience h2, .detail-step h2, .signoff h2, .detail-close h2) {
       animation: heading-entrance linear both;
@@ -240,6 +242,54 @@
 
 .product-use .use-grid {
   align-items: start;
+}
+.product-technical {
+  padding-block: var(--spacing);
+  align-items: start;
+}
+.product-verification {
+  background: #192121;
+}
+.product-page :is(.work-areas, .product-technical, .product-cta, .product-verification-note) p + p {
+  margin-top: 0.85em;
+}
+.product-page .work-areas p.product-sub-label,
+.product-page .work-areas p.technical-tags {
+  color: var(--teal-text);
+  font-size: clamp(0.88rem, 1.1vw, 1.1rem);
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.product-page .work-areas .product-sub-label {
+  margin-bottom: 0.6em;
+}
+.technical-topics {
+  padding-left: 1.3em;
+  font-size: var(--text);
+  color: var(--body-text);
+  line-height: 1.6;
+}
+.technical-topics li + li {
+  margin-top: 0.45em;
+}
+.product-example-note,
+.product-verification-note {
+  border-top: var(--product-line);
+  padding-top: clamp(28px, 3vw, 48px);
+}
+.product-example-note {
+  margin-top: clamp(42px, 5vw, 76px);
+}
+.product-page .product-example-note p.title-accent {
+  font-size: clamp(1.26rem, 2.3vw, 2.4rem);
+  font-weight: 650;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+.product-verification-note {
+  grid-column: 1 / -1;
+  max-width: 46em;
 }
 .work-photo-frame {
   --frame-yaw: -7deg;
@@ -426,6 +476,7 @@
     --text: 1.085rem;
   }
   .use-grid,
+  .product-technical,
   .product-scope {
     gap: 32px;
   }
@@ -439,6 +490,7 @@
     font-size: 5.55vw;
   }
   .use-grid,
+  .product-technical,
   .product-scope {
     grid-template-columns: 1fr;
     gap: 36px;

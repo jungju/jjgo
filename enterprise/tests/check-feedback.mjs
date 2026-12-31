@@ -400,12 +400,12 @@ const check = async (lang, width, height) => {
   assert.match(
     await page.locator("h1").innerText(),
     lang === "ko"
-      ? /비용과 성능의\s+최적점을 찾습니다/
-      : /The right balance of\s+cost and performance/,
+      ? /중요한 결정을 앞두고\s+누구와 상의하시나요/
+      : /Who do you turn to\s+when the decision is yours to make/,
   );
   assert.match(
-    await page.locator(".work-areas").innerText(),
-    lang === "ko" ? /제안서와 견적/ : /proposal review/i,
+    await page.locator("#approach .work-areas").innerText(),
+    lang === "ko" ? /제안서 및 견적 검토/ : /proposal and quotation review/i,
   );
   assert.equal(await page.locator("details,summary,[role=tab]").count(), 0);
   await capture("advisory-detail");
@@ -650,6 +650,8 @@ const check = async (lang, width, height) => {
     assert.equal(await product.getAttribute("data-product"), slug);
     assert.equal(await product.locator(".product-values h2").count(), 3);
     assert.equal(await product.locator(".product-scope h3").count(), 3);
+    assert.equal(await product.locator("#approach .work-areas h3").count(), 3);
+    assert.equal(await product.locator("#inquiry .technical-areas h3").count(), 3);
     assert.equal(
       await product.locator("video,canvas,details,button").count(),
       0,
@@ -687,7 +689,7 @@ const check = async (lang, width, height) => {
 
     await product.locator(".scope-link").click();
     await page.waitForFunction(() => {
-      const scope = document.querySelector(".product-scope").getBoundingClientRect();
+      const scope = document.querySelector(".product-technical").getBoundingClientRect();
       const header = document.querySelector(".topbar").getBoundingClientRect();
       return location.hash === "#inquiry" && scope.top >= header.bottom - 1 && scope.top < innerHeight;
     });
@@ -923,7 +925,7 @@ async function checkPhone(lang) {
     await page.close();
   }
 }
-async function checkLetterDock(width, height) {
+async function checkLettersDisabled(width, height) {
   const touch = width <= 720;
   const page = await browser.newPage({
     viewport: { width, height },
@@ -932,7 +934,7 @@ async function checkLetterDock(width, height) {
   });
   const requests = [];
   try {
-    // Reuse a local test letter and never contact the letter service.
+    // A previously cached letter must not reactivate the feature.
     await page.route("https://letter.jjgo.io/api/**", (route) => {
       requests.push(route.request().url());
       return route.abort();
@@ -948,83 +950,24 @@ async function checkLetterDock(width, height) {
       }));
     });
 
-    async function checkEnvelope(nudge) {
-      assert.equal(await nudge.locator(".jj-info").count(), 0);
-      const result = await nudge.evaluate((el) => {
-        const envelope = el.querySelector(".jj-envelope");
-        const dismiss = el.querySelector(".jj-dismiss");
-        const a = envelope.getBoundingClientRect();
-        const b = dismiss.getBoundingClientRect();
-        const artwork = el.querySelector(".jj-fold").getBoundingClientRect();
-        const points = [
-          [a.left + 2, a.top + 2],
-          [a.right - 2, a.top + 2],
-          [a.left + a.width / 2, a.top + a.height / 2],
-          [a.right - 2, a.bottom - 2],
-          [a.left + 2, a.bottom - 2],
-        ];
-        return {
-          width: a.width,
-          height: a.height,
-          artworkWidth: artwork.width,
-          artworkHeight: artwork.height,
-          separate: a.right <= b.left,
-          unobstructed: points.every(([x, y]) => envelope.contains(document.elementFromPoint(x, y))),
-          right: a.right - 3,
-          centerY: a.top + a.height / 2,
-        };
-      });
-      assert.ok(
-        result.width >= 44 && result.height >= 44 &&
-        result.artworkWidth >= 40 && result.artworkHeight >= 24 &&
-        result.separate && result.unobstructed,
-        `${width}x${height}: ${JSON.stringify(result)}`,
-      );
-      if (touch) await page.touchscreen.tap(result.right, result.centerY);
-      else await page.mouse.click(result.right, result.centerY);
-      await page.locator("#jj-letter:popover-open").waitFor();
-      assert.equal(await page.locator(".jj-letter-disclosure, .jj-forecast-credit").count(), 0);
-      assert.match(await page.locator(".jj-letter-note a").getAttribute("href"), /^\/letter-info\.html#/);
-      await page.locator(".jj-close").click();
-      await page.locator("#jj-letter:popover-open").waitFor({ state: "hidden" });
-    }
+    const letterUI = ".jj-nudge, .detail-letter-slot, #jj-letter";
     await page.goto(url + "/");
-    await page.locator(".passage-foot .jj-nudge").waitFor();
     await page.locator(".home-outcomes-link").click();
     await page.waitForFunction(
       () => Math.abs(document.querySelector("#outcomes").getBoundingClientRect().top) < 2,
     );
     assert.ok(await page.locator(".passage-scroll").isVisible());
-    assert.ok(
-      await page.locator(".passage-foot .jj-nudge").evaluate((el) => {
-        const item = el.getBoundingClientRect();
-        const foot = el.closest(".passage-foot").getBoundingClientRect();
-        return item.left >= foot.left - 1 && item.right <= foot.right + 1 &&
-          item.top >= foot.top - 1 && item.bottom <= foot.bottom + 1;
-      }),
-      "the letter stays inside the home controls",
-    );
-    await checkEnvelope(page.locator(".passage-foot .jj-nudge"));
+    assert.equal(await page.locator(letterUI).count(), 0);
     await page.locator('.guide-links a[href="/ax/"]').click();
-    await page.locator(".detail-letter-slot .jj-nudge").waitFor();
     await settleDetailArrival(page);
     await page.locator(".product-cta").evaluate((el) =>
       el.scrollIntoView({ behavior: "instant", block: "center" }),
     );
-    assert.ok(
-      await page.locator(".detail-letter-slot .jj-nudge").evaluate((el) => {
-        const header = el.closest(".topbar").getBoundingClientRect();
-        const letter = el.getBoundingClientRect();
-        return Math.abs(header.top) < 2 && letter.top >= header.top &&
-          letter.bottom <= header.bottom && document.documentElement.scrollWidth <= innerWidth;
-      }),
-      "the letter remains in the sticky header, clear of the inquiry CTA",
-    );
-    const headerLetter = page.locator(".detail-letter-slot .jj-nudge");
-    await checkEnvelope(headerLetter);
-    if (!touch) await headerLetter.hover();
-    await headerLetter.locator(".jj-dismiss").click();
-    await headerLetter.waitFor({ state: "detached" });
+    assert.equal(await page.locator(letterUI).count(), 0);
+    assert.ok(await page.locator(".topbar").evaluate((el) =>
+      Math.abs(el.getBoundingClientRect().top) < 2 &&
+      document.documentElement.scrollWidth <= innerWidth,
+    ));
     assert.deepEqual(requests, []);
   } finally {
     await page.close();
@@ -1164,9 +1107,9 @@ try {
       await check(lang, width, height);
     await checkPhone(lang);
   }
-  await checkLetterDock(1000, 800);
-  await checkLetterDock(390, 844);
-  await checkLetterDock(320, 568);
+  await checkLettersDisabled(1000, 800);
+  await checkLettersDisabled(390, 844);
+  await checkLettersDisabled(320, 568);
   await checkPageTransition({ width: 1440, height: 900 }, "no-preference");
   await checkPageTransition({ width: 390, height: 844 }, "no-preference");
   await checkPageTransition({ width: 390, height: 844 }, "reduce");

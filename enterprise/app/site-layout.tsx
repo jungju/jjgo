@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { LanguageToggle } from "./language-toggle";
 import { HomeMenu } from "./home/home-menu";
 import { Wordmark } from "./wordmark";
-import { VisitLetter } from "./visit-letter";
 import { GradientReflection } from "./gradient-reflection";
 import {
   type SiteLocale,
@@ -87,11 +86,6 @@ export function SiteLayout({
           ))}
         </nav>
         <div className="header-tools">
-          {page !== "home" && page !== "contact" && (
-            <div className="detail-letter-slot">
-              <VisitLetter locale={locale} page={page} />
-            </div>
-          )}
           <LanguageToggle
             locale={locale}
             koPath={pathFor("ko", page)}

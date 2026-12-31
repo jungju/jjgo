@@ -110,6 +110,9 @@ function Article({
             <ChevronRight size={16} aria-hidden />
             <span aria-current="page">{labels[locale][section]}</span>
           </nav>
+          {section === "about" && (
+            <p className="about-career-label">{ko ? "엔지니어 경력" : "Engineering career"}</p>
+          )}
           <h1 id="article-title">
             {emphasis ? (
               <AccentText text={data.title} accent={emphasis.title} />
@@ -124,13 +127,16 @@ function Article({
               data.intro
             )}
           </p>
+          {section === "about" && copy[locale].about.introMore.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
           <div className="detail-actions">
             <ContactLink
               label={
                 contact
                   ? ko
-                    ? "문의 작성"
-                    : "Start an inquiry"
+                    ? "프로젝트 문의"
+                    : "Discuss a project"
                   : ko
                     ? "프로젝트 문의"
                     : "Discuss a project"

@@ -32,20 +32,24 @@ export const copy = {
       ],
     },
     about: {
-      title: "고객을 위해 쌓아온 20년",
+      title: "기술과 함께 걸어온 20년",
       intro:
-        "20년간 다양한 산업에서 쌓은 엔지니어링 경험을 기업 AI 설계에 연결합니다. 대기업 사내 클라우드와 GPU 인프라, 의료 AI, 방산 AX에서 익힌 기술을 고객의 업무와 운영 환경에 맞춰 적용합니다.",
+        "수많은 사람이 이용하는 서비스를 만들고, 그 서비스를 지탱하는 클라우드와 데이터센터를 설계했습니다.",
+      introMore: [
+        "금융과 의료 분야에서는 작은 오류 하나가 누군가에게 얼마나 큰 영향을 미칠 수 있는지, 기술이 짊어져야 할 책임의 무게를 배웠습니다.",
+        "그리고 지금, 인공지능이라는 또 한 번의 커다란 변화 앞에 서 있습니다.",
+      ],
       emphasis: {
         title: "20년",
-        intro: "엔지니어링 경험",
+        intro: "클라우드와 데이터센터",
         steps: [
           ["GPU를 쓸 수 있도록", "같은 기준으로 비교"],
           ["실험 이력을 추적", "어떤 문서의 어느 판본"],
           ["개정 이력과 배포 승인 범위"],
           ["사내에서 맡으실 업무와 저희가 지원할 범위"],
         ],
-        closingTitle: "고객의 문제",
-        outcome: ["설계 검토와 시범 구축, 운영 인계"],
+        closingTitle: "오래도록 쓰이기를",
+        outcome: ["첫날입니다.", "그 이후를 생각합니다.", "스스로 발전시켜 나갈 수 있을지.", "고객의 곁에 오래 남는 기술"],
       },
       steps: [
         {
@@ -76,46 +80,49 @@ export const copy = {
         },
       ],
       reviewTitle: "함께 일하기 전에",
-      closingTitle: "고객의 문제부터 함께 살펴봅니다",
+      closingTitle: "우리가 만든 기술이 오래도록 쓰이기를",
       outcome: [
-        "설계 검토와 시범 구축, 운영 인계 중 필요한 범위를 정할 수 있습니다. 현재 자료를 찾는 방법과 자주 막히는 지점을 알려주세요.",
+        "시스템을 만드는 사람에게 프로젝트가 끝나는 날은, 그 시스템으로 일하는 사람에게는 첫날입니다.",
+        "그래서 JJGO는 기술을 설계하는 순간부터 그 이후를 생각합니다.",
+        "누가 사용하고, 어떻게 관리하며, 시간이 지나도 스스로 발전시켜 나갈 수 있을지.",
+        "오랜 시간 기술을 만들고 운영해 온 경험을 담아, 고객의 곁에 오래 남는 기술을 만들고 싶습니다.",
       ],
     },
     contact: {
-      title: "프로젝트 문의",
+      title: "좋은 해결책은\n잘 듣는 것에서 시작됩니다.",
       intro:
-        "기업이 마주한 문제부터 함께 살펴봅니다. 원하는 결과와 현재 업무 환경을 알려주시면, 필요한 서비스와 범위, 비용을 판단하기 위한 조건을 정리해 드립니다.",
+        "어떤 기술이 필요한지 고민하기 전에 어떤 일을 하고 계신지, 무엇이 불편하신지 먼저 충분히 듣겠습니다.",
       emphasis: {
-        title: "문의",
-        intro: "필요한 서비스와 범위, 비용",
-        steps: [["투자 결정이나 납품 검수"], ["작업 범위"], ["이메일로 답변"]],
-        closingTitle: "문의 작성",
-        outcome: ["양식이나 이메일"],
+        title: "잘 듣는 것에서 시작됩니다.",
+        intro: "먼저 충분히 듣겠습니다.",
+        steps: [["예산과 일정이 아직 정해지지 않았어도"], ["기대하는 변화"], ["이메일로 안내해 드리겠습니다."]],
+        closingTitle: "이야기를 남겨주세요.",
+        outcome: ["함께 나누며 채워가겠습니다."],
       },
       steps: [
         {
-          title: "어떤 도움이 필요하신가요?",
+          title: "잘 정리된 문서가 없어도 괜찮습니다.",
           body: [
-            "구축이나 교육을 의뢰하셔도 되고, 투자 결정이나 납품 검수만 맡기셔도 됩니다. 어느 분야인지 정하기 어렵다면 기타를 선택하세요.",
+            "평소 불편했던 일이나 실현하고 싶은 아이디어를 편하게 적어주세요. 예산과 일정이 아직 정해지지 않았어도 좋습니다.",
           ],
         },
         {
-          title: "범위와 비용을 정하는 조건",
+          title: "기술적인 부분은 저희가 고민하겠습니다.",
           body: [
-            "사용 인원과 자료 규모, 연결할 시스템, 외부망 사용 제한에 따라 작업 범위가 달라집니다. 알고 계신 내용만 적어주세요.",
+            "어떤 기술이 필요한지 미리 알아보실 필요는 없습니다. 지금 사용하시는 환경과 기대하는 변화를 알려주세요.",
           ],
         },
         {
-          title: "일정과 회신 방법",
+          title: "충분히 살펴보고 답변드리겠습니다.",
           body: [
-            "결정을 내려야 하는 시점과 희망 일정을 알려주세요. 문의 내용을 검토한 뒤 적어 주신 이메일로 답변드립니다.",
+            "보내주신 이야기를 바탕으로 가능한 방법과 앞으로의 진행 방향을 정리하여 이메일로 안내해 드리겠습니다.",
           ],
         },
       ],
       reviewTitle: null,
-      closingTitle: "문의 작성",
+      closingTitle: "편하게 이야기를 남겨주세요.",
       outcome: [
-        "아래 양식이나 이메일로 문의해 주세요.",
+        "짧은 질문도 좋습니다. 필요한 이야기는 함께 나누며 채워가겠습니다.",
       ],
     },
   },
@@ -152,20 +159,24 @@ export const copy = {
       ],
     },
     about: {
-      title: "20 years of expertise for your business",
+      title: "20 years of working with technology",
       intro:
-        "We bring 20 years of engineering experience to enterprise AI, spanning private clouds and GPU infrastructure at large enterprises, medical AI and defense.",
+        "We built services used by many people and designed the clouds and data centers that support them.",
+      introMore: [
+        "Working in finance and healthcare taught us how deeply a small error can affect someone’s life, and how much responsibility technology carries.",
+        "Now we stand before another profound change: artificial intelligence.",
+      ],
       emphasis: {
-        title: "20 years of expertise",
-        intro: "engineering experience",
+        title: "20 years",
+        intro: "clouds and data centers",
         steps: [
           ["GPU access to development teams", "capacity available to AI"],
           ["tracking training data and experiment history", "document and revision"],
           ["revision history alongside distribution approvals"],
           ["the internal team will handle and the support we will provide"],
         ],
-        closingTitle: "the challenges you face",
-        outcome: ["a design review, a pilot or an operational handover"],
+        closingTitle: "built to last",
+        outcome: ["the first day", "what comes next", "continue to develop it themselves", "technology that stays with our clients"],
       },
       steps: [
         {
@@ -196,49 +207,52 @@ export const copy = {
         },
       ],
       reviewTitle: "Before we work together",
-      closingTitle: "Let’s start with the challenges you face",
+      closingTitle: "Technology built to last",
       outcome: [
-        "We can scope a design review, a pilot or an operational handover. Tell us how people find information today and where they get stuck.",
+        "The day a project ends for the people building a system is the first day for the people who work with it.",
+        "That’s why, from the moment we design technology, JJGO thinks about what comes next.",
+        "Who will use it, how will they maintain it, and will they be able to continue to develop it themselves over time?",
+        "Drawing on years of building and operating technology, we want to create technology that stays with our clients for a long time.",
       ],
     },
     contact: {
-      title: "Project inquiries",
+      title: "Good solutions\nbegin with listening.",
       intro:
-        "Tell us about the challenges your business faces, the outcome you need and your current workflows. We’ll identify the services, scope and pricing considerations that fit your project.",
+        "Before we consider which technology you need, we’ll take the time to understand your work and what’s getting in your way.",
       emphasis: {
-        title: "inquiries",
-        intro: "services, scope and pricing considerations",
+        title: "begin with listening.",
+        intro: "take the time to understand your work",
         steps: [
-          ["review of an investment or delivery"],
-          ["data volume, integrations and network restrictions"],
-          ["reply by email"],
+          ["budget or timeline"],
+          ["change you’re hoping for"],
+          ["get back to you by email"],
         ],
-        closingTitle: "Send an inquiry",
-        outcome: ["form below or send us an email"],
+        closingTitle: "Start a conversation",
+        outcome: ["work through the details together"],
       },
       steps: [
         {
-          title: "Choose the support you need",
+          title: "You don’t need a polished document.",
           body: [
-            "You can commission a build or training, or ask for a review of an investment or delivery. Choose Other if you are unsure where to start.",
+            "Feel free to write about something that’s been frustrating you at work or an idea you’d like to bring to life. It’s fine if you haven’t decided on a budget or timeline yet.",
           ],
         },
         {
-          title: "What affects scope and cost",
+          title: "Leave the technical questions to us.",
           body: [
-            "Team size, data volume, integrations and network restrictions affect the work involved. Include the details you already know.",
+            "You don’t need to know in advance which technology you need. Tell us about your current environment and the change you’re hoping for.",
           ],
         },
         {
-          title: "Timing and next steps",
+          title: "We’ll consider your message carefully before replying.",
           body: [
-            "Include any decision deadlines and your preferred timing. We’ll review your inquiry and reply by email.",
+            "Based on what you share with us, we’ll outline possible approaches and next steps, then get back to you by email.",
           ],
         },
       ],
       reviewTitle: null,
-      closingTitle: "Send an inquiry",
-      outcome: ["Use the form below or send us an email."],
+      closingTitle: "Start a conversation.",
+      outcome: ["A short question is welcome, too. We’ll work through the details together."],
     },
   },
 } as const;

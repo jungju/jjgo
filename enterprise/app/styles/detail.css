@@ -136,6 +136,9 @@
   border: 0;
   min-width: 0;
 }
+.inquiry-row {
+  align-items: start;
+}
 @media (min-width: 651px) {
   .inquiry-row {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -174,6 +177,30 @@
   color: #ffceb7;
   line-height: 1.65;
 }
+.inquiry .inquiry-field-error {
+  color: #ffceb7;
+}
+.inquiry :is(input, textarea, select)[aria-invalid="true"] {
+  border-color: #ffceb7;
+}
+.inquiry-error {
+  padding: 16px;
+  border: 1px solid #ffceb766;
+  border-radius: 4px;
+}
+.inquiry-error h3 {
+  margin-bottom: 0.4em;
+  font-size: 1.13rem;
+}
+.inquiry-error .business-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.inquiry-copy-status {
+  color: var(--teal-text);
+  line-height: 1.5;
+}
 .inquiry fieldset:disabled {
   opacity: .75;
 }
@@ -194,6 +221,13 @@
   font-size: 1.08rem;
   word-break: keep-all;
   text-wrap: pretty;
+}
+.inquiry-success p + p {
+  margin-top: 1em;
+}
+.inquiry-success .home-outcomes-link {
+  margin-top: 1.2em;
+  color: var(--teal-text);
 }
 @media (min-width: 721px) and (max-width: 980px) {
   .site .nav a {

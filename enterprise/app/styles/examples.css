@@ -108,6 +108,9 @@ html:has(.detail) {
   color: var(--body-text);
   text-wrap: pretty;
 }
+.detail-copy > p + p {
+  margin-top: 0.8em;
+}
 .detail-actions {
   display: flex;
   gap: 28px;
@@ -177,10 +180,21 @@ html:has(.detail) {
 .detail-story[data-visual] .detail-copy h1 {
   text-shadow: 0 2px 14px #0a121359;
 }
+.detail-story[data-visual="contact"] .detail-copy h1 {
+  white-space: pre-line;
+}
 
 .detail-story[data-visual] .detail-copy > p {
   color: #dce7e3;
   text-shadow: 0 2px 12px #101617a0;
+}
+.detail-story[data-visual="about"] .detail-copy > .about-career-label {
+  color: var(--teal-text);
+  font-size: 1rem;
+  font-weight: 580;
+}
+.detail-story[data-visual="about"] .about-career-label + h1 {
+  margin-top: 0.4em;
 }
 
 .work-photo-frame.article-photo-frame {

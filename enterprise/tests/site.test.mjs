@@ -196,8 +196,8 @@ for (const [lang, base] of Object.entries(bases)) {
             html,
             /<h1 id="product-title">[\s\S]*?<span class="title-accent">[^<]+<\/span>[\s\S]*?<\/h1>/,
           );
-          assert.equal(html.match(/class="title-accent"/g)?.length, 13);
-          assert.equal(html.match(/class="body-accent"/g)?.length, 3);
+          assert.equal(html.match(/class="title-accent"/g)?.length, ["infra/", "advisory/"].includes(section) ? 18 : 17);
+          assert.equal(html.match(/class="body-accent"/g)?.length, 1);
           assert.match(
             html,
             /<div class="work-photo-frame"><div class="work-photo-window"><img class="work-photo"[^>]*>/,
@@ -220,7 +220,7 @@ for (const [lang, base] of Object.entries(bases)) {
             );
             assert.equal(
               html.match(/class="body-accent"/g)?.length,
-              section === "about/" ? 8 : 5,
+              section === "about/" ? 11 : 5,
             );
             assert.match(html, /<img class="article-hero-photo"[^>]*>/);
             assert.match(
@@ -243,15 +243,19 @@ for (const [lang, base] of Object.entries(bases)) {
       ].join(" ");
       assert.doesNotMatch(
         copy,
-        /이\s*정\s*주|대표|직접|\b(?:jungju|jeongju|founder|ceo|directly|personally)\b/i,
+        /이\s*정\s*주|대표|\b(?:jungju|jeongju|founder|ceo)\b/i,
       );
+      if (!productPages.has(section)) assert.doesNotMatch(copy, /직접|\b(?:directly|personally)\b/i);
       assert.doesNotMatch(
         copy,
         /작품|AI팀|AI Team|문의하기|\b(?:Works|Notes|Roblox|OKGo|AI Slop)\b/,
       );
 
-      assert.doesNotMatch(
-        copy,
+      const approvedVoice = copy.replace("JJGO가 AI를 설계할 때 가장 먼저 고민하는 일입니다.", "")
+          .replace("JJGO는 기술을 설계하는 순간부터", "")
+          .replace("지금의 JJGO가 되었습니다.", "");
+      if (!productPages.has(section)) assert.doesNotMatch(
+        approvedVoice,
         /우리 회사|우리 팀|우리 손으로|JJGO(?:는|가|의)|JJGO (?:builds|compares|will provide)/i,
       );
       const links = new Set();
@@ -336,8 +340,8 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         title,
         lang === "ko"
-          ? /수십억 개 쉬지 않는\s+판단으로 미래를 만듭니다\./
-          : /Billions of nonstop decisions\s+shape the future\./,
+          ? /한 번의 중요한 결정을 위해\s+쉬지 않고 생각합니다\./
+          : /For one important decision,\s+we never stop thinking\./,
       );
       assert.ok(html.includes('href="#outcomes"'));
       assert.match(
@@ -372,26 +376,26 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         start,
         lang === "ko"
-          ? /이질감 없는 혁신/
-          : /Seamless innovation/,
+          ? /오랜 시간 쌓아온 것들을\s+소중히 여깁니다\./
+          : /We respect what you’ve built\s+over time\./,
       );
       assert.match(
         start,
         lang === "ko"
-          ? /새로운 도구를 배우거나 업무 방식을 바꿀 필요 없이, 지금 쓰는 시스템에 AI를 더해 업무 효율을 높입니다\./
-          : /We bring AI into the systems you already use to improve efficiency, without requiring you to learn new tools or change how you work\./,
+          ? /익숙한 시스템과 검증된 업무 방식 위에 AI의 새로운 역량을 더합니다\./
+          : /We add new AI capabilities to familiar systems and proven ways of working\./,
       );
       assert.match(
         start,
         lang === "ko"
-          ? /비즈니스의 골든타임,\s+완벽한 자산 보호/
-          : /Business-critical moments,\s+complete asset protection/,
+          ? /소중히 지켜온 신뢰가\s+앞으로도 이어지도록\./
+          : /So the trust you’ve built\s+can endure\./,
       );
       assert.match(
         start,
         lang === "ko"
-          ? /인터넷과 분리된 사내망에 AI를 구축하고, 정보 접근과 보안 상태를 지속적으로 모니터링합니다\./
-          : /We deploy AI on your internal network, isolated from the internet, and continuously monitor information access and security\./,
+          ? /기업의 기술과 고객의 정보를 보호하는 일\. JJGO가 AI를 설계할 때 가장 먼저 고민하는 일입니다\./
+          : /Protecting your company’s technology and your customers’ information is the first thing we consider when designing AI at JJGO\./,
       );
       assert.match(
         html,
@@ -413,14 +417,14 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         html.match(/<section[^>]*id="ax"[\s\S]*?<\/section>/)?.[0] ?? "",
         lang === "ko"
-          ? /20년의 기술 노하우로,\s*자연스러운 AX/
-          : /20 years of expertise,\s*seamless AI transformation/,
+          ? /오랜 기술 노하우로,\s*자연스러운 AX/
+          : /Technical expertise,\s*seamless AI transformation/,
       );
       assert.match(
         start,
         lang === "ko"
-          ? /기업의 지속 가능한 성장을 위해\s+경영진 수준의 인사이트를 제공하는 AI 직원을 만들어 드립니다\./
-          : /We build AI teammates that deliver executive-level insights for your company’s sustainable growth\./,
+          ? /기업이 쌓아온 지식과 경험을 바탕으로\s+당신의 판단에 힘을 더하는 AI 직원을 만듭니다\./
+          : /We build AI teammates that draw on your company’s knowledge and experience to strengthen your judgment\./,
       );
       assert.doesNotMatch(html, /엑셀에 한 번|Once in Excel/);
       assert.match(
@@ -430,6 +434,19 @@ for (const [lang, base] of Object.entries(bases)) {
           : /We help enterprises adopt AI, drawing on experience in large-scale cloud, platform services, systems integration, security, and compliance\./,
       );
       assert.doesNotMatch(html, /\bPCB\b|\bASMR\b|\/films\//i);
+      assert.doesNotMatch(html, /HIPAA|20년|20 years|완벽한 자산 보호|complete asset protection/i);
+      assert.match(html, lang === "ko"
+        ? /보이지 않는 곳까지\s+세심하게 설계합니다\./
+        : /We design with care,\s+even where you can’t see\./);
+      assert.match(html, lang === "ko"
+        ? /대규모 클라우드의 보안을 다루고 의료 AI에서 민감한 정보를 보호해 온 경험을 기업의 AI 환경에 담습니다\./
+        : /We bring our experience securing large-scale clouds and protecting sensitive information in medical AI to your enterprise AI environment\./);
+      assert.match(html, lang === "ko"
+        ? /수많은 기술을 지나\s+지금의 JJGO가 되었습니다\./
+        : /Working across many technologies\s+has shaped JJGO\./);
+      assert.match(html, lang === "ko"
+        ? /대규모 클라우드부터 의료 AI에 이르기까지, 다양한 산업의 현장에서 쌓아온 경험으로 기업의 다음 도전을 함께합니다\./
+        : /From large-scale cloud platforms to medical AI, we bring experience from diverse industries to your company’s next challenge\./);
     },
   );
   test(lang + " provides tangible checks in every service", () => {
@@ -464,26 +481,27 @@ for (const [lang, base] of Object.entries(bases)) {
   });
 }
 
-test("details explain the work without sample cases, simulated quotes or sample tables", () => {
-  for (const base of Object.values(bases)) {
+test("details distinguish illustrative situations from verified client outcomes", () => {
+  for (const [lang, base] of Object.entries(bases)) {
     for (const name of sections) {
       const html = page(base + name);
-      assert.doesNotMatch(
-        html,
-        /첫 문의|기밀 문서|Leave out confidential|initial inquiry/i,
-      );
+      if (name === "contact/") assert.match(html, lang === "ko" ? /첫 문의에는 회사의 기밀이나 민감한 개인정보/ : /leave out confidential company information and sensitive personal information/i);
       if (!name) continue;
       const image = "/examples/" + name.slice(0, -1) + ".webp";
       checkAsset(image);
       assert.ok(html.includes(image));
       assert.doesNotMatch(
         html,
-        /<blockquote|<figcaption|class="sample"|활용 예시|예제|가정해 보|예로 들어|\b(?:example|sample|suppose|use case)\b/i,
+        /<blockquote|<figcaption|class="sample"|고객 후기|customer testimonial/i,
       );
       if (productPages.has(name)) {
+        const examples = html.match(/<section class="product-use" id="approach"[\s\S]*?<div class="work-areas">/)?.[0] ?? "";
+        assert.match(examples, lang === "ko" ? /업무 적용 예시|보안 적용 예시|직무별 교육 실습 예시|자문 상황 예시/ : /examples of applying|hands-on training examples|illustrative advisory situations/i);
         const work =
           html.match(/<div class="work-areas">[\s\S]*?<\/div>/)?.[0] ?? "";
         assert.equal(work.match(/<h3>/g)?.length, 3);
+        const technical = html.match(/<div class="work-areas technical-areas">[\s\S]*?<\/div>/)?.[0] ?? "";
+        assert.equal(technical.match(/<h3>/g)?.length, 3);
       }
     }
   }
@@ -504,7 +522,7 @@ test("the home guide links to complete services without intermediate decisions",
         assert.equal(value.match(/<h2>/g)?.length, 3);
         const scope =
           html.match(
-            /<section id="inquiry" class="product-scope[\s\S]*?<\/section>/,
+            /<section id="verification" class="product-verification[\s\S]*?<\/section>/,
           )?.[0] ?? "";
         assert.equal(scope.match(/<h3>/g)?.length, 3);
         assert.equal(
@@ -513,6 +531,8 @@ test("the home guide links to complete services without intermediate decisions",
           2,
         );
         assert.ok(html.includes('href="#inquiry"'));
+        assert.match(html, /<section id="inquiry" class="product-technical/);
+        assert.ok(html.indexOf('id="approach"') < html.indexOf('id="inquiry"') && html.indexOf('id="inquiry"') < html.indexOf('id="verification"'));
         assert.doesNotMatch(html, /class="detail-step"|class="signoff"/);
       } else assert.ok((html.match(/class="detail-step"/g)?.length ?? 0) >= 3);
 
@@ -522,13 +542,13 @@ test("the home guide links to complete services without intermediate decisions",
       page(base + "method/"),
       lang === "ko" ? /검수 기준/ : /acceptance criteria/i,
     );
-    assert.match(page(base + "ax/"), /API/);
+    assert.match(page(base + "ax/"), /AI Agent Engineering/);
     assert.match(page(base + "advisory/"), /CTO/);
     const education = page(base + "education/");
-    assert.match(education, lang === "ko" ? /검토 기준/ : /review criteria/);
+    assert.match(education, /AI Leadership/);
     assert.match(
       education,
-      lang === "ko" ? /교육 전후 비교 기록/ : /Before-and-after results/,
+      lang === "ko" ? /같은 업무를 교육 전후로 수행하며/ : /perform the same task before and after training/,
     );
     assert.match(page(base + "infra/"), /GPU/);
   }
@@ -536,20 +556,42 @@ test("the home guide links to complete services without intermediate decisions",
 
 test("engineering experience is distinct from company age or certification", () => {
   for (const [lang, base] of Object.entries(bases)) {
-    const about = page(base + "about/");
+    const about = page(base + "about/").replace(
+      /<span class="(?:title|body)-accent">([^<]+)<\/span>/g, "$1",
+    );
     for (const word of lang === "ko"
-      ? ["20년간", "대기업", "GPU Infra", "의료 AI", "HIPAA", "방산 AX"]
+      ? ["20년", "엔지니어의", "대기업", "GPU Infra", "의료 AI", "HIPAA", "방산 AX", "우리가 만든 기술이"]
       : [
           "20 years",
-          "large enterprises",
+          "large enterprise",
           "GPU infrastructure",
           "medical AI",
           "HIPAA",
           "defense",
+          "Technology built to last",
         ]) {
       assert.ok(about.includes(word), word);
     }
-    assert.match(page(base + "security/"), /HIPAA/);
+    const security = page(base + "security/");
+    assert.doesNotMatch(security, /HIPAA|소중한 정보를 다루며 배운 것들/);
+    assert.match(security, lang === "ko"
+      ? /의료 AI를 개발하며 마주했던 수많은 사이버시큐리티 요구사항\./
+      : /The many cybersecurity requirements we encountered while developing medical AI\./);
+    assert.match(security, /Identity &amp; Access Management/);
+    assert.match(about, lang === "ko"
+      ? /엔지니어 경력<\/p><h1 id="article-title">기술과 함께 걸어온 20년/
+      : /Engineering career<\/p><h1 id="article-title">20 years of working with technology/);
+    if (lang === "ko") {
+      for (const paragraph of [
+        "수많은 사람이 이용하는 서비스를 만들고, 그 서비스를 지탱하는 클라우드와 데이터센터를 설계했습니다.",
+        "금융과 의료 분야에서는 작은 오류 하나가 누군가에게 얼마나 큰 영향을 미칠 수 있는지, 기술이 짊어져야 할 책임의 무게를 배웠습니다.",
+        "그리고 지금, 인공지능이라는 또 한 번의 커다란 변화 앞에 서 있습니다.",
+        "시스템을 만드는 사람에게 프로젝트가 끝나는 날은, 그 시스템으로 일하는 사람에게는 첫날입니다.",
+        "그래서 JJGO는 기술을 설계하는 순간부터 그 이후를 생각합니다.",
+        "누가 사용하고, 어떻게 관리하며, 시간이 지나도 스스로 발전시켜 나갈 수 있을지.",
+        "오랜 시간 기술을 만들고 운영해 온 경험을 담아, 고객의 곁에 오래 남는 기술을 만들고 싶습니다.",
+      ]) assert.ok(about.includes(paragraph), paragraph);
+    }
     assert.doesNotMatch(
       about + page(base + "security/"),
       /HIPAA[- ]?(인증|certified|compliant)|15년간 GPU/i,
