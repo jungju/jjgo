@@ -11,7 +11,7 @@ export const homeCopy = {
     services: {
       ax: [
         "오랜 기술 노하우로,\n자연스러운 AX",
-        "대규모 클라우드, 플랫폼 서비스, SI, 보안·컴플라이언스 경험을 바탕으로 기업의 AI 전환을 지원합니다.",
+        "대규모 클라우드, 플랫폼 서비스, SI, 보안과 컴플라이언스 경험을 바탕으로 기업의 AI 전환을 지원합니다.",
         "자연스러운 AX",
         "기업의 AI 전환",
       ],
@@ -29,7 +29,7 @@ export const homeCopy = {
       ],
       infra: [
         "기업에 꼭 맞는\nAI 인프라",
-        "기업의 업무 특성과 실제 AI 사용량을 정확히 파악해, 필요한 성능과 비용에 맞는 인프라를 제공해 드립니다.",
+        "지금 쓰는 서버로 먼저 시험합니다. 여러 부서가 함께 써도 충분한지 살피고, 장비를 늘렸을 때의 성능과 비용을 비교해 드립니다.",
         "AI 인프라",
         "성능과 비용",
       ],
@@ -83,9 +83,9 @@ export const homeCopy = {
       ],
       infra: [
         "AI infrastructure\ntailored to your business",
-        "We assess your workflows and actual AI usage to provide infrastructure that meets your performance and budget needs.",
+        "We test your existing servers first. We check how they handle several teams working at once and what adding hardware would mean for performance and cost.",
         "tailored to your business",
-        "performance and budget needs",
+        "performance and cost",
       ],
       advisory: [
         "Finding the right solution",

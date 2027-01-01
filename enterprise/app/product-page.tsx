@@ -135,32 +135,16 @@ export function ProductPage({
           );
         })}
       </section>
-      <section className="product-use" id="approach" aria-labelledby="examples-title">
-        <div className="product-inner use-grid">
-          <div className="use-copy">
-            {product.examples.title && <p className="home-kicker">{product.examples.label}</p>}
-            <h2 id="examples-title">
-              <span className="title-accent">{product.examples.title || product.examples.label}</span>
-            </h2>
-            <FramedPhoto src={"/examples/" + section + ".webp"} alt={alt[locale]} />
-          </div>
-          <div className="work-areas">
-            {product.examples.items.map((item) => (
-              <section key={item.title}>
-                {item.label && <p className="product-sub-label">{item.label}</p>}
-                <h3>
-                  <span className="title-accent">{item.title}</span>
-                </h3>
-                {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </section>
-            ))}
-          </div>
+      <section className="product-use" id="approach" aria-label={product.examples.label}>
+        <FramedPhoto src={"/examples/" + section + ".webp"} alt={alt[locale]} article />
+        <div className="steps">
+          {product.examples.items.map(({ title, body, accent }) => (
+            <section className="detail-step" key={title}>
+              <h2><span className="title-accent">{title}</span></h2>
+              <p><AccentText text={body} accent={accent} body /></p>
+            </section>
+          ))}
         </div>
-        {product.examples.closing && (
-          <div className="product-inner product-example-note">
-            <p className="title-accent">{product.examples.closing}</p>
-          </div>
-        )}
       </section>
       <section id="inquiry" className="product-technical product-inner" aria-labelledby="technical-title">
         <div>

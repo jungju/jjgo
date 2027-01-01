@@ -4,14 +4,14 @@ import { AccentText } from "./accent-text";
 const experience = {
   ko: [
     ["카카오", "GPU 인프라와 클라우드 플랫폼 운영"],
-    ["엔씨소프트", "사내 클라우드 개발·운영 리드"],
-    ["안랩", "클라우드 보안"],
-    ["KT", "IPTV 광고 솔루션 설계·개발 참여"],
+    ["엔씨소프트", "사내 클라우드 개발과 운영 총괄"],
+    ["안랩", "클라우드 보안과 자동화"],
+    ["KT", "IPTV 광고 솔루션 설계와 개발 참여"],
   ],
   en: [
     ["Kakao", "GPU infrastructure and cloud platform operations"],
     ["NCSOFT", "Led private cloud development and operations"],
-    ["AhnLab", "Cloud security"],
+    ["AhnLab", "Cloud security and automation"],
     ["KT", "Contributed to IPTV advertising software design and development"],
   ],
 } as const;

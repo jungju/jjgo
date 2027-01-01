@@ -404,8 +404,8 @@ const check = async (lang, width, height) => {
       : /Who do you turn to\s+when the decision is yours to make/,
   );
   assert.match(
-    await page.locator("#approach .work-areas").innerText(),
-    lang === "ko" ? /제안서 및 견적 검토/ : /proposal and quotation review/i,
+    await page.locator("#approach .steps").innerText(),
+    lang === "ko" ? /두 견적서에 담긴 업무 범위/ : /what each quote covers/i,
   );
   assert.equal(await page.locator("details,summary,[role=tab]").count(), 0);
   await capture("advisory-detail");
@@ -650,7 +650,7 @@ const check = async (lang, width, height) => {
     assert.equal(await product.getAttribute("data-product"), slug);
     assert.equal(await product.locator(".product-values h2").count(), 3);
     assert.equal(await product.locator(".product-scope h3").count(), 3);
-    assert.equal(await product.locator("#approach .work-areas h3").count(), 3);
+    assert.equal(await product.locator("#approach .detail-step h2").count(), 3);
     assert.equal(await product.locator("#inquiry .technical-areas h3").count(), 3);
     assert.equal(
       await product.locator("video,canvas,details,button").count(),
@@ -820,7 +820,7 @@ const check = async (lang, width, height) => {
   await page.goto(url + prefix + "ax/");
   assert.deepEqual(
     await page
-      .locator(".product-photo, .detail-word, .work-photo-frame, .work-photo")
+      .locator(".product-photo, .detail-word, .work-photo-frame, .article-photo")
       .evaluateAll((layers) => layers.map((layer) => getComputedStyle(layer).animationName)),
     ["none", "none", "none", "none"],
   );

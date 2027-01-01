@@ -126,7 +126,7 @@ async function verifyRoutes(page, lang, width, height) {
     }
     if (slugs.includes(slug)) {
       const i = slugs.indexOf(slug);
-      assert.equal(await page.locator("#approach .work-areas h3").count(), 3);
+      assert.equal(await page.locator("#approach .detail-step h2").count(), 3);
       assert.equal(await page.locator("#inquiry .technical-areas h3").count(), 3);
       assert.equal(await page.locator("#verification .product-scope h3").count(), 3);
       assert.equal(await page.locator("#verification .home-kicker").innerText(), expectations[lang].labels[i]);
@@ -144,7 +144,7 @@ async function verifyRoutes(page, lang, width, height) {
         const header = document.querySelector(".topbar").getBoundingClientRect();
         return location.hash === "#inquiry" && Math.abs(section.top - header.bottom) < 3;
       });
-      for (const [id, selector] of [["examples", "#approach"], ["technical", "#inquiry"], ["verification", "#verification"], ["cta", ".product-cta"], ["example-note", ".product-example-note"], ["verification-note", ".product-verification-note"]]) {
+      for (const [id, selector] of [["examples", "#approach"], ["technical", "#inquiry"], ["verification", "#verification"], ["cta", ".product-cta"], ["verification-note", ".product-verification-note"]]) {
         if (!await page.locator(selector).count()) continue;
         await page.locator(selector).evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
         await page.waitForTimeout(160);

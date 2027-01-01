@@ -8,7 +8,7 @@ export function isProduct(section: Section): section is Product {
 }
 
 type Pair = readonly [string, string];
-type Scenario = { title: string; label?: string; paragraphs: readonly string[] };
+type Scenario = { title: string; body: string; accent: string };
 type TechnicalItem = {
   label: string;
   title: string;
@@ -27,9 +27,7 @@ type Offer = {
   benefits: readonly [Pair, Pair, Pair];
   examples: {
     label: string;
-    title?: string;
     items: readonly [Scenario, Scenario, Scenario];
-    closing?: string;
   };
   technical: {
     title: string;
@@ -62,30 +60,30 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["“확인해 주시면 진행하겠습니다.”", "초안 작성과 자료 준비를 마치고, 외부 발송이나 중요한 데이터 변경은 담당자의 승인을 기다립니다."],
       ],
       examples: {
-        label: "업무 적용 예시",
+        label: "영업과 생산, 경영지원에서 찾는 자료",
         items: [
-          { title: "“그때는 왜 그렇게 결정했을까?”", label: "사내 지식 검색", paragraphs: [
-            "몇 년 전 진행했던 프로젝트. 담당자는 바뀌었고, 수백 개의 문서만 남아 있습니다.",
-            "AI가 당시의 회의록과 보고서를 찾아 어떤 고민이 있었고, 어떤 근거로 결정했는지 정리합니다.",
-            "사람이 떠나도 소중한 경험은 남을 수 있도록.",
-          ] },
-          { title: "“이거 매번 이렇게 해야 하나?”", label: "업무 자동화", paragraphs: [
-            "매주 반복되는 실적 보고서. 여러 시스템에서 자료를 내려받고, 숫자를 옮기고, 지난주와 비교합니다.",
-            "AI가 필요한 자료를 모아 익숙한 양식에 초안을 작성합니다.",
-            "사람에게는 더 깊이 고민하고 새로운 것을 만들어갈 시간을 돌려드립니다.",
-          ] },
-          { title: "“우리 서비스에서도 이런 게 가능할까?”", label: "제품에 AI 기능 추가", paragraphs: [
-            "오랜 시간 고객과 함께 성장해 온 제품과 서비스.",
-            "기존의 사용 경험을 유지하면서 자연스럽게 질문하고, 필요한 작업을 요청할 수 있도록 AI 기능을 더합니다.",
-            "지금까지 쌓아온 가치 위에 새로운 가능성을 더합니다.",
-          ] },
+          {
+            title: "거래처에 마지막으로 보낸 견적서",
+            body: "견적을 여러 번 고치다 보면 가장 최근에 저장한 파일과 거래처에 보낸 파일이 다를 때가 있습니다. 지난번에 얼마를 제안했는지 물으면, 보낸 메일에서 견적서를 찾아 해당 품목의 단가를 짚어 드립니다.",
+            accent: "보낸 메일에서 견적서를 찾아",
+          },
+          {
+            title: "어제 가장 오래 멈춘 공정",
+            body: "설비 기록에는 언제 멈췄는지가, 작업 일지에는 왜 멈췄는지가 남습니다. 두 기록을 시간대별로 맞춰 공정별 정지 시간을 집계하고, 가장 오래 멈춘 공정에서 작업자가 남긴 사유를 함께 보여드립니다.",
+            accent: "두 기록을 시간대별로 맞춰",
+          },
+          {
+            title: "계약 만료일보다 먼저 챙겨야 할 날짜",
+            body: "계약을 갱신하려면 언제까지 상대방에게 알려야 할까요? 만료일과 사전 통지 조항을 찾아 기한을 계산하고, 근거가 된 계약서 문구를 바로 옆에 보여드립니다.",
+            accent: "사전 통지 조항",
+          },
         ],
       },
       technical: {
         title: "자연스러운 경험 뒤에는 정교한 기술이 있습니다.",
         intro: ["짧은 질문에 믿을 수 있는 답을 건네기까지, 인프라와 데이터, 소프트웨어와 AI가 서로 맞물려 움직입니다."],
         items: [
-          { label: "Data Engineering", title: "기업의 지식을 연결합니다.", paragraphs: ["다양한 형식의 문서와 데이터를 수집하고 정제합니다. 문서의 구조와 개정 이력, 접근 권한을 고려한 RAG 시스템을 구축하여 필요한 지식을 정확하게 찾아낼 수 있도록 합니다."] },
+          { label: "Data Engineering", title: "기업의 지식을 연결합니다.", paragraphs: ["회사마다 자주 쓰는 서식도, 같은 일을 두고 묻는 말도 다릅니다. 현업 담당자와 함께 실제 문서와 질문으로 평가 기준을 정하고, 그 기준에 맞는 문서 인식(OCR) 모델과 답변 모델을 고릅니다. 문서의 구조와 개정 이력, 접근 권한을 고려한 RAG 시스템을 구축하여 필요한 지식을 정확하게 찾아낼 수 있도록 합니다."] },
           { label: "AI Agent Engineering", title: "생각을 실행으로 옮깁니다.", paragraphs: ["LLM과 ERP, 그룹웨어, 사내 데이터베이스를 연결합니다. 업무의 순서와 예외 상황, 승인 절차까지 고려하여 AI 에이전트가 실제 업무를 수행하도록 구현합니다."] },
           { label: "AI Platform Engineering", title: "기술의 변화에 유연하게 대응합니다.", paragraphs: ["새로운 AI 모델이 등장해도 기업이 쌓아온 자산을 계속 활용할 수 있도록 모듈화된 구조를 설계합니다. 모델의 배포와 교체, 품질 평가, 장애 복구를 위한 MLOps 환경까지 구축합니다."] },
         ],
@@ -116,22 +114,32 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["3년 뒤에는 얼마나 들까요?", "장비 구매부터 전력, 유지보수, 운영 인력과 클라우드 사용료까지. 오늘의 선택이 앞으로 어떤 비용으로 이어질지 함께 살펴봅니다."],
       ],
       examples: {
-        label: "업무 적용 예시",
-        title: "아무 일도 없었던 하루의 뒷이야기",
+        label: "서버를 늘리기 전에 확인하는 일",
         items: [
-          { title: "오전 9시, 모두가 동시에 일을 시작합니다.", paragraphs: ["메일을 확인하고, 사내 자료를 검색하고, 회의에 필요한 보고서를 준비합니다. 업무가 집중되는 시간에도 직원들의 기다림이 길어지지 않도록 동시 사용량을 측정하고 연산 자원을 배분합니다."] },
-          { title: "오후 2시, 연구팀의 새로운 실험이 시작됩니다.", paragraphs: ["대규모 연산이 필요한 연구팀과 일상적인 AI 업무를 수행하는 현업 부서. 같은 GPU 인프라를 공유하면서도 서로의 업무에 미치는 영향을 최소화하도록 자원 할당과 작업 우선순위를 설계합니다."] },
-          { title: "오후 10시, 내일을 준비합니다.", paragraphs: ["새로운 문서를 반영하고, 더 나은 AI 모델을 시험합니다. 변경 전후의 품질을 비교하고 문제가 발생하면 이전 상태로 돌아갈 수 있도록 준비합니다."] },
+          {
+            title: "아침 회의 직전에 몰리는 조회",
+            body: "혼자서 어제 실적을 조회하면 금방 나오는데 회의 직전에는 한참 걸립니다. 지금 쓰는 서버에서 여러 부서가 동시에 조회하는 상황을 재현해, 요청이 대기한 시간과 자료를 찾는 데 걸린 시간을 따로 잽니다.",
+            accent: "여러 부서가 동시에 조회하는 상황",
+          },
+          {
+            title: "연구팀과 영업팀이 함께 쓰는 장비",
+            body: "연구팀이 새 모델을 시험하는 동안 영업팀의 견적 조회가 늦어질 수 있습니다. 실험 시간을 옮기거나 조회에 필요한 자원을 미리 확보해 보고, 같은 장비로 두 업무를 어디까지 처리할 수 있는지 살핍니다.",
+            accent: "조회에 필요한 자원",
+          },
+          {
+            title: "새 단가표가 올라온 다음 날",
+            body: "밤사이 바뀐 단가표가 아침 첫 조회에 반영됐는지 확인합니다. 새 문서를 처리하는 동안에도 직원들이 일할 수 있도록, 문서 반영에 걸리는 시간과 직원이 답을 기다린 시간을 따로 잽니다.",
+            accent: "문서 반영에 걸리는 시간",
+          },
         ],
-        closing: "그리고 다음 날 아침, 사람들은 평소처럼 일을 시작합니다.",
       },
       technical: {
         title: "그 하루를 지탱하는 기술.",
         intro: ["수많은 서버를 운영하며 배운 것들이 있습니다.", "성능과 비용의 균형을 찾는 일, 예상하지 못한 상황에 대비하는 일, 그리고 아직 오지 않은 미래를 준비하는 일입니다."],
         items: [
-          { label: "AI Infrastructure Design", title: "“AI를 도입하려면 GPU부터 사야 하나요?”", paragraphs: ["기업마다 필요한 AI의 규모는 다릅니다. 업무에 적합한 AI 모델을 선정하고 CPU와 GPU의 연산 성능, 메모리 사용량, 응답 속도를 실제 업무 환경에서 측정합니다. 기존 장비의 활용부터 신규 서버 구축, 클라우드 임대까지 동일한 조건에서 비교하여 합리적인 구성을 제안합니다."], tags: "LLM Benchmarking · Quantization · CPU/GPU Inference · TCO Analysis" },
-          { label: "GPU Infrastructure & Private Cloud", title: "“혼자 사용할 때는 이렇게 빨랐는데요.”", paragraphs: ["한 사람에게 충분했던 성능이 백 사람에게도 충분할까요? 사용자의 요청이 어느 단계에서 얼마나 기다리는지 분석합니다. 문서 검색과 모델 연산, 네트워크와 저장장치에 이르기까지 성능을 저하시키는 원인을 찾아냅니다. 대규모 사내 클라우드 운영 경험을 바탕으로 여러 부서가 GPU 자원을 효율적으로 공유하고, 중요한 업무에 필요한 자원을 우선 확보할 수 있도록 설계합니다."], tags: "Kubernetes · GPU Scheduling · Resource Sharing · Load Balancing · Observability" },
-          { label: "MLOps & Model Serving", title: "“더 좋은 AI가 나오면 처음부터 다시 만들어야 하나요?”", paragraphs: ["기술은 우리가 예상하는 것보다 빠르게 발전합니다. AI 모델과 업무 시스템을 유연하게 분리하고, 데이터와 모델의 변경 이력을 관리합니다. 새로운 모델이 등장하면 기존 업무에서의 품질과 성능을 비교하고, 문제가 발생했을 때 이전 버전으로 복구할 수 있는 환경을 구축합니다.", "오늘의 투자가 내일의 제약이 되지 않도록."], tags: "Model Serving · Model Registry · CI/CD · Model Evaluation · Rollback" },
+          { label: "AI Infrastructure Design", title: "“AI를 도입하려면 서버부터 바꿔야 할까요?”", paragraphs: ["지금 쓰는 서버로 먼저 시험합니다. 사전 준비에는 GPU를 쓰고, 매일 반복하는 조회는 기존 CPU나 저사양 GPU로도 충분한지 확인합니다. 여러 사람이 동시에 물을 때도 정확한 답을 제때 받을 수 있는지가 기준입니다. 기존 장비의 활용부터 신규 서버 구축, 클라우드 임대까지 동일한 조건에서 비교하여 합리적인 구성을 제안합니다."], tags: "LLM Benchmarking, CPU/GPU Inference, TCO Analysis" },
+          { label: "GPU Infrastructure & Private Cloud", title: "“혼자 사용할 때는 이렇게 빨랐는데요.”", paragraphs: ["한 사람에게 충분했던 성능이 백 사람에게도 충분할까요? 사용자의 요청이 어느 단계에서 얼마나 기다리는지 분석합니다. 문서 검색과 모델 연산, 네트워크와 저장장치에 이르기까지 성능을 저하시키는 원인을 찾아냅니다. 대규모 사내 클라우드 운영 경험을 바탕으로 여러 부서가 GPU 자원을 효율적으로 공유하고, 중요한 업무에 필요한 자원을 우선 확보할 수 있도록 설계합니다."], tags: "Kubernetes, GPU Scheduling, Resource Sharing, Load Balancing, Observability" },
+          { label: "MLOps & Model Serving", title: "“더 좋은 AI가 나오면 처음부터 다시 만들어야 하나요?”", paragraphs: ["기술은 우리가 예상하는 것보다 빠르게 발전합니다. AI 모델과 업무 시스템을 유연하게 분리하고, 데이터와 모델의 변경 이력을 관리합니다. 새로운 모델이 등장하면 기존 업무에서의 품질과 성능을 비교하고, 문제가 발생했을 때 이전 버전으로 복구할 수 있는 환경을 구축합니다.", "오늘의 투자가 내일의 제약이 되지 않도록."], tags: "Model Serving, Model Registry, CI/CD, Model Evaluation, Rollback" },
         ],
       },
       verification: {
@@ -161,11 +169,23 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["시간이 지나도 그 경계가 지켜지도록.", "조직과 업무는 끊임없이 변화합니다. 인사이동과 권한 변경, 새로운 시스템의 도입 이후에도 보안 원칙이 유지되는지 검증합니다."],
       ],
       examples: {
-        label: "보안 적용 예시",
+        label: "권한을 바꾼 뒤에도 확인할 곳",
         items: [
-          { title: "“제가 볼 수 없는 문서를 AI는 볼 수 있나요?”", paragraphs: ["직원별로 다른 문서 열람 권한이 AI 검색과 답변에도 동일하게 적용되는지 확인합니다. 원문과 인용문, 미리보기까지 함께 점검합니다."] },
-          { title: "“회사 자료가 외부로 나가지 않게 할 수 있나요?”", paragraphs: ["인터넷 연결 없이도 사용할 수 있는 사내 AI 환경을 구축합니다. 데이터가 저장되고 처리되는 위치와 외부 연결이 필요한 기능을 명확히 구분합니다."] },
-          { title: "“AI가 무엇을 했는지 나중에도 알 수 있나요?”", paragraphs: ["누가 언제 어떤 정보에 접근했는지, 어떤 문서를 근거로 답변했는지 확인할 수 있도록 기업의 보안 정책에 맞춰 기록을 관리합니다."] },
+          {
+            title: "부서를 옮기기 전에 받아 둔 링크",
+            body: "구매팀을 떠난 직원에게 단가표 열람 권한이 더는 없다면, 예전에 받은 링크로도 단가가 보이면 안 됩니다. 같은 계정으로 문서와 지난 대화, 검색 결과를 열어 가격이 남아 있는지 확인합니다.",
+            accent: "예전에 받은 링크",
+          },
+          {
+            title: "회사 밖으로 보낼 수 없는 문서",
+            body: "문서를 사내 서버에 저장해도 요약하는 과정에서 외부 서비스에 연결될 수 있습니다. 기밀 문서를 사내에서 처리하도록 구성하고, 시험 문서로 요약을 요청한 뒤 통신 기록에서 외부 전송 여부를 확인합니다.",
+            accent: "통신 기록",
+          },
+          {
+            title: "같은 질문에 어제와 다른 답이 나올 때",
+            body: "답변에 인용한 규정이 바뀌었을 수도 있고, 어제까지 볼 수 있던 문서의 권한이 달라졌을 수도 있습니다. 당시 참조한 문서의 판본과 권한 변경 이력을 대조할 수 있도록 기록을 남깁니다.",
+            accent: "문서의 판본과 권한 변경 이력",
+          },
         ],
       },
       technical: {
@@ -204,11 +224,23 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["배움이 조직 안에서 이어집니다.", "한 사람이 익힌 방법을 동료가 이해하고 재현할 수 있도록 실습 자료와 업무 절차를 남깁니다. 개인의 성장이 조직의 역량으로 이어지도록 합니다."],
       ],
       examples: {
-        label: "직무별 교육 실습 예시",
+        label: "직무에 맞춘 실습",
         items: [
-          { title: "매주 월요일이 조금 달라집니다.", paragraphs: ["지난주 실적을 취합하고 보고서를 작성하느라 분주했던 월요일 아침. AI를 활용해 자료를 정리하고 보고서 초안을 만드는 과정을 실습합니다. 절약할 수 있는 시간과 그 시간에 더 집중할 수 있는 일을 함께 찾아봅니다."] },
-          { title: "새로운 아이디어를 직접 시험합니다.", paragraphs: ["“이런 프로그램이 하나 있으면 참 좋을 텐데.” 머릿속에만 있던 아이디어를 AI와 함께 구체화하고, 직접 실행할 수 있는 작은 프로그램으로 만들어 봅니다."] },
-          { title: "새로운 기술이 기다려집니다.", paragraphs: ["새로운 AI가 발표됐다는 소식에 막막함을 느꼈던 사람도, 이제는 자신의 업무에 어떻게 활용할 수 있을지 직접 시험하고 비교해 봅니다."] },
+          {
+            title: "영업팀의 월요일 실적 보고",
+            body: "지난주에 제출한 보고서와 그때 쓴 매출 자료를 준비합니다. 이번에는 AI로 초안을 만들고, 반품 내역이 빠지지 않았는지 원장과 대조합니다. 숫자를 고치고 제출하기까지 걸린 시간을 지난주와 비교합니다.",
+            accent: "제출하기까지 걸린 시간",
+          },
+          {
+            title: "구매팀의 발주서 대조",
+            body: "거래처마다 품번을 적는 방식이 조금씩 다릅니다. 발주서와 거래명세서에서 수량이나 단가가 다른 항목을 골라내는 간단한 도구를 만들고, 다음 거래처 파일을 넣어 어디를 손봐야 할지 확인합니다.",
+            accent: "수량이나 단가가 다른 항목",
+          },
+          {
+            title: "업무를 넘겨받은 동료의 첫 보고서",
+            body: "실습에 참여하지 않은 동료에게 다음 주 자료와 작성 절차를 건넵니다. 어느 파일을 써야 할지, 어떤 숫자를 다시 확인해야 할지 되묻는 부분이 있다면 그 내용을 절차서에 보탭니다.",
+            accent: "작성 절차",
+          },
         ],
       },
       technical: {
@@ -217,7 +249,7 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         items: [
           { label: "AI Leadership", title: "기술을 선택하는 안목", topics: ["AI 기술 동향과 산업별 활용 사례", "기업의 AX 전략과 과제 발굴", "투자 효과와 도입 비용 분석", "AI 도입에 따른 보안과 위험 관리"] },
           { label: "AI Productivity", title: "아이디어를 실현하는 방법", topics: ["생성형 AI와 프롬프트 활용", "문서 작성과 데이터 분석", "엑셀 및 반복 업무 자동화", "AI를 활용한 업무용 프로그램 제작"] },
-          { label: "AI Engineering", title: "서비스를 완성하는 기술", topics: ["GPU 인프라와 로컬 LLM 구축", "RAG 및 벡터 데이터베이스", "AI 에이전트와 MCP 연동", "AI 품질 평가와 MLOps"] },
+          { label: "AI Engineering", title: "서비스를 완성하는 기술", topics: ["GPU 인프라와 로컬 LLM 구축", "문서 데이터베이스 구축과 RAG", "AI 에이전트와 MCP 연동", "AI 품질 평가와 MLOps"] },
         ],
       },
       verification: {
@@ -246,13 +278,24 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["이대로 계약해도 괜찮은지.", "개발 범위와 납품 조건, 성능 검수 기준과 기술 인수인계까지 계약 전에 확인해야 할 사항을 정리합니다."],
       ],
       examples: {
-        label: "자문 상황 예시",
+        label: "계약 전부터 운영까지의 기술 자문",
         items: [
-          { title: "“같은 요청서를 보냈는데 견적이 두 배나 차이 납니다.”", label: "제안서 및 견적 검토", paragraphs: ["한 업체는 기존 솔루션을 제안하고, 다른 업체는 자체 개발이 필요하다고 합니다. 각 제안의 기술적 차이와 포함된 개발 범위, 향후 추가 비용을 비교하여 합리적인 선택을 돕습니다."] },
-          { title: "“시연할 때는 분명히 잘됐는데요.”", label: "AI 성능 평가 및 납품 검수", paragraphs: ["기대를 안고 도입한 AI 시스템. 정작 직원들이 사용하기 시작하자 잘못된 답변이 반복됩니다. 실제 업무 자료와 질문으로 검색과 답변 품질을 검증하고, 문제가 발생하는 원인과 개선 방향을 찾아드립니다."] },
-          { title: "“우리 개발 조직이 잘 가고 있는 걸까요?”", label: "외부 CTO 및 기술 경영 자문", paragraphs: ["개발 일정이 반복해서 지연되거나 기술적인 문제가 좀처럼 해결되지 않을 때, 조직의 업무 방식과 시스템 구조를 함께 살펴보고 개선 방향을 제안합니다."] },
+          {
+            title: "두 견적서에 담긴 업무 범위",
+            body: "한 업체는 기존 자료를 옮기는 비용을 견적에 넣었고, 다른 업체는 이관할 문서 수에 따라 따로 청구합니다. 두 견적을 같은 분량과 기간으로 다시 계산해, 처음 드는 비용과 매년 나갈 비용을 구분해 드립니다.",
+            accent: "같은 분량과 기간",
+          },
+          {
+            title: "납품 검수에서 발견한 오답",
+            body: "시연 때는 맞았던 답이 사내 자료를 넣으면 달라지기도 합니다. 담당자가 지적한 오답을 원문과 대조해 원인을 찾고, 개발사가 수정한 뒤 같은 질문으로 다시 확인할 항목을 정합니다.",
+            accent: "같은 질문으로 다시 확인할 항목",
+          },
+          {
+            title: "출시 날짜가 자꾸 미뤄질 때",
+            body: "최근에 배포한 기능 하나를 골라 기획부터 출시까지의 과정을 개발팀과 되짚어 봅니다. 개발에 쓴 시간과 다른 팀의 결정이나 검토를 기다린 시간을 나눠 보면, 다음 일정에서 무엇을 먼저 바꿀지 정할 수 있습니다.",
+            accent: "결정이나 검토를 기다린 시간",
+          },
         ],
-        closing: "모두가 가능하다고 이야기할 때는 놓친 것이 없는지 살피고,\n모두가 어렵다고 이야기할 때는 다른 가능성을 찾아봅니다.",
       },
       technical: {
         title: "만들어 보고, 운영해 보고, 이끌어 본 경험으로.",
@@ -260,7 +303,7 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         items: [
           { label: "Technical Advisory", title: "단기 기술 자문", topics: ["AI 및 소프트웨어 도입 타당성 검토", "외주 개발 제안서 및 견적 비교", "시스템 아키텍처와 기술 스택 검토", "인프라 구성 및 운영 비용 분석"] },
           { label: "Project Advisory", title: "프로젝트 기술 자문", topics: ["프로젝트 기획 및 기술 설계 검토", "개발 진척도와 소프트웨어 품질 점검", "AI 검색 및 답변 품질 평가", "납품 검수 및 기술 인수인계 확인"] },
-          { label: "Fractional CTO", title: "정기 기술 자문 · 외부 CTO", topics: ["중장기 기술 전략과 로드맵 수립", "개발 조직 구성 및 기술 인력 채용 자문", "자체 개발과 외주 개발 전략 수립", "신규 사업 검토 및 경영진 기술 자문"] },
+          { label: "Fractional CTO", title: "정기 기술 자문과 외부 CTO", topics: ["중장기 기술 전략과 로드맵 수립", "개발 조직 구성 및 기술 인력 채용 자문", "자체 개발과 외주 개발 전략 수립", "신규 사업 검토 및 경영진 기술 자문"] },
         ],
       },
       verification: {
@@ -292,30 +335,30 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["“I’ll proceed once you’ve reviewed it.”", "It prepares drafts and supporting materials, then waits for approval before sending anything externally or making important data changes."],
       ],
       examples: {
-        label: "Examples of applying AI at work",
+        label: "Records used by sales, production and administration",
         items: [
-          { title: "“Why did we make that decision back then?”", label: "Internal knowledge search", paragraphs: [
-            "A project from several years ago. The people responsible have changed, leaving hundreds of documents behind.",
-            "AI finds the meeting minutes and reports from that time and summarizes the questions people considered and the reasoning behind their decisions.",
-            "So valuable experience can remain even when people move on.",
-          ] },
-          { title: "“Do I really have to do this every time?”", label: "Workflow automation", paragraphs: [
-            "The weekly performance report: downloading materials from several systems, transferring numbers and comparing them with last week’s.",
-            "AI gathers the necessary materials and drafts the report in the format you already use.",
-            "We give people back time to think more deeply and create something new.",
-          ] },
-          { title: "“Could our service do something like this too?”", label: "Adding AI to your product", paragraphs: [
-            "Products and services that have grown alongside their customers for years.",
-            "We add AI so people can ask questions naturally and request the tasks they need while keeping the user experience they know.",
-            "New possibilities built upon the value you have created so far.",
-          ] },
+          {
+            title: "The last quote your customer received",
+            body: "The most recently edited quote might still be a draft. When you ask what price you offered last time, we find the quote attached to the last email you sent and point to the unit price for that item.",
+            accent: "the quote attached to the last email you sent",
+          },
+          {
+            title: "Where production lost the most time",
+            body: "Equipment logs tell you when a machine stopped. Shift notes can tell you why. We match the two by time, add up downtime for each process and show the operator’s notes for the one that lost the most time.",
+            accent: "match the two by time",
+          },
+          {
+            title: "The deadline before a contract expires",
+            body: "When do you need to tell the other party you want to renew? We show the expiry date alongside the notice clause so you can check how the deadline was calculated against the original wording.",
+            accent: "notice clause",
+          },
         ],
       },
       technical: {
         title: "Careful engineering makes it feel natural.",
         intro: ["Behind a trustworthy answer to a short question, infrastructure, data, software and AI work together."],
         items: [
-          { label: "Data Engineering", title: "Connecting your company’s knowledge", paragraphs: ["We collect and refine documents and data in different formats, then build a RAG system that takes document structure, revision history and access permissions into account so it can retrieve relevant knowledge accurately."] },
+          { label: "Data Engineering", title: "Connecting your company’s knowledge", paragraphs: ["Every company has its own forms and ways of asking questions. We use both to agree on evaluation criteria with your staff and select models for document recognition (OCR) and answering questions. Our RAG systems account for document structure, revisions and access rights."] },
           { label: "AI Agent Engineering", title: "Turning thinking into action", paragraphs: ["We connect LLMs with ERP systems, groupware and internal databases. We implement AI agents that carry out real work while accounting for the sequence of tasks, exceptions and approval procedures."] },
           { label: "AI Platform Engineering", title: "Adapting as technology changes", paragraphs: ["We design a modular architecture so your company can continue using the assets it has built when new AI models emerge. We also build an MLOps environment for model deployment and replacement, quality evaluation and recovery from failures."] },
         ],
@@ -346,22 +389,32 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["What will it cost three years from now?", "From equipment purchases to electricity, maintenance, staffing and cloud fees, we look together at the costs today’s choice may lead to over time."],
       ],
       examples: {
-        label: "Examples of applying AI infrastructure at work",
-        title: "The story behind an uneventful day",
+        label: "What we check before adding servers",
         items: [
-          { title: "9 a.m. Everyone starts work at once.", paragraphs: ["People check email, search internal materials and prepare reports for meetings. We measure concurrent usage and allocate computing resources so employees do not have to wait too long during busy periods."] },
-          { title: "2 p.m. The research team starts a new experiment.", paragraphs: ["A research team needs large-scale computing, while business teams use AI for routine work. We design resource allocation and job priorities so teams can share the same GPU infrastructure while minimizing the impact on each other’s work."] },
-          { title: "10 p.m. Preparing for tomorrow.", paragraphs: ["New documents are incorporated and better AI models are tested. We compare quality before and after changes and prepare to return to the previous state if problems arise."] },
+          {
+            title: "The rush before the morning meeting",
+            body: "Yesterday’s sales figures might come up instantly for one person. We repeat the lookup on your servers with several teams working at once to see how much time goes into fetching records and how much is spent waiting in line.",
+            accent: "several teams working at once",
+          },
+          {
+            title: "When research and sales share hardware",
+            body: "Testing a new model can slow down quote searches. We try rescheduling the experiment or reserving capacity for searches, then measure how much work both teams can do on the same equipment.",
+            accent: "reserving capacity for searches",
+          },
+          {
+            title: "The first price check of the day",
+            body: "We check whether the first lookup of the morning reflects the price list uploaded overnight. We measure how soon new records become available and how long staff wait for answers while the update runs.",
+            accent: "how soon new records become available",
+          },
         ],
-        closing: "The next morning, people start work as usual.",
       },
       technical: {
         title: "The technology that supports that day.",
         intro: ["Operating many servers has taught us a few things.", "How to balance performance and cost, prepare for the unexpected, and anticipate a future that hasn’t arrived yet."],
         items: [
-          { label: "AI Infrastructure Design", title: "“Do we need to buy GPUs before adopting AI?”", paragraphs: ["The scale of AI each business needs is different. We select models suited to the work and measure CPU and GPU performance, memory usage and response times in the actual working environment. We compare using existing equipment, building new servers and renting cloud resources under the same conditions to propose a practical configuration."], tags: "LLM Benchmarking · Quantization · CPU/GPU Inference · TCO Analysis" },
-          { label: "GPU Infrastructure & Private Cloud", title: "“It was this fast when I used it alone.”", paragraphs: ["Will performance that was sufficient for one person be enough for a hundred? We analyze how long user requests wait at each stage, identifying bottlenecks from document retrieval and model computation to networks and storage. Drawing on experience operating large-scale private clouds, we design for efficient GPU sharing across departments and priority access for important work."], tags: "Kubernetes · GPU Scheduling · Resource Sharing · Load Balancing · Observability" },
-          { label: "MLOps & Model Serving", title: "“When better AI appears, do we have to start over?”", paragraphs: ["Technology advances faster than we expect. We flexibly separate AI models from business systems and manage changes to data and models. When a new model appears, we compare its quality and performance on existing tasks and build an environment where teams can roll back to the previous version if problems arise.", "So today’s investment does not become tomorrow’s limitation."], tags: "Model Serving · Model Registry · CI/CD · Model Evaluation · Rollback" },
+          { label: "AI Infrastructure Design", title: "“Do we need new servers to use AI?”", paragraphs: ["We test your existing servers first. We use GPUs for setup, then check whether your current CPUs or an entry-level GPU can answer routine queries accurately and promptly when several people ask at once. We compare using existing equipment, building new servers and renting cloud resources under the same conditions to propose a practical configuration."], tags: "LLM Benchmarking, CPU/GPU Inference, TCO Analysis" },
+          { label: "GPU Infrastructure & Private Cloud", title: "“It was this fast when I used it alone.”", paragraphs: ["Will performance that was sufficient for one person be enough for a hundred? We analyze how long user requests wait at each stage, identifying bottlenecks from document retrieval and model computation to networks and storage. Drawing on experience operating large-scale private clouds, we design for efficient GPU sharing across departments and priority access for important work."], tags: "Kubernetes, GPU Scheduling, Resource Sharing, Load Balancing, Observability" },
+          { label: "MLOps & Model Serving", title: "“When better AI appears, do we have to start over?”", paragraphs: ["Technology advances faster than we expect. We flexibly separate AI models from business systems and manage changes to data and models. When a new model appears, we compare its quality and performance on existing tasks and build an environment where teams can roll back to the previous version if problems arise.", "So today’s investment does not become tomorrow’s limitation."], tags: "Model Serving, Model Registry, CI/CD, Model Evaluation, Rollback" },
         ],
       },
       verification: {
@@ -391,11 +444,23 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["So those boundaries hold over time.", "Organizations and work continually change. We verify whether security principles remain in place after role changes, permission changes and the introduction of new systems."],
       ],
       examples: {
-        label: "Examples of applying AI security",
+        label: "Access, data transfers and audit records",
         items: [
-          { title: "“Can AI see a document I’m not allowed to see?”", paragraphs: ["We verify whether employees’ individual document permissions apply equally to AI search and answers, checking source documents, citations and previews too."] },
-          { title: "“Can we keep company information from going outside?”", paragraphs: ["We build internal AI environments that can be used without an internet connection. We clearly distinguish where data is stored and processed from functions that require external connections."] },
-          { title: "“Can we find out later what the AI did?”", paragraphs: ["We manage records according to your company’s security policies so you can see who accessed information and when, and which documents were used to produce answers."] },
+          {
+            title: "A link saved before a transfer",
+            body: "An employee who moves out of purchasing may lose access to supplier prices. We use that account to check the old link, previous chats and search results for prices the employee should no longer see.",
+            accent: "the old link",
+          },
+          {
+            title: "Documents that must stay in-house",
+            body: "A file can sit on an internal server while a summary tool sends its contents elsewhere. We set up local processing, request a summary of a test document and check network logs for outbound transfers.",
+            accent: "network logs",
+          },
+          {
+            title: "When yesterday’s answer changes",
+            body: "A policy may have been revised, or the employee may have lost access to a source. We keep a record of the document version used for each answer so your team can compare it with changes in permissions.",
+            accent: "the document version",
+          },
         ],
       },
       technical: {
@@ -434,11 +499,23 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["Learning continues within the organization.", "Leave practice materials and work procedures so colleagues can understand and repeat what one person has learned. Individual growth can then become organizational capability."],
       ],
       examples: {
-        label: "Hands-on training examples by role",
+        label: "Hands-on work with your team’s own records",
         items: [
-          { title: "Mondays become a little different.", paragraphs: ["A busy Monday morning gathering last week’s results and putting together a report. Participants practice using AI to organize materials and draft the report. Together, we explore how much time can be saved and what people could focus on more deeply with that time."] },
-          { title: "Try out new ideas yourself.", paragraphs: ["“I wish there were a program that could do this.” Flesh out an idea that existed only in your head with AI, then turn it into a small program you can run yourself."] },
-          { title: "New technology becomes something to look forward to.", paragraphs: ["Even people who used to feel overwhelmed by news of a new AI release can now test and compare how it might be useful in their own work."] },
+          {
+            title: "The Monday sales report",
+            body: "Bring last week’s report and the sales records behind it. We use AI to draft the report again, check the ledger for missed returns and compare the time to submission, including corrections, with last week’s effort.",
+            accent: "time to submission",
+          },
+          {
+            title: "Matching orders to supplier statements",
+            body: "Suppliers format part numbers differently. We build a small tool that flags quantities and unit prices that differ between an order and a statement. Then we try another supplier’s file to see what needs adjusting.",
+            accent: "quantities and unit prices",
+          },
+          {
+            title: "A colleague’s first report",
+            body: "A colleague who missed the session tries the instructions with next week’s figures. If they need to ask which file to use or which numbers to double-check, we add those answers to the instructions.",
+            accent: "which numbers to double-check",
+          },
         ],
       },
       technical: {
@@ -447,7 +524,7 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         items: [
           { label: "AI Leadership", title: "Judgment when choosing technology", topics: ["AI technology trends and industry applications", "Enterprise AX strategy and identifying initiatives", "Assessing return on investment and adoption costs", "Security and risk management for AI adoption"] },
           { label: "AI Productivity", title: "Methods for bringing ideas to life", topics: ["Generative AI and prompting", "Document creation and data analysis", "Excel and repetitive task automation", "Building workplace programs with AI"] },
-          { label: "AI Engineering", title: "Engineering a complete service", topics: ["GPU infrastructure and local LLM deployment", "RAG and vector databases", "AI agents and MCP integration", "AI quality evaluation and MLOps"] },
+          { label: "AI Engineering", title: "Engineering a complete service", topics: ["GPU infrastructure and local LLM deployment", "Document databases and RAG", "AI agents and MCP integration", "AI quality evaluation and MLOps"] },
         ],
       },
       verification: {
@@ -476,13 +553,24 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         ["Is this contract ready to sign?", "We identify the things to check before signing, including development scope, delivery conditions, performance acceptance criteria and technical handover."],
       ],
       examples: {
-        label: "Illustrative advisory situations",
+        label: "Technical advice from contract review to delivery",
         items: [
-          { title: "“We sent the same request, but one quote is twice as high.”", label: "Proposal and quotation review", paragraphs: ["One vendor proposes an existing solution, while another says custom development is necessary. We compare the technical differences, the development work included and potential additional costs to help you make a reasonable choice."] },
-          { title: "“It certainly worked during the demonstration.”", label: "AI performance evaluation and delivery acceptance", paragraphs: ["An AI system was adopted with high expectations. When employees actually start using it, incorrect answers keep appearing. We evaluate retrieval and answer quality using real work materials and questions, then identify the causes of problems and ways to improve."] },
-          { title: "“Is our development organization on the right track?”", label: "External CTO and technology management advisory", paragraphs: ["When development schedules repeatedly slip or technical problems prove hard to resolve, we examine the organization’s working methods and system architecture with you and suggest ways forward."] },
+          {
+            title: "What each quote covers",
+            body: "One vendor includes migration in the price. Another charges by the document. We apply the same volume and time frame to both quotes so you can see the initial cost and what you’ll pay each year.",
+            accent: "the same volume and time frame",
+          },
+          {
+            title: "An incorrect answer at acceptance testing",
+            body: "A question that worked in the demo may get a different answer with your records. We check the disputed answer against the original document and list the corrections to agree with the supplier before you sign off.",
+            accent: "the original document",
+          },
+          {
+            title: "When a release keeps slipping",
+            body: "We follow one recent feature from planning to release with your engineers. Separating development time from delays awaiting a decision or review helps the team decide what to change for the next release.",
+            accent: "delays awaiting a decision or review",
+          },
         ],
-        closing: "When everyone says it’s possible, we look for anything that may have been missed.\nWhen everyone says it’s difficult, we look for other possibilities.",
       },
       technical: {
         title: "Experience gained building, operating and leading.",
@@ -490,7 +578,7 @@ export const products: Record<SiteLocale, Record<Product, Offer>> = {
         items: [
           { label: "Technical Advisory", title: "Short-term technical advisory", topics: ["AI and software adoption feasibility reviews", "Comparing outsourced development proposals and quotes", "System architecture and technology stack reviews", "Infrastructure configuration and operating cost analysis"] },
           { label: "Project Advisory", title: "Project technical advisory", topics: ["Project planning and technical design reviews", "Development progress and software quality assessment", "AI retrieval and answer quality evaluation", "Delivery acceptance and technical handover reviews"] },
-          { label: "Fractional CTO", title: "Regular technical advisory · External CTO", topics: ["Medium- and long-term technology strategy and roadmaps", "Engineering organization design and technology hiring advisory", "In-house and outsourced development strategy", "New business review and advice for management"] },
+          { label: "Fractional CTO", title: "Ongoing advice and fractional CTO services", topics: ["Medium- and long-term technology strategy and roadmaps", "Engineering organization design and technology hiring advisory", "In-house and outsourced development strategy", "New business review and advice for management"] },
         ],
       },
       verification: {

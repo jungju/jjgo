@@ -196,11 +196,11 @@ for (const [lang, base] of Object.entries(bases)) {
             html,
             /<h1 id="product-title">[\s\S]*?<span class="title-accent">[^<]+<\/span>[\s\S]*?<\/h1>/,
           );
-          assert.equal(html.match(/class="title-accent"/g)?.length, ["infra/", "advisory/"].includes(section) ? 18 : 17);
-          assert.equal(html.match(/class="body-accent"/g)?.length, 1);
+          assert.equal(html.match(/class="title-accent"/g)?.length, 16);
+          assert.equal(html.match(/class="body-accent"/g)?.length, 4);
           assert.match(
             html,
-            /<div class="work-photo-frame"><div class="work-photo-window"><img class="work-photo"[^>]*>/,
+            /<div class="work-photo-frame article-photo-frame"><div class="work-photo-window"><img class="article-photo"[^>]*>/,
           );
         } else {
           assert.match(
@@ -430,7 +430,7 @@ for (const [lang, base] of Object.entries(bases)) {
       assert.match(
         html,
         lang === "ko"
-          ? /대규모 클라우드, 플랫폼 서비스, SI, 보안·컴플라이언스 경험을 바탕으로 기업의 AI 전환을 지원합니다\./
+          ? /대규모 클라우드, 플랫폼 서비스, SI, 보안과 컴플라이언스 경험을 바탕으로 기업의 AI 전환을 지원합니다\./
           : /We help enterprises adopt AI, drawing on experience in large-scale cloud, platform services, systems integration, security, and compliance\./,
       );
       assert.doesNotMatch(html, /\bPCB\b|\bASMR\b|\/films\//i);
@@ -495,11 +495,20 @@ test("details distinguish illustrative situations from verified client outcomes"
         /<blockquote|<figcaption|class="sample"|고객 후기|customer testimonial/i,
       );
       if (productPages.has(name)) {
-        const examples = html.match(/<section class="product-use" id="approach"[\s\S]*?<div class="work-areas">/)?.[0] ?? "";
-        assert.match(examples, lang === "ko" ? /업무 적용 예시|보안 적용 예시|직무별 교육 실습 예시|자문 상황 예시/ : /examples of applying|hands-on training examples|illustrative advisory situations/i);
-        const work =
-          html.match(/<div class="work-areas">[\s\S]*?<\/div>/)?.[0] ?? "";
-        assert.equal(work.match(/<h3>/g)?.length, 3);
+        const examples = html.slice(html.indexOf('id="approach"'), html.indexOf('id="inquiry"'));
+        assert.match(examples, /aria-label="[^"]+"/);
+        assert.match(examples, /class="article-photo"[\s\S]*class="steps"/);
+        assert.equal(examples.match(/<section class="detail-step">/g)?.length, 3);
+        assert.equal(examples.match(/<h2><span class="title-accent">/g)?.length, 3);
+        assert.equal(examples.match(/class="body-accent"/g)?.length, 3);
+        assert.doesNotMatch(examples, /업무 적용 예시|보안 적용 예시|자문 상황 예시|직무별 교육 실습 예시|examples of applying|illustrative advisory situations|product-example-note/i);
+        if (name === "ax/") {
+          for (const phrase of (lang === "ko"
+            ? ["거래처에 마지막으로 보낸 견적서", "어제 가장 오래 멈춘 공정", "사전 통지 조항"]
+            : ["The last quote your customer received", "Where production lost the most time", "notice clause"])) {
+            assert.ok(examples.includes(phrase), phrase);
+          }
+        }
         const technical = html.match(/<div class="work-areas technical-areas">[\s\S]*?<\/div>/)?.[0] ?? "";
         assert.equal(technical.match(/<h3>/g)?.length, 3);
       }
@@ -533,7 +542,8 @@ test("the home guide links to complete services without intermediate decisions",
         assert.ok(html.includes('href="#inquiry"'));
         assert.match(html, /<section id="inquiry" class="product-technical/);
         assert.ok(html.indexOf('id="approach"') < html.indexOf('id="inquiry"') && html.indexOf('id="inquiry"') < html.indexOf('id="verification"'));
-        assert.doesNotMatch(html, /class="detail-step"|class="signoff"/);
+        assert.equal(html.match(/class="detail-step"/g)?.length, 3);
+        assert.doesNotMatch(html, /class="signoff"/);
       } else assert.ok((html.match(/class="detail-step"/g)?.length ?? 0) >= 3);
 
       assert.doesNotMatch(html, /<details|<summary|role="tab/);
@@ -676,5 +686,20 @@ test("private registration settings stay out of the browser bundle", () => {
       !forbidden.some((value) => body.includes(value)),
       "Private registration information in export",
     );
+  }
+});
+
+test("service pages keep the editorial layout without explanatory films", () => {
+  for (const [lang, base] of Object.entries(bases)) {
+    const home = page(base);
+    assert.match(home, lang === "ko" ? /지금 쓰는 서버로 먼저 시험합니다/ : /We test your existing servers first/);
+    for (const route of productPages) {
+      const html = page(base + route);
+      assert.doesNotMatch(home + html, /#mechanism|id="mechanism"|ax-folio|\/diagrams\/|mechanism-diagram/);
+      assert.match(html, /id="approach"/);
+      assert.match(html, /\/examples\//);
+    }
+    assert.match(page(base + "ax/"), lang === "ko" ? /문서 인식\(OCR\)/ : /document recognition \(OCR\)/);
+    assert.match(page(base + "about/"), lang === "ko" ? /문서 20만 장 이상/ : /at least 200,000 pages/);
   }
 });

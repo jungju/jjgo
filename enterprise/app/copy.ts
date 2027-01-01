@@ -14,7 +14,7 @@ export const copy = {
         {
           title: "검수 기준을 합의합니다",
           body: [
-            "현업 담당자가 자주 처리하는 업무와 오류의 영향이 큰 업무를 구분합니다. 정답의 근거, 반드시 사람이 확인할 항목, 실행을 멈춰야 하는 조건을 정하고 시험 자료와 함께 기록합니다.",
+            "현업 담당자가 자주 처리하는 업무와 오류의 영향이 큰 업무를 구분합니다. 가령 생산팀이 어제 어느 공정에서 가장 오래 멈췄는지 물으면, 설비별 정지 시간과 작업 일지를 함께 대조합니다. 정답의 근거, 반드시 사람이 확인할 항목, 실행을 멈춰야 하는 조건을 정하고 시험 자료와 함께 기록합니다.",
           ],
         },
         {
@@ -45,7 +45,7 @@ export const copy = {
         steps: [
           ["GPU를 쓸 수 있도록", "같은 기준으로 비교"],
           ["실험 이력을 추적", "어떤 문서의 어느 판본"],
-          ["개정 이력과 배포 승인 범위"],
+          ["문서 20만 장 이상"],
           ["사내에서 맡으실 업무와 저희가 지원할 범위"],
         ],
         closingTitle: "오래도록 쓰이기를",
@@ -62,13 +62,14 @@ export const copy = {
         {
           title: "의료 AI에서 배운 기록의 중요성",
           body: [
-            "의료 AI 플랫폼을 개발할 때는 의료정보 보호에 관한 미국 HIPAA 요구사항을 고려해 데이터 접근 권한을 설계했습니다. 모델을 개별적으로 배포할 수 있게 만들고, 학습에 사용한 데이터와 실험 이력을 추적할 수 있도록 했습니다.",
+            "의료 AI 플랫폼을 개발할 때는 업무망과 외부망을 분리하고, 미국 HIPAA의 의료정보 보호 요건을 고려해 데이터 접근 권한을 설계했습니다. 모델을 개별적으로 배포할 수 있게 만들고, 학습에 사용한 데이터와 실험 이력을 추적할 수 있도록 했습니다.",
             "사내 문서 검색에도 이 경험을 적용합니다. 답변이 바뀌었을 때 어떤 문서의 어느 판본을 참조했는지 확인할 수 있게 설계합니다.",
           ],
         },
         {
           title: "방산 AX와 기술 문서 관리",
           body: [
+            "담당 엔지니어는 대기업과 방산 분야에서 AX 도입에 참여하고, 구매와 공장 관리 업무를 위한 AI 시범 구축을 총괄했습니다. 그동안 영수증을 비롯한 문서 20만 장 이상을 데이터로 옮겼습니다.",
             "방산 AX에서는 기술 문서의 개정 이력과 배포 승인 범위를 함께 살핍니다. 최신 판본이라도 열람 권한이 없는 문서는 검색 대상에서 제외하도록 설계합니다. 원문과 인용문에 같은 기준이 적용되는지도 확인합니다.",
           ],
         },
@@ -141,7 +142,7 @@ export const copy = {
         {
           title: "Set acceptance criteria",
           body: [
-            "We separate common tasks from those where mistakes are costly. We record reference sources, mandatory human checks and the conditions that should stop execution.",
+            "We separate common tasks from those where mistakes are costly. If the production team asks which process was down the longest yesterday, we check the downtime for each machine against the shift log. We record reference sources, mandatory human checks and the conditions that should stop execution.",
           ],
         },
         {
@@ -172,7 +173,7 @@ export const copy = {
         steps: [
           ["GPU access to development teams", "capacity available to AI"],
           ["tracking training data and experiment history", "document and revision"],
-          ["revision history alongside distribution approvals"],
+          ["at least 200,000 pages"],
           ["the internal team will handle and the support we will provide"],
         ],
         closingTitle: "built to last",
@@ -189,13 +190,14 @@ export const copy = {
         {
           title: "Tracing a result in medical AI",
           body: [
-            "Our work on a medical AI platform included designing access controls with HIPAA requirements in mind, deploying models independently and tracking training data and experiment history.",
+            "Our work on a medical AI platform included isolating the internal network, designing access controls with HIPAA requirements in mind, deploying models independently and tracking training data and experiment history.",
             "We bring that experience to internal search. When an answer changes, staff can check the document and revision behind it.",
           ],
         },
         {
           title: "Technical documents in defense",
           body: [
+            "Our lead engineer helped large enterprises and defense organizations adopt AI and led pilots for purchasing and factory operations. This work draws on experience converting at least 200,000 pages of documents, including receipts, into structured data.",
             "In defense projects, we review revision history alongside distribution approvals. We design retrieval to exclude unauthorized documents, even when they are the latest version, and check citations against the same rules.",
           ],
         },

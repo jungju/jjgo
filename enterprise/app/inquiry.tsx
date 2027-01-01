@@ -6,20 +6,20 @@ import type { SiteLocale } from "./site-spec";
 
 const topicCopy = {
   ko: {
-    ax: ["AX · 기업 AI 구축", "AI에게 어떤 일을 맡기고 싶으신가요?"],
-    infra: ["INFRA · AI 인프라", "현재 사용 중인 장비와 고민하고 계신 환경을 알려주세요."],
-    security: ["SECURITY · AI 보안", "어떤 정보를 보호하고 싶으신지 편하게 들려주세요."],
-    education: ["EDUCATION · AI 실무 교육", "함께 배울 분들과 교육을 통해 기대하는 변화를 알려주세요."],
-    advisory: ["ADVISORY · 기술 자문", "지금 어떤 중요한 결정을 앞두고 계신가요?"],
-    other: ["기타 · 아직 정하지 못했어요", "어디서부터 시작해야 할지 모르셔도 괜찮습니다. 편하게 이야기해 주세요."],
+    ax: ["AX — 기업 AI 구축", "AI에게 어떤 일을 맡기고 싶으신가요?"],
+    infra: ["INFRA — AI 인프라", "현재 사용 중인 장비와 고민하고 계신 환경을 알려주세요."],
+    security: ["SECURITY — AI 보안", "어떤 정보를 보호하고 싶으신지 편하게 들려주세요."],
+    education: ["EDUCATION — AI 실무 교육", "함께 배울 분들과 교육을 통해 기대하는 변화를 알려주세요."],
+    advisory: ["ADVISORY — 기술 자문", "지금 어떤 중요한 결정을 앞두고 계신가요?"],
+    other: ["기타 (아직 정하지 못했어요)", "어디서부터 시작해야 할지 모르셔도 괜찮습니다. 편하게 이야기해 주세요."],
   },
   en: {
-    ax: ["AX · Enterprise AI", "What would you like AI to do for you?"],
-    infra: ["INFRA · AI infrastructure", "Tell us about your current equipment and the environment you’re concerned about."],
-    security: ["SECURITY · AI security", "Tell us what information you’d like to protect."],
-    education: ["EDUCATION · Hands-on AI training", "Tell us who will be learning together and what you hope the training will change."],
-    advisory: ["ADVISORY · Technical advisory", "What important decision are you facing right now?"],
-    other: ["Other · I’m not sure yet", "It’s fine if you don’t know where to start. Feel free to share what’s on your mind."],
+    ax: ["AX — Enterprise AI", "What would you like AI to do for you?"],
+    infra: ["INFRA — AI infrastructure", "Tell us about your current equipment and the environment you’re concerned about."],
+    security: ["SECURITY — AI security", "Tell us what information you’d like to protect."],
+    education: ["EDUCATION — Hands-on AI training", "Tell us who will be learning together and what you hope the training will change."],
+    advisory: ["ADVISORY — Technical advisory", "What important decision are you facing right now?"],
+    other: ["Other (I’m not sure yet)", "It’s fine if you don’t know where to start. Feel free to share what’s on your mind."],
   },
 } as const;
 
@@ -83,12 +83,12 @@ export function Inquiry({ locale, recipient, children }: {
   }, [status]);
 
   const currentTopic = topics.find(t => t.id === topic) || topics[topics.length - 1];
-  const subject = "JJGO · " + currentTopic.label + (ko ? " 문의" : " inquiry");
+  const subject = "[JJGO] " + currentTopic.label + (ko ? " 문의" : " inquiry");
   const draft = [
     subject,
-    company && (ko ? "회사 또는 기관" : "Organization") + " · " + company,
-    name && (ko ? "이름" : "Name") + " · " + name,
-    email && (ko ? "이메일" : "Email") + " · " + email,
+    company && (ko ? "회사 또는 기관" : "Organization") + "  " + company,
+    name && (ko ? "이름" : "Name") + "  " + name,
+    email && (ko ? "이메일" : "Email") + "  " + email,
   ].filter(Boolean).join("\n") + "\n\n" + message;
   const uri = "mailto:" + recipient + "?" +
     new URLSearchParams({subject, body: draft}).toString().replaceAll("+", "%20");

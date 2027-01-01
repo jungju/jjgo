@@ -207,7 +207,7 @@ html:has(.detail) {
   margin: 0;
 }
 
-.detail-story[data-visual] .detail-step h2 {
+:is(.detail-story[data-visual], .product-use) .detail-step h2 {
   display: block;
 }
 
@@ -256,7 +256,8 @@ html:has(.detail) {
 .detail-step + .detail-step {
   margin-top: 44px;
 }
-.detail-story h2 {
+.detail-story h2,
+.product-use .detail-step h2 {
   font-size: clamp(1.6rem, 2.2vw, 2.1rem);
   line-height: 1.34;
   letter-spacing: -0.04em;
@@ -351,7 +352,8 @@ html:has(.detail) {
   .detail-step + .detail-step {
     margin-top: 33px;
   }
-  .detail-story h2 {
+  .detail-story h2,
+  .product-use .detail-step h2 {
     font-size: 1.53rem;
     margin-bottom: 10px;
   }
